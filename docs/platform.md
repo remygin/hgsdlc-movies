@@ -13,6 +13,10 @@ npm run platform -- verify
 
 Команда `up` получает SHA `refs/heads/master`, обновляет отдельный checkout, устанавливает frontend по lock-файлу HGSDLC и выполняет `clean` и `bootJar` официальным Gradle Wrapper. Она проверяет встроенные SHA и HTML, повторно сверяет master перед обновлением и при смене SHA сохраняет копию остановленной базы в `.local/platform/backups/`. Команда `verify` сравнивает свежий ответ GitVerse, владельца локального порта, health, HTML приложения и SHA из защищённого `/api/system/version`. Результат записывается в `.local/platform/runtime/verification.json`. [Исследовательский стенд на порте 18842](http://127.0.0.1:18842/)
 
+### Каталог в настройках HGSDLC
+
+На исследовательском стенде откройте «Настройки» → «Настройки каталога». В поле «URL репозитория» укажите `https://gitverse.ru/sber/hgsdlc-catalog` и выберите провайдер GitVerse. В поле «Ветка по умолчанию» укажите ветку для выбранного coding agent. Например, на стенде с Qwen это `qwen`. Сохраните настройки. Импорт содержимого каталога запускается отдельно. [Каталог Sber в GitVerse](https://gitverse.ru/sber/hgsdlc-catalog)
+
 ## Версия эпизода и повторный дубль
 
 Далее `$EPISODE` — путь к созданному эпизоду, например `episodes/EP-001-first-run`.

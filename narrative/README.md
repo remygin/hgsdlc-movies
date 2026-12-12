@@ -1,0 +1,16 @@
+# Редакционная мастерская HGSDLC Academy
+
+**Статус — proposed.** Здесь собраны предложения об авторской речи и способах объяснения. Образцы написаны для открытой библиотеки. Решение о стиле принимает человек.
+
+| Что вы сейчас решаете | Где посмотреть |
+| --- | --- |
+| С какой задачи зрителя начать, какой глубины достаточно | [Авторская позиция и четыре формата](narrative-style-guide.md) |
+| Как связать начало, поворот и завершение | [Арки Vox Director](narrative-arc-playbook.md) · [Вступления и финалы](opening-closing-library.md) |
+| Как объяснить один трудный механизм | [Девять способов объяснения](explanation-patterns.md) |
+| Что написать для диктора, где сделать паузу | [Голос ведущего](voice-and-tone-guide.md) · [Стандарт речи](../standards/narration-standard.md) · [Словарь произношения](../knowledge/terminology/pronunciation.md) |
+| Как выбрать кадр, который добавит смысл или докажет действие | [Визуальная грамматика](visual-narrative-grammar.md) |
+| С чем сравнить фрагмент | [Trailer](references/trailer-examples.md) · [Explainer](references/explainer-examples.md) · [Tutorial](references/tutorial-examples.md) · [Case Study](references/case-study-examples.md) |
+| Как разобрать неудачную фразу | [18 правок с объяснениями](references/narration-before-after.md) · [Антипаттерны повествования](references/storytelling-antipatterns.md) |
+| Как предъявить несколько сценариев на выбор | [Рубрика рецензирования](script-quality-rubric.md) · [Итоги Phase 5](narrative-voice-design-report.md) |
+
+Тексты рабочих кандидатов, их карты битов, звуковые пробы и рецензии находятся в локальном пакете E02 у владельца проекта. Для производственного эпизода канон, свидетельства и решения ведутся по [обычному процессу Academy](../docs/production-workflow.md).

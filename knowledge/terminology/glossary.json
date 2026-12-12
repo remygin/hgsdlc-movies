@@ -10,13 +10,23 @@
       "definition": "Оркестратор работы по графу с участием человека.",
       "beginner": "Связывает задачу, исполнителя и проверку.",
       "usage": "Название платформы",
-      "pronunciation": "хьюман гай́дид эс-ди-эл-си",
+      "pronunciation": "хью́ман га́йдид эс-ди-эл-си",
       "related": [
         "Flow",
         "Run"
       ],
       "claim_id": "E-PRODUCT",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "эйч-джи-эс-ди-эл-си"
+        ],
+        "first_use": "Платформа Human Guided SDLC задаёт порядок работы над задачей.",
+        "translate_when": "После представления достаточно «платформа».",
+        "preserve_spelling_when": "Название выпуска, заставка, поиск продукта.",
+        "tts_check": "Развести Human Guided и четыре буквы SDLC короткой паузой."
+      }
     },
     {
       "term": "SDLC",
@@ -33,7 +43,17 @@
         "SDD"
       ],
       "claim_id": "E-PRODUCT",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "жизненный цикл разработки"
+        ],
+        "first_use": "Жизненный цикл разработки, сокращённо SDLC.",
+        "translate_when": "При объяснении процесса от задачи до проверки.",
+        "preserve_spelling_when": "Аббревиатура в названии платформы или документа.",
+        "tts_check": "Проверить четыре названия букв и отсутствие ударного «сдлк»."
+      }
     },
     {
       "term": "SDD",
@@ -50,7 +70,17 @@
         "Artifact"
       ],
       "claim_id": "E-SDD",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "разработка по спецификации"
+        ],
+        "first_use": "При разработке по спецификации, или SDD, команда описывает ожидаемое изменение и по этой спецификации реализует и проверяет его.",
+        "translate_when": "Когда важна последовательность действий.",
+        "preserve_spelling_when": "Заголовок методики и запрос для поиска.",
+        "tts_check": "Второе «ди» должно остаться слышно."
+      }
     },
     {
       "term": "Agentic workflow",
@@ -61,13 +91,24 @@
       "definition": "Процесс, отдельные действия в котором делегируются агенту.",
       "beginner": "Часть задания выполняет агент, порядок задаёт автор.",
       "usage": "Описание процесса",
-      "pronunciation": "предпочтительно по-русски",
+      "pronunciation": "сценарий с участием агента",
       "related": [
         "Flow",
         "AI Node"
       ],
       "claim_id": "E-PRODUCT",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "эйдже́нтик во́ркфлоу"
+        ],
+        "first_use": "В сценарии с участием агента часть работы поручают программному исполнителю.",
+        "translate_when": "При объяснении распределения задач.",
+        "preserve_spelling_when": "Английское название понятия в учебной схеме.",
+        "tts_check": "Проверить границу двух английских слов либо прочитать русский эквивалент.",
+        "full_name": "Agentic Workflow"
+      }
     },
     {
       "term": "Workflow",
@@ -78,7 +119,7 @@
       "definition": "Общее название описанного процесса. В каталоге продукта используется Flow.",
       "beginner": "Порядок работы, который можно использовать повторно.",
       "usage": "Объяснение и переход к UI",
-      "pronunciation": "воркфлоу; в речи «сценарий»",
+      "pronunciation": "сценарий",
       "related": [
         "Flow",
         "Run"
@@ -93,6 +134,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "во́ркфлоу"
+        ],
+        "first_use": "Сценарий описывает порядок работы.",
+        "translate_when": "При обсуждении процесса в целом.",
+        "preserve_spelling_when": "Английская подпись или внешний документ.",
+        "tts_check": "Сохранить ударение первого слога, если звучит английский вариант."
       }
     },
     {
@@ -104,7 +155,7 @@
       "definition": "Версионируемое определение графа узлов и переходов.",
       "beginner": "Один маршрут работы для многих задач.",
       "usage": "Каталог, YAML",
-      "pronunciation": "флоу",
+      "pronunciation": "фло́у",
       "related": [
         "Workflow",
         "Run"
@@ -119,6 +170,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "сценарий"
+        ],
+        "first_use": "Порядок шагов записан в сценарии. В платформе он называется Flow.",
+        "translate_when": "Когда зритель следит за задачей и уже знает термин.",
+        "preserve_spelling_when": "Обозначение графа, имя и версия Flow.",
+        "tts_check": "Проверить слово в конце фразы, исключить чтение по буквам."
       }
     },
     {
@@ -130,7 +191,7 @@
       "definition": "Экземпляр работы сценария с входными параметрами и собственной историей.",
       "beginner": "Что произошло с этой конкретной задачей.",
       "usage": "Консоль и история",
-      "pronunciation": "ран; в речи «запуск»",
+      "pronunciation": "запу́ск",
       "related": [
         "Flow",
         "Artifact"
@@ -145,6 +206,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ран"
+        ],
+        "first_use": "Конкретное выполнение сценария называется запуском, или Run.",
+        "translate_when": "При переходе к истории одной задачи.",
+        "preserve_spelling_when": "Идентификатор Run и сопоставление его с версией Flow.",
+        "tts_check": "Различить короткое «ран» и русское «рана» в косвенном падеже."
       }
     },
     {
@@ -156,7 +227,7 @@
       "definition": "Зависит от масштаба. В консоли временная шкала показывает исполнение и шаги, а Run обозначает целый запуск.",
       "beginner": "Смотрите, о чём речь: о задаче целиком или попытке шага.",
       "usage": "Отладка, консоль",
-      "pronunciation": "предпочтительно «исполнение»",
+      "pronunciation": "исполне́ние",
       "related": [
         "Run",
         "Runtime"
@@ -171,6 +242,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "выполне́ние"
+        ],
+        "first_use": "Хронология выполнения показывает, что происходило в ходе запуска.",
+        "translate_when": "При объяснении порядка событий.",
+        "preserve_spelling_when": "Английская подпись Execution Timeline.",
+        "tts_check": "Название раздела на русском прочитать целиком."
       }
     },
     {
@@ -182,7 +263,7 @@
       "definition": "Компоненты и настройки среды, где платформа запускает шаги и взаимодействует с агентом.",
       "beginner": "Место и условия фактической работы.",
       "usage": "Настройки исполнителя",
-      "pronunciation": "ранта́йм",
+      "pronunciation": "среда исполне́ния",
       "related": [
         "Run",
         "Coding Agent"
@@ -197,6 +278,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ранта́йм"
+        ],
+        "first_use": "Среда исполнения готовит рабочее пространство для задачи.",
+        "translate_when": "Когда зрителю важно место исполнения.",
+        "preserve_spelling_when": "Настройки Runtime, имена документов и ключей.",
+        "tts_check": "Разнести Runtime и Run, если они встречаются подряд."
       }
     },
     {
@@ -208,7 +299,7 @@
       "definition": "Исполнитель с CLI или адаптером на хосте, использующий модель и инструменты.",
       "beginner": "Получает задание и работает с проектом.",
       "usage": "AI-узел и настройки",
-      "pronunciation": "ко́динг-а́гент",
+      "pronunciation": "ко́динг-аге́нт",
       "related": [
         "ACP",
         "AI Node"
@@ -223,6 +314,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "агент для работы с кодом"
+        ],
+        "first_use": "Для шага с кодом сценарий обращается к настроенному кодинг-агенту.",
+        "translate_when": "При объяснении роли исполнителя новой аудитории.",
+        "preserve_spelling_when": "Имя настройки Coding Agent и фактический runtime ID.",
+        "tts_check": "Проверить стык согласных и ударение в слове «агент»."
       }
     },
     {
@@ -234,7 +335,7 @@
       "definition": "Узел типа ai с инструкцией, контекстом и обработчиками переходов.",
       "beginner": "Один шаг, порученный агенту.",
       "usage": "Конструктор и Flow YAML",
-      "pronunciation": "эй-а́й или «узел агента» — согласовать",
+      "pronunciation": "узе́л агента",
       "related": [
         "Coding Agent",
         "Skill"
@@ -249,6 +350,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "эй-а́й у́зел"
+        ],
+        "first_use": "Работу агента задают в отдельном узле графа.",
+        "translate_when": "При описании поручения агенту.",
+        "preserve_spelling_when": "Тип узла и его параметры в редакторе.",
+        "tts_check": "В косвенных падежах склонять русское слово, буквы AI читать слитно."
       }
     },
     {
@@ -260,7 +371,7 @@
       "definition": "Узел с предусмотренным человеческим вводом или решением.",
       "beginner": "Место, где процессу нужно действие участника.",
       "usage": "Граф и консоль",
-      "pronunciation": "хью́ман гейт; в речи русское название",
+      "pronunciation": "точка уча́стия челове́ка",
       "related": [
         "Approval Gate",
         "Input Gate"
@@ -275,6 +386,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "хью́ман гейт"
+        ],
+        "first_use": "Сценарий ждёт действия человека в специально указанной точке.",
+        "translate_when": "В обзоре до разделения ввода и приёмки.",
+        "preserve_spelling_when": "Общее название семейства гейтов в схеме.",
+        "tts_check": "Сначала проверить русскую фразу с паузой перед примером."
       }
     },
     {
@@ -286,7 +407,7 @@
       "definition": "Узел human_approval с разрешёнными действиями и маршрутом по решению.",
       "beginner": "Человек принимает результат или возвращает его по правилам графа.",
       "usage": "Приёмка",
-      "pronunciation": "апру́вал гейт",
+      "pronunciation": "согласова́ние результа́та",
       "related": [
         "Rework",
         "Multi-review"
@@ -301,6 +422,17 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "хью́ман апру́вал гейт"
+        ],
+        "first_use": "На согласовании ответственный читает результат и принимает решение.",
+        "translate_when": "При разборе основания решения.",
+        "preserve_spelling_when": "Полное название Human Approval Gate в английском интерфейсе.",
+        "tts_check": "Не проглатывать «апру́вал», если в реплике нужен английский.",
+        "full_name": "Human Approval Gate"
       }
     },
     {
@@ -312,7 +444,7 @@
       "definition": "Узел human_input для предусмотренного сценарием ввода.",
       "beginner": "На заранее известном шаге нужны данные человека.",
       "usage": "Форма и артефакт",
-      "pronunciation": "и́нпут гейт",
+      "pronunciation": "ввод да́нных",
       "related": [
         "Artifact",
         "Human Gate"
@@ -327,6 +459,17 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "хью́ман и́нпут гейт"
+        ],
+        "first_use": "В точке ввода участник передаёт данные, которые нужны следующим шагам.",
+        "translate_when": "В инструкции человеку, который заполняет форму.",
+        "preserve_spelling_when": "Полное название Human Input Gate при разборе типов узлов.",
+        "tts_check": "Опорное слово «ввод» удержать перед названием формы.",
+        "full_name": "Human Input Gate"
       }
     },
     {
@@ -338,7 +481,7 @@
       "definition": "Узел ожидает результат настроенной внешней системы.",
       "beginner": "Дальше можно идти после получения результата внешней работы.",
       "usage": "Интеграция CI",
-      "pronunciation": "экстёрнал гейт",
+      "pronunciation": "вне́шний гейт",
       "related": [
         "Flow",
         "Run"
@@ -353,6 +496,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ожида́ние вне́шнего результата"
+        ],
+        "first_use": "На внешнем гейте запуск ждёт результата связанной внешней системы.",
+        "translate_when": "При объяснении ожидания проверки.",
+        "preserve_spelling_when": "Тип External Gate и конкретная настройка адаптера.",
+        "tts_check": "Проверить стык «внешний гейт» в косвенном падеже."
       }
     },
     {
@@ -364,7 +517,7 @@
       "definition": "Решение запускает соответствующий обработчик и передаёт информацию для новой попытки по настройкам.",
       "beginner": "Рецензент объясняет исполнителю, что исправить.",
       "usage": "Согласование",
-      "pronunciation": "ри́ворк",
+      "pronunciation": "верну́ть на дорабо́тку",
       "related": [
         "Takeover",
         "Approval Gate"
@@ -379,6 +532,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ри́ворк"
+        ],
+        "first_use": "Рецензент возвращает результат на доработку с замечанием.",
+        "translate_when": "Когда важна следующая попытка исполнителя.",
+        "preserve_spelling_when": "Имя действия Rework в модели и логе.",
+        "tts_check": "Читать именно глагол, если реплика показывает выбор."
       }
     },
     {
@@ -390,7 +553,7 @@
       "definition": "Человек принимает управление workspace и впоследствии завершает перехват.",
       "beginner": "Человек сам вносит исправление.",
       "usage": "Гейт и редактор",
-      "pronunciation": "те́йковер",
+      "pronunciation": "перехва́т управле́ния",
       "related": [
         "Rework",
         "Approval Gate"
@@ -405,6 +568,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "те́йковер"
+        ],
+        "first_use": "При перехвате человек сам вносит исправление.",
+        "translate_when": "Когда важен автор правки.",
+        "preserve_spelling_when": "Имя Takeover в сравнении со сценой Rework.",
+        "tts_check": "Отделить название действия от пояснения паузой."
       }
     },
     {
@@ -416,13 +589,23 @@
       "definition": "Режим обработки approval с решением assignee и reviewer-слотами.",
       "beginner": "Дополнительные участники подают вердикты в своих ролях.",
       "usage": "Граф, ревью",
-      "pronunciation": "ма́лти-ревью или «множественное ревью»",
+      "pronunciation": "ревью́ с неско́лькими уча́стниками",
       "related": [
         "Approval Gate",
         "Rework"
       ],
       "claim_id": "E-REVIEW",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ма́лти-ревью"
+        ],
+        "first_use": "Результат могут прочитать несколько рецензентов и оставить каждый свой вердикт.",
+        "translate_when": "При объяснении распределения ролей.",
+        "preserve_spelling_when": "Multi-review в названии режима или темы.",
+        "tts_check": "Проверить звучание английского начала и русского «ревью»."
+      }
     },
     {
       "term": "Dynamic Routing",
@@ -433,7 +616,7 @@
       "definition": "AI возвращает имя объявленного обработчика в результате шага.",
       "beginner": "Можно выбрать одну из заранее заданных дорог.",
       "usage": "Редактор переходов",
-      "pronunciation": "лучше русское название",
+      "pronunciation": "вы́бор перехо́да",
       "related": [
         "AI Node",
         "Flow"
@@ -448,6 +631,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "динами́ческая маршрутиза́ция"
+        ],
+        "first_use": "На этом шаге выбирается один из предусмотренных переходов.",
+        "translate_when": "При объяснении развилки на графе.",
+        "preserve_spelling_when": "Dynamic Routing как название механизма.",
+        "tts_check": "Разделить длинное название и перечисление вариантов."
       }
     },
     {
@@ -474,6 +667,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "протокол подключения инструментов"
+        ],
+        "first_use": "Инструмент можно подключить через сервер MCP.",
+        "translate_when": "Когда слушатель разбирается, откуда у агента инструмент.",
+        "preserve_spelling_when": "Имя сервера и параметры MCP.",
+        "tts_check": "Первая буква «эм», в соседней реплике с ACP дать паузу."
       }
     },
     {
@@ -491,7 +694,17 @@
         "Coding Agent"
       ],
       "claim_id": "E-AGENT",
-      "ui": null
+      "ui": null,
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "протокол связи с агентом"
+        ],
+        "first_use": "Среда обменивается заданиями и событиями с агентом по протоколу ACP.",
+        "translate_when": "Когда важно направление передачи задания.",
+        "preserve_spelling_when": "Название адаптера и протокола в документации.",
+        "tts_check": "Ясно произнести начальное «эй»."
+      }
     },
     {
       "term": "Skill",
@@ -502,7 +715,7 @@
       "definition": "Версионируемый пакет инструкций, который может быть указан в skill_refs.",
       "beginner": "Подсказывает исполнителю способ работы.",
       "usage": "Каталог и AI-узел",
-      "pronunciation": "скил; в речи «навык»",
+      "pronunciation": "на́вык",
       "related": [
         "Subagent",
         "AI Node"
@@ -517,6 +730,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "скил"
+        ],
+        "first_use": "К узлу можно подключить навык с инструкциями для исполнителя.",
+        "translate_when": "При описании содержания инструкций.",
+        "preserve_spelling_when": "Имя и версия Skill в каталоге.",
+        "tts_check": "Проверить русское окончание, если в тексте есть «навыком»."
       }
     },
     {
@@ -543,6 +766,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "вспомогательный агент"
+        ],
+        "first_use": "Основной агент может поручить часть работы субагенту.",
+        "translate_when": "При первом объяснении делегирования.",
+        "preserve_spelling_when": "Имя Subagent в каталоге и событиях.",
+        "tts_check": "Ударение на последнем «е», проверить стык с предлогом."
       }
     },
     {
@@ -569,6 +802,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "файл результата"
+        ],
+        "first_use": "У результата шага может быть свой файл. Сценарий задаёт, какой артефакт ожидать.",
+        "translate_when": "Если уже ясно, о каком конкретном файле речь.",
+        "preserve_spelling_when": "Ключ артефакта, версия и подпись раздела.",
+        "tts_check": "Проверить ударение рядом с названием файла, путь оставить на экране."
       }
     },
     {
@@ -595,6 +838,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "сравнительная проверка"
+        ],
+        "first_use": "В бенчмарке кандидат проверяется на выбранных задачах.",
+        "translate_when": "При объяснении постановки сравнения.",
+        "preserve_spelling_when": "Benchmark, имя прогона и параметры корзины.",
+        "tts_check": "Развести «бенчмарк» и имя конкретного сравнения."
       }
     },
     {
@@ -606,7 +859,7 @@
       "definition": "Сторона сравнения, опирающаяся на отобранные завершённые Reference Runs.",
       "beginner": "Уже полученный результат, с которым сравнивают новый.",
       "usage": "Бенчмарк",
-      "pronunciation": "бе́йслайн или «эталон»",
+      "pronunciation": "этало́н",
       "related": [
         "Candidate",
         "Benchmark"
@@ -621,6 +874,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "бе́йслайн"
+        ],
+        "first_use": "Для сравнения берут сохранённый результат исходного запуска.",
+        "translate_when": "Когда важна база сравнения конкретного кейса.",
+        "preserve_spelling_when": "Baseline в аналитической схеме или Reference в соответствующем английском UI.",
+        "tts_check": "Ударение в русском слове на последнем слоге."
       }
     },
     {
@@ -632,7 +895,7 @@
       "definition": "Выбранный Challenger Flow, запускаемый для кейсов сравнения.",
       "beginner": "Новая версия, которую команда проверяет.",
       "usage": "Бенчмарк",
-      "pronunciation": "кандидат; че́лленджер при чтении английского UI",
+      "pronunciation": "кандида́т",
       "related": [
         "Baseline",
         "AI Judge"
@@ -647,6 +910,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "версия для сравнения"
+        ],
+        "first_use": "Команда выбирает версию-кандидата для проверки на тех же задачах.",
+        "translate_when": "При объяснении эксперимента.",
+        "preserve_spelling_when": "Candidate в схеме, Challenger в проверенной английской подписи.",
+        "tts_check": "Проверить русское склонение в выражении «результат кандидата»."
       }
     },
     {
@@ -658,7 +931,7 @@
       "definition": "Модель с конфигурацией оценки, сопоставляющая результаты кейса.",
       "beginner": "Помогает оценить кандидата по оговорённым критериям.",
       "usage": "Кейс и отчёт",
-      "pronunciation": "предпочтительно «судья»",
+      "pronunciation": "итого́вый судья́",
       "related": [
         "Baseline",
         "Candidate"
@@ -673,6 +946,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "модель-судья"
+        ],
+        "first_use": "Итоговый судья оценивает материалы по заданным критериям.",
+        "translate_when": "При объяснении, кто готовит оценку.",
+        "preserve_spelling_when": "AI Judge или Final Judge в разбираемой конфигурации.",
+        "tts_check": "Развести оценку судьи и решение человека ясной паузой."
       }
     },
     {
@@ -699,6 +982,16 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "запуск по расписанию"
+        ],
+        "first_use": "Планировщик запускает подготовленную задачу по расписанию при заданных условиях.",
+        "translate_when": "Когда зрителю нужно понять время старта.",
+        "preserve_spelling_when": "Scheduler в схеме или документации.",
+        "tts_check": "Проверить произношение после слова «проектный»."
       }
     },
     {
@@ -710,7 +1003,7 @@
       "definition": "Выбор данных и инструментов для шага. Контракт execution_context описывает входные значения и ссылки.",
       "beginner": "Автор указывает, что шагу разрешено и нужно прочитать.",
       "usage": "Конструктор и runtime",
-      "pronunciation": "предпочтительно русское название",
+      "pronunciation": "управле́ние конте́кстом",
       "related": [
         "Artifact",
         "MCP",
@@ -726,6 +1019,259 @@
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
           "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
         ]
+      },
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "подготовка контекста"
+        ],
+        "first_use": "Автор определяет, какие материалы потребуются конкретному шагу.",
+        "translate_when": "При объяснении происхождения инструкций и файлов.",
+        "preserve_spelling_when": "Context Management в названии темы.",
+        "tts_check": "Отделить список материалов от названия механизма."
+      }
+    }
+  ],
+  "academy_terms": [
+    {
+      "term": "AI",
+      "preferred_ru": "искусственный интеллект",
+      "claim_id": "E-AGENT",
+      "ui": null,
+      "pronunciation": "иску́сственный интелле́кт",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "эй-а́й",
+          "и-и"
+        ],
+        "first_use": "Часть работы команда поручает AI-агенту.",
+        "translate_when": "В объяснении роли можно сказать «агент», когда исполнитель уже известен.",
+        "preserve_spelling_when": "Латиница в названии AI Node или выбранной модели.",
+        "tts_check": "Не склеивать «и-и» с соседним союзом."
+      }
+    },
+    {
+      "term": "Node",
+      "preferred_ru": "узел графа",
+      "claim_id": "A-GRAPH",
+      "ui": {
+        "key": "runConsole.colNode",
+        "ru": "Узел",
+        "en": "Node",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      },
+      "pronunciation": "у́зел",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "но́да"
+        ],
+        "first_use": "Одна точка графа задаёт работу шага. Это узел.",
+        "translate_when": "Когда речь идёт об устройстве графа.",
+        "preserve_spelling_when": "Node в подписях графа и nodeId в данных.",
+        "tts_check": "Выбрать склоняемое русское слово для всей реплики."
+      }
+    },
+    {
+      "term": "Step Attempt",
+      "preferred_ru": "попытка исполнения узла",
+      "claim_id": "A-STEP",
+      "ui": {
+        "key": "runDetail.fieldAttempt",
+        "ru": "Попытка",
+        "en": "Attempt",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      },
+      "pronunciation": "попы́тка ша́га",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "степ этэ́мпт"
+        ],
+        "first_use": "Когда узел выполняется, у этого шага появляется попытка со своим номером.",
+        "translate_when": "При чтении истории одного запуска.",
+        "preserve_spelling_when": "Step Attempt на учебной схеме и attemptNo в данных.",
+        "tts_check": "Сделать слышным номер после названия попытки."
+      }
+    },
+    {
+      "term": "Project",
+      "preferred_ru": "проект",
+      "claim_id": "E-PROJ",
+      "ui": {
+        "key": "runLaunch.fieldProject",
+        "ru": "Проект",
+        "en": "Project",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      },
+      "pronunciation": "прое́кт",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "про́джект"
+        ],
+        "first_use": "В проекте команда указывает, с какими репозиториями работает.",
+        "translate_when": "В рассказе о рабочем контексте команды.",
+        "preserve_spelling_when": "Project в англоязычной схеме или при показе английской локали.",
+        "tts_check": "Проверить границу между «проект» и именем MeetingRoom."
+      }
+    },
+    {
+      "term": "OpenSpec",
+      "preferred_ru": "метод работы над изменением по спецификации",
+      "claim_id": "E-SDD",
+      "ui": null,
+      "pronunciation": "о́упенспек",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "о́упен спек"
+        ],
+        "first_use": "В примере OpenSpec изменение начинают со спецификации.",
+        "translate_when": "Для дальнейших реплик о готовом документе достаточно «спецификация».",
+        "preserve_spelling_when": "OpenSpec в имени метода, пути и идентификаторе Flow.",
+        "tts_check": "Проверить стык двух частей названия, регистр оставить в субтитрах."
+      }
+    },
+    {
+      "term": "BMAD",
+      "preferred_ru": "методика организации инженерной работы",
+      "claim_id": null,
+      "ui": null,
+      "pronunciation": "би́-мэд",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "би-эм-эй-ди"
+        ],
+        "first_use": "BMAD Method — один из подходов, на которых можно разобрать учебную задачу.",
+        "translate_when": "Когда речь о конкретном этапе, назовите его результат.",
+        "preserve_spelling_when": "Полное имя метода в названии учебного кейса.",
+        "tts_check": "Сравнить слитное чтение с буквенным в целой фразе."
+      }
+    },
+    {
+      "term": "Git",
+      "preferred_ru": "система контроля версий",
+      "claim_id": "A-REPO",
+      "ui": null,
+      "pronunciation": "гит",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "система контроля версий Git"
+        ],
+        "first_use": "Историю изменений кода команда хранит в Git.",
+        "translate_when": "Если важно содержимое, назвать репозиторий или ветку.",
+        "preserve_spelling_when": "Имя программы и команды git.",
+        "tts_check": "Командную строку показывать дословно, отдельно прочесть смысл действия."
+      }
+    },
+    {
+      "term": "Pull Request",
+      "preferred_ru": "запрос на слияние",
+      "claim_id": "A-PUBLISH",
+      "ui": {
+        "key": "runInfo.stagePr",
+        "ru": "Pull Request",
+        "en": "Pull Request",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      },
+      "pronunciation": "пул-рекве́ст",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "запрос на слияние"
+        ],
+        "first_use": "Изменение можно предложить в запросе на слияние, Pull Request.",
+        "translate_when": "При объяснении передачи изменения на проверку.",
+        "preserve_spelling_when": "Название Pull Request в Git-провайдере и на экране конкретного Run.",
+        "tts_check": "В словосочетании различить «пул» и первую согласную «реквест»."
+      }
+    },
+    {
+      "term": "API",
+      "preferred_ru": "программный интерфейс",
+      "claim_id": "A-API",
+      "ui": null,
+      "pronunciation": "эй-пи-а́й",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "интерфейс программного взаимодействия"
+        ],
+        "first_use": "Внешняя программа обращается к платформе через API.",
+        "translate_when": "Для нового зрителя объяснить, кто посылает запрос.",
+        "preserve_spelling_when": "Название API и точная операция в документации.",
+        "tts_check": "Проверить последнюю букву и стык с названием операции."
+      }
+    },
+    {
+      "term": "JSON",
+      "preferred_ru": "формат структурированных данных",
+      "claim_id": null,
+      "ui": null,
+      "pronunciation": "дже́йсон",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "формат JSON"
+        ],
+        "first_use": "Результат записан в структурированном формате JSON.",
+        "translate_when": "Когда обсуждается само значение, назвать нужное поле.",
+        "preserve_spelling_when": "Расширение .json и точный ключ.",
+        "tts_check": "Отделить название формата от имени файла, не произносить знак точки без необходимости."
+      }
+    },
+    {
+      "term": "YAML",
+      "preferred_ru": "формат описания графа",
+      "claim_id": "A-GRAPH",
+      "ui": null,
+      "pronunciation": "я́мл",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "йэ́мэл"
+        ],
+        "first_use": "Описание графа можно прочитать в файле YAML.",
+        "translate_when": "Когда речь о правиле перехода, назвать само правило.",
+        "preserve_spelling_when": "Расширение .yaml и пример синтаксиса.",
+        "tts_check": "Если синтез съедает согласные, испытать вариант «йэмэл»."
+      }
+    },
+    {
+      "term": "HyperFrames",
+      "preferred_ru": "инструмент композиции видео Academy",
+      "claim_id": null,
+      "ui": null,
+      "pronunciation": "ха́йперфреймз",
+      "voice": {
+        "status": "proposed",
+        "alternatives": [
+          "ха́йпер фреймз"
+        ],
+        "first_use": "В Academy мы собираем сцены в HyperFrames.",
+        "translate_when": "В рассказе про содержание обычно достаточно «монтаж» или «анимация».",
+        "preserve_spelling_when": "Название инструмента сборки и команды проекта.",
+        "tts_check": "Проверить окончание «мз» в названии, на экране сохранить регистр."
       }
     }
   ]

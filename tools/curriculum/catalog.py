@@ -266,8 +266,7 @@ def prerequisites(data, episodes):
         for label, extra in data.get("profile_options", {}).get(p, {"": []}).items():
             goals = common + extra
             name = f"{p} · {data['profiles'][p]}" + (f" · {label}" if label else "")
-            needed = set(learning_order(episodes, goals))
-            routes.append((name, ep_links(goals), ep_links([k for k in order if k in needed])))
+            routes.append((name, ep_links(goals), ep_links(learning_order(episodes, goals))))
     table(lines, ("Профиль или специализация", "Целевые эпизоды", "Маршрут с предпосылками"), routes)
     lines.extend(["## Граф обязательных уроков", "",
                   "В каждой строке предыдущие эпизоды дают необходимые понятия или действия. "
