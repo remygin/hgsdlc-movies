@@ -14,6 +14,7 @@
     "smoke:render": "npm run --silent smoke:prepare && npm run --silent hf -- render compositions/smoke --fps 30 --quality looks -o output/smoke.mp4 && node tools/media/check-smoke.mjs",
     "media": "node tools/media/media.mjs",
     "episode": "node tools/episode/episode.mjs",
+    "terminology": "node tools/terminology/check.mjs",
     "record": "node --env-file-if-exists=.env recording/playwright/record.mjs",
     "voice": "node --env-file-if-exists=.env voiceover/voice.mjs",
     "platform": "python3 tools/platform/platform.py",
