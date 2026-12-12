@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from align import align_parts, paragraphs, pauses, provider_spans, cuts, RATE
+from align import align_parts, paragraphs, pauses, phonetic, provider_spans, cuts, RATE
 
 
 class Alignment(unittest.TestCase):
@@ -28,6 +28,28 @@ class Alignment(unittest.TestCase):
         self.assertEqual([s["word"] for s in spans[3]], ["эс", "ди", "эл", "си."])
         self.assertEqual((spans[3][0]["start"], spans[3][-1]["end"]), (1.5, 2.53))
         self.assertEqual(len(spans[0]), 2)
+
+    def test_ai_preserves_canonical_boundaries_across_spoken_variants(self):
+        for word, suffix in [("AI", ""), ("AI-узел", "узел"), ("AI-агент.", "агент"),
+                             ("AI-узлу,", "узлу"), ("AI-агентов", "агентов")]:
+            expected = ["эй", "ай"] + ([suffix] if suffix else [])
+            self.assertEqual(phonetic(word), expected)
+            for spelling in ["Эй-ай", "Эй ай", "Э́й-ай"]:
+                joined = spelling + ("-" + suffix if suffix else "")
+                for parts in [[joined], joined.replace("-", " ").split(), [spelling] + expected[2:]]:
+                    with self.subTest(word=word, parts=parts):
+                        rows = [dict(text=t, start=.15 + i*.4, end=.5 + i*.4)
+                                for i, t in enumerate(parts + ["готов."])]
+                        spans = self.marks([word, "готов."], rows)
+                        self.assertEqual([r["word"] for r in spans[0]], parts)
+                        self.assertEqual(spans[0][0]["start"], rows[0]["start"])
+                        self.assertEqual(spans[0][-1]["end"], rows[-2]["end"])
+                        self.assertEqual(spans[1][0]["start"], rows[-1]["start"])
+
+    def test_ai_and_archived_russian_initials_are_distinct(self):
+        for word, wrong in [("AI", "И-и"), ("ИИ", "Эй-ай"), ("AI-узел", "Эй-узел")]:
+            with self.subTest(word=word), self.assertRaises(ValueError):
+                self.marks([word], [dict(text=wrong, start=.1, end=.5)])
 
     def test_bad_provider_data(self):
         a = dict(text="текст", start=.1, end=1)

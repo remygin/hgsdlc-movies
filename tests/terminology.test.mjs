@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { check, captionText } from '../tools/terminology/check.mjs';
+import { prepared, get, put, episode, review, deny } from './helpers/episode.mjs';
 
 const glossary = JSON.parse(readFileSync(new URL('../knowledge/terminology/glossary.json', import.meta.url)));
 const cards = [...glossary.terms, ...glossary.academy_terms];
@@ -45,9 +46,58 @@ test('titles pair the inflected Russian speech with an English equivalent, UI an
 test('AI node uses a Russian title and preserves the exact product tooltip', () => {
   const f = sample();
   const node = cards.find(t => t.term === 'AI Node');
-  assert.equal(node.preferred_ru, 'ИИ-узел');
-  f.shots.push({ id: 'S02', titles: ['ИИ-узел\n(AI Node)'], ui: [node.ui] });
+  assert.equal(node.preferred_ru, 'AI-узел');
+  assert.equal(node.ui.ru, 'Инструкция для AI-узла.');
+  assert.equal(cards.find(t => t.term === 'AI').pronunciation, 'эй-ай');
+  f.shots.push({ id: 'S02', beat: 'b01', titles: ['AI-узел\n(AI Node)', 'AI-агент (AI Agent)'], ui: [node.ui],
+    mentions: [{term:'AI Node',spoken:'AI-узла',uiKey:node.ui.key},{term:'AI Agent',spoken:'AI-агенту'}] });
+  f.doc.beats[0].narration = 'AI помогает команде. В сценарии есть два AI-узла. Задачу поручили AI-агенту.';
+  f.captions = 'WEBVTT\n\n00:00:00.000 --> 00:00:06.000\n' + f.doc.beats[0].narration;
   assert.deepEqual(check(f).errors, []);
+});
+
+test('AI rule applies to authored text and captions but preserves verified UI, identifiers and longer words', () => {
+  const f = sample();
+  f.locales.ru.legacy = 'Помощник ИИ';
+  f.locales.en.legacy = 'AI assistant';
+  f.shots[0].ui.push({key:'legacy', ru:'Помощник ИИ', en:'AI assistant'});
+  f.shots[0].titles.push('КОПИИ · НИИ · II · OpenAI · ai-check · ai.yaml · `ИИ`');
+  assert.deepEqual(check(f).errors, []);
+  f.shots[0].ui.at(-1).ru = 'Помощник AI';
+  assert.match(check(f).errors.join(), /legacy · ru/);
+  f.doc.project = {title:'Проект с ИИ'};
+  f.doc.beats[0].headline = 'ИИ-агент';
+  f.shots[0].titles.push('К ИИ‑узлу');
+  f.captions = f.captions.replace('шаг','шаг ИИ');
+  const result = check(f);
+  for (const where of ['Название эпизода','b01 · заголовок','S01 · титр','Субтитры']) {
+    assert.ok(result.errors.includes(where+' · ИИ → AI'));
+  }
+});
+
+for (const form of ['ИИ','ИИ-агенту','ИИ‑узла','АI','AИ','ИI','аи','ai','Ai','эй-ай','Эй ай','И-и']) {
+  test('AI spelling in the canonical line is independent of subtitle equality: '+form, () => {
+    const f = sample();
+    f.doc.beats[0].narration = 'Решение за ' + form + '.';
+    f.captions = '1\n00:00:00,000 --> 00:00:02,000\n'+f.doc.beats[0].narration;
+    f.shots = undefined;
+    assert.match(check(f).errors.join(), /b01 · речь .*→ AI/);
+  });
+}
+
+test('Gate 2 rejects the old abbreviation even after projections and technical review are refreshed', t => {
+  const dir = prepared(t);
+  const doc = get(dir,'beats.json');
+  for (const [phrase,ok] of [['Проверка ИИ-узла',false],['Проверка AI-узла',true]]) {
+    doc.beats[0].headline = phrase;
+    put(dir,'beats.json',doc);
+    episode(dir,'views');
+    review(dir,'technical');
+    episode(dir,'validate');
+    episode(dir,'ready','brief');
+    if (ok) episode(dir,'ready','script');
+    else assert.match(deny(dir,'ready','script'),/b01 · заголовок · ИИ → AI/);
+  }
 });
 
 test('identifiers, code, commands, protocols, filenames and original names survive', () => {
@@ -59,7 +109,7 @@ test('identifiers, code, commands, protocols, filenames and original names survi
   assert.deepEqual(check(f).errors, []);
 });
 
-for (const name of ['Run', 'Skill', 'Subagents', 'AI-агент', 'Human Input', 'Human Approval Gate',
+for (const name of ['Run', 'Skill', 'Subagents', 'AI Agent', 'AI Node', 'Human Input', 'Human Approval Gate',
   'Coding Agent', 'Context Management', 'Step Attempt', 'Challenger', 'Benchmarking', 'HG SDLC']) {
   test('English duplicate rejected in Russian narration: ' + name, () => {
     const f = sample();

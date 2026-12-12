@@ -6,6 +6,7 @@ import { root, unique, localFile, readJson as json, writeJson, hashFile, assert 
 
 import { verifyCaptures } from './captures.mjs';
 import { textHash } from '../../voiceover/integrity.mjs';
+import { checkAiSpelling } from '../terminology/check.mjs';
 
 const modes = {trailer: 'bab', explainer: 'how_it_works', tutorial: 'how_it_works', 'case-study': 'man_in_hole'};
 const stages = {
@@ -170,6 +171,8 @@ function sections(dir, name, titles) {
 }
 function readyScript(dir, model, notices) {
   const {doc, claims, lock} = model;
+  const spelling = checkAiSpelling(doc);
+  check(!spelling.length, spelling.join('\n'));
   check(lock.commit && lock.version, 'Закрепите платформу в platform-lock.json');
   const blank = json(path.join(root, 'templates/episode/beats.json'));
   check(doc.project.topic !== blank.project.topic, 'Укажите тему эпизода в beats.json');

@@ -65,10 +65,30 @@ function prose(text) {
     .replace(/[a-z0-9_]+(?:[./@:_-][a-z0-9_-]+)+/gi, ' ');
 }
 
+// Check the abbreviation as a whole token, including the first half of a compound.
+// The final letters in «КОПИИ» and the Roman numeral II are unrelated.
+function aiErrors(text, at) {
+  const token = /(?<![\p{L}\d_])(?:[aа][iи]|ии|иi|iи|эй[\s‑–—-]*ай|и[‑-]и)(?![\p{L}\d_])/giu;
+  const errors = [];
+  for (const [word] of prose(text).matchAll(token)) {
+    if (word !== 'AI') errors.push(at + ' · ' + word + ' → AI');
+  }
+  return errors;
+}
+
+// Gate 2 can check authored copy without loading platform locales or requiring a shot list.
+export function checkAiSpelling(doc) {
+  const errors = aiErrors(doc.project?.title ?? '', 'Название эпизода');
+  for (const b of doc.beats) {
+    errors.push(...aiErrors(b.narration, b.id + ' · речь'), ...aiErrors(b.headline ?? '', b.id + ' · заголовок'));
+  }
+  return errors;
+}
+
 export function check({ doc, commit, locales, glossary, shots, captions }) {
   if (!doc.beats?.length) throw Error('В beats.json нет реплик');
   if (shots !== undefined && (!Array.isArray(shots) || !shots.length)) throw Error('Ожидается список планов');
-  const errors = [];
+  const errors = checkAiSpelling(doc);
   if (commit !== glossary.platform_commit) errors.push('SHA словаря и эпизода различаются. Сверьте словарь с новой версией.');
   const { terms, matcher } = vocabulary(glossary);
   const seen = new Set(), ids = new Set();
@@ -111,14 +131,17 @@ export function check({ doc, commit, locales, glossary, shots, captions }) {
   }
   for (const beat of doc.beats) {
     scan(beat.narration, beat.id + ' · речь');
-    scan(beat.headline, beat.id + ' · заголовок', true);
+    scan(beat.headline ?? '', beat.id + ' · заголовок', true);
   }
   seen.clear(); // The same title may appear in both the canonical beat and the shot list.
   for (const { id, beat, titles, ui = [], mentions = [] } of shots ?? []) {
     if (!id || ids.has(id) || !Array.isArray(titles) || !Array.isArray(ui)) throw Error('Проверьте id, titles и ui плана ' + id);
     ids.add(id);
     if (beat !== undefined && !speech.has(beat)) errors.push(`${id} · нет бита ${beat}`);
-    for (const title of titles) scan(title, id, true);
+    for (const title of titles) {
+      errors.push(...aiErrors(title, id + ' · титр'));
+      scan(title, id, true);
+    }
     for (const label of ui) uiLabel(label, id);
     // Inflected speech is reviewed in context, then retained verbatim as a regression check.
     for (const { term, spoken, uiKey } of mentions) {
@@ -135,6 +158,7 @@ export function check({ doc, commit, locales, glossary, shots, captions }) {
   if (captions !== undefined) {
     const canonical = compact(doc.beats.map(beat => beat.narration).join(' '));
     const actual = captionText(captions);
+    errors.push(...aiErrors(actual, 'Субтитры'));
     if (actual !== canonical) {
       const words = canonical.split(' '), actualWords = actual.split(' ');
       const index = words.findIndex((word, i) => word !== actualWords[i]);

@@ -26,7 +26,7 @@ import vosk
 
 RATE = 16000
 ALIASES = {"human": "хьюман", "guided": "гайдид", "sdlc": "эс ди эл си",
-           "mcp": "эм си пи", "ии": "и и"}
+           "mcp": "эм си пи", "ai": "эй ай", "ии": "и и"}
 
 
 def read(path):

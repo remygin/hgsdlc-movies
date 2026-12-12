@@ -9,7 +9,7 @@ import {audioDuration,inspectVoice,textHash} from '../voiceover/integrity.mjs';
 import {hashFile} from '../tools/episode/files.mjs';
 
 const request = {
-  profile:'production',beatId:'b01',canonicalText:'Работает ИИ.',synthesisText:'Работает и-и.',
+  profile:'production',beatId:'b01',canonicalText:'Работает AI.',synthesisText:'Работает эй-ай.',
   study:true, model_id:'eleven_multilingual_v2',parameters:{speed:0.93,stability:0.5},
   generation_id:'synthetic-fixture',credits:0
 };

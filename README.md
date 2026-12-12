@@ -8,9 +8,9 @@
 
 ## E02 · Как работает Human Guided SDLC
 
-**[Исследовательская версия V8.4 с голосом Max](reviews/E02/preview.mp4)** · 05:27,400 · Full HD · 30 кадров/с · Git LFS
+**[Исследовательская версия V8.4.1 с голосом Max на ElevenLabs v3](reviews/E02/preview.mp4)** · 05:04,033 · Full HD · 30 кадров/с · Git LFS
 
-В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил ИИ-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Речь записана семью смысловыми блоками. Время передачи документа, возврата и показа обеих попыток привязано к словам диктора.
+В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил AI-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Max произносит AI как «эй-ай». В семи смысловых блоках сохранился 41 план. Время передачи документа, возврата и показа обеих попыток привязано к словам диктора.
 
 Бриф согласован. Для сценария и постановки нужны актуальные решения по Gate 2 и 3. Gate 4 открыт. Фильм доступен для просмотра.
 
@@ -18,7 +18,7 @@
 - [Качество съёмки](reviews/E02/product-capture-quality-report.md) показывает, сколько времени на чтение остаётся в каждом из 19 фрагментов интерфейса.
 - [Художественная рецензия](reviews/E02/creative-review.md) показывает, как голос и движение помогают проследить за замечанием инженера.
 
-Для сравнения сохранены [V8.3.2 с Milena](https://github.com/remygin/hgsdlc-movies/tree/6c948798d3a8f1cf200d584e77f33febbbd2dbcc/reviews/E02), [V8.3.1](https://github.com/remygin/hgsdlc-movies/tree/c5be1863e6b1e8b28ff4c567406403798bf2a496/reviews/E02), [комплект V8.2](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
+Для сравнения сохранены [V8.4 с Max на Multilingual v2](https://github.com/remygin/hgsdlc-movies/tree/d275b1fdff10c83f799dec6dada0a28313da8b5e/reviews/E02), [V8.3.2 с Milena](https://github.com/remygin/hgsdlc-movies/tree/6c948798d3a8f1cf200d584e77f33febbbd2dbcc/reviews/E02), [V8.3.1](https://github.com/remygin/hgsdlc-movies/tree/c5be1863e6b1e8b28ff4c567406403798bf2a496/reviews/E02), [комплект V8.2](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
 
 В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 
@@ -75,7 +75,7 @@ npm run episode -- review-target episodes/EP-001-example technical
 
 ## Голос Academy
 
-Для черновика используйте локальную Milena. Для русской озвучки по умолчанию выбран Max из ElevenLabs. [Руководство по голосу](standards/voice-identity.md) описывает подачу, ударения и контрольную начитку. [Профили](voiceover/profiles.json) хранят настройки. Перед передачей текста в MCP получите разрешение и согласуйте расходы. [Импорт и кэш](docs/recording-and-voice.md#озвучка) позволяют повторно собрать фильм из локальных файлов.
+Для черновика используйте локальную Milena. Для русской озвучки по умолчанию выбран Max на ElevenLabs v3. В сценарии, титрах и субтитрах пишите AI, AI-агент и AI-узел. Диктор произносит AI как «эй-ай». Надписи интерфейса сохраняйте дословно. [Руководство по голосу](standards/voice-identity.md) описывает подачу, ударения и контрольную начитку. [Профили](voiceover/profiles.json) хранят настройки. Перед передачей текста в MCP получите разрешение и согласуйте расходы. [Импорт и кэш](docs/recording-and-voice.md#озвучка) позволяют повторно собрать фильм из локальных файлов.
 
 ## Регрессионные проверки и публичный Git
 
