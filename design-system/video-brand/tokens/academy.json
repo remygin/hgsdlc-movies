@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "canvas": [1920,1080],
+  "brand": {
+    "ink":"#000e11", "surface":"#004254", "deep":"#005030",
+    "white":"#f8feff", "muted":"#c0dedf",
+    "ice":"#44eaff", "mint":"#47ffd0", "lime":"#70ff48",
+    "blue":"#00caff", "green":"#59ff38", "aqua":"#00ffe1",
+    "trail":["#00a8ff","#00f4ff","#42ff89","#76ff2d"],
+    "signature":["#8aff36","#21ff91","#00e9ff"],
+    "glass":["#c7ffff","#4de9e5","#63ff63"]
+  },
+  "state":{"waiting":"muted","active":"ice","input":"ice","approved":"lime","rework":"mint","unknown":"white"},
+  "font":"Inter",
+  "styles":{
+    "display":[152,800,-0.048], "name":[116,800,-0.04310345], "chapter":[92,800,-0.048],
+    "phrase":[72,600,-0.04], "term":[48,600,-0.015], "label":[36,600,0],
+    "subtitle":[44,400,0], "code":[34,600,0.015], "number":[86,800,-0.04]
+  },
+  "motion":{"rise":0.56,"wordGap":0.105,"attach":0.47,"camera":1.12}
+}

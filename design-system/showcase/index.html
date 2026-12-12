@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Guided SDLC Academy · Video Design System</title>
+<style>
+@font-face{font-family:Inter;src:url(composition/assets/inter-latin-600-normal.woff2);unicode-range:U+0000-024F}
+@font-face{font-family:Inter;src:url(composition/assets/inter-cyrillic-600-normal.woff2);unicode-range:U+0400-052F}
+*{box-sizing:border-box}body{margin:0;background:#000e11;color:#f8feff;font:16px Inter,sans-serif}
+main{width:min(96%,1440px,151vh);margin:2vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(18px,2vw,28px);margin:10px 0;letter-spacing:-.04em}b{color:#47ffd0}small,a{color:#c0dedf}
+video{background:#000e11;display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0 18px;gap:6px}
+button{color:#c0dedf;font:inherit;font-size:clamp(13px,1.3vw,17px);padding:12px 4px;cursor:pointer;background:transparent;border:0;border-top:2px solid #004254}
+button:hover,button[aria-current]{color:#47ffd0;border-color:currentColor}button[aria-current]{background:#003033}
+time{font-size:.77em;display:block;margin-bottom:5px;font-variant-numeric:tabular-nums}
+@media(max-width:750px){nav{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main><header><h1>Human Guided <b>SDLC</b> Academy</h1><small>Video Design System　/　46 с　/　Без звука</small></header>
+<video controls playsinline preload="auto" src="../../output/phase7/showcase.mp4"></video>
+<nav aria-label="Перейти к семейству сцен">
+<button data-start="0"><time>00:00</time>Brand</button><button data-start="6"><time>00:06</time>Typography</button>
+<button data-start="13"><time>00:13</time>Concept</button><button data-start="21"><time>00:21</time>Product</button>
+<button data-start="30"><time>00:30</time>Process</button><button data-start="38"><time>00:38</time>Data</button></nav>
+<footer><small>Редактор показывает настройку Flow 0.1. История запуска и задачи для сравнения приведены для примера.</small>
+<a href="../../output/phase7/showcase-contact.jpg">Контактный лист</a></footer>
+</main><script>
+const v=document.querySelector('video'), buttons=[...document.querySelectorAll('button')]
+for(const b of buttons)b.onclick=()=>{v.currentTime=Number(b.dataset.start);v.play()}
+function update(){
+ const selected=buttons.filter(b=>Number(b.dataset.start)<=v.currentTime).at(-1)
+ for(const b of buttons)if(b===selected)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')
+}
+v.ontimeupdate=update;update()
+</script></body></html>
