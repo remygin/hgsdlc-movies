@@ -8,17 +8,17 @@
 
 ## E02 · Как работает Human Guided SDLC
 
-**[Исследовательская версия V8.3.2](reviews/E02/preview.mp4)** · 05:32,933 · Full HD · 30 кадров/с · Git LFS
+**[Исследовательская версия V8.4 с голосом Max](reviews/E02/preview.mp4)** · 05:27,400 · Full HD · 30 кадров/с · Git LFS
 
-В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил ИИ-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Временный голос — Milena.
+В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил ИИ-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Речь записана семью смысловыми блоками. Время передачи документа, возврата и показа обеих попыток привязано к словам диктора.
 
-Сценарий и постановка предложены на рассмотрение. Прежние решения по этим этапам утратили актуальность. Gate 4 открыт.
+Бриф согласован. Для сценария и постановки нужны актуальные решения по Gate 2 и 3. Gate 4 открыт. Фильм доступен для просмотра.
 
 - [Отчёт о сборке](reviews/E02/production-report.md) содержит таймкоды демонстрации и результаты технических проверок.
 - [Качество съёмки](reviews/E02/product-capture-quality-report.md) показывает, сколько времени на чтение остаётся в каждом из 19 фрагментов интерфейса.
-- [Художественная рецензия](reviews/E02/creative-review.md) сопоставляет обе редакции и разбирает движение в изменённых сценах.
+- [Художественная рецензия](reviews/E02/creative-review.md) показывает, как голос и движение помогают проследить за замечанием инженера.
 
-Для сравнения сохранены [предыдущая версия V8.3.1](https://github.com/remygin/hgsdlc-movies/tree/c5be1863e6b1e8b28ff4c567406403798bf2a496/reviews/E02), [комплект V8.2](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
+Для сравнения сохранены [V8.3.2 с Milena](https://github.com/remygin/hgsdlc-movies/tree/6c948798d3a8f1cf200d584e77f33febbbd2dbcc/reviews/E02), [V8.3.1](https://github.com/remygin/hgsdlc-movies/tree/c5be1863e6b1e8b28ff4c567406403798bf2a496/reviews/E02), [комплект V8.2](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
 
 В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 
@@ -72,6 +72,10 @@ npm run episode -- review-target episodes/EP-001-example technical
 ```
 
 Запись использует закреплённый SHA и версию учебной фикстуры. Изменение SHA выполняйте явно через `npm run platform -- update-lock episodes/EP-001-example` с повторной рецензией. Для готовой HTML-композиции предусмотрены `npm run cut -- preview episodes/EP-001-example` и, после QA и Gate 4, `npm run cut -- final episodes/EP-001-example`. Первая команда формирует также timeline, контактный лист и машинный QA. Вторая выдаёт копию одобренных байтов с release.json. Порядок действий, возврат на доработку и поля реестра разобраны в [процессе производства](docs/production-workflow.md) и [контракте артефактов](docs/artifacts.md).
+
+## Голос Academy
+
+Для черновика используйте локальную Milena. Для русской озвучки по умолчанию выбран Max из ElevenLabs. [Руководство по голосу](standards/voice-identity.md) описывает подачу, ударения и контрольную начитку. [Профили](voiceover/profiles.json) хранят настройки. Перед передачей текста в MCP получите разрешение и согласуйте расходы. [Импорт и кэш](docs/recording-and-voice.md#озвучка) позволяют повторно собрать фильм из локальных файлов.
 
 ## Регрессионные проверки и публичный Git
 
