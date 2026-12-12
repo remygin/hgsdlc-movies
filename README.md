@@ -4,7 +4,13 @@
 
 [Предлагаемая образовательная программа](curriculum/README.md) · [Каталог уроков](curriculum/episode-catalog.md) · [Решения по первой публикации и пилоту](curriculum/curriculum-design-report.md) · [Сценарная мастерская](narrative/README.md)
 
-Для Academy принято художественное направление [Phase 6.5](design-system/phase65/README.md). [Video Design System](design-system/video-brand/README.md) и [46-секундный Showcase](design-system/showcase/README.md) показывают шесть семейств сцен. Сценарий E02 V6.5 ожидает согласования.
+Для Academy принято художественное направление [Phase 6.5](design-system/phase65/README.md). [Video Design System](design-system/video-brand/README.md) и [46-секундный Showcase](design-system/showcase/README.md) показывают шесть семейств сцен.
+
+## E02 · Как работает Human Guided SDLC
+
+На рассмотрении редакция V8.1. В [сценарии](narrative/pilot/E02/candidate-v8.1/script.md) семь смысловых блоков. В [карте сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md) каждая реплика привязана к плану и времени черновой начитки. [Текст диктора](narrative/pilot/E02/candidate-v8.1/narration.md) можно читать без режиссёрских пометок.
+
+Для демонстрации возврата на доработку доступна [учебная фикстура](recording/fixtures/input-checks.md). [Генератор страницы просмотра](tools/episode/study-page/README.md) собирает локальный плеер из материалов рабочего эпизода. Видео и данные стенда остаются у автора.
 
 В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Выбор сценария остаётся за пользователем. Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 

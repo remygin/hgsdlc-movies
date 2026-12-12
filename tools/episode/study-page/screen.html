@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>$episode · $title · $version</title>
+<style>$css</style></head>
+<body>
+<header>
+<div class="academy">
+<svg viewBox="0 0 56 26" width="48" height="24" fill="none" aria-hidden="true"><defs><linearGradient id="t" x1="0" x2="1"><stop stop-color="#00baff"/><stop offset=".45" stop-color="#00f4ff"/><stop offset="1" stop-color="#76ff2d"/></linearGradient></defs>
+<path d="M28 13C20 4 17 2 12.5 2a11 11 0 0 0 0 22C17 24 20 22 28 13S39 2 43.5 2a11 11 0 0 1 0 22C39 24 36 22 28 13Z" stroke="url(#t)" stroke-width="2.8"/></svg>
+<span><strong>Human Guided <b>SDLC</b></strong> Academy</span>
+</div>
+<nav class="tools" aria-label="Материалы эпизода">$brief $report
+<button id="library"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 8h16"/></svg>Документы</button></nav>
+</header>
+<main>
+<section class="screen" aria-labelledby="title">
+<div class="headline"><div class="eyebrow"><span>$episode</span><i></i> $version <i></i> $duration <i></i> <span class="lab">Исследовательский аниматик</span></div>
+<h1 id="title">$title</h1></div>
+<div class="reel">$video</div>
+<div class="transport"><div class="now"><button id="now" title="Открыть текущий план в раскадровке"></button><label class="picker"><span id="caption"></span><select id="choose" aria-label="Выбрать смысловой блок">$options</select></label></div><small>Черновой голос</small></div>
+<nav id="chapters" aria-label="Смотреть по смысловым блокам">$chapters</nav>
+</section>
+<aside aria-label="Материалы к просмотру">
+<nav id="tabs" aria-label="Разделы просмотра">
+<button data-show="speech" aria-pressed="true" aria-controls="speech">Сценарий</button>
+<button data-show="board" aria-pressed="false" aria-controls="board">Раскадровка</button>
+<button data-show="issues" aria-pressed="false" aria-controls="issues">Замечания<sup>$count</sup></button>
+<button data-show="gates" aria-pressed="false" aria-controls="gates">Решения</button>
+</nav>
+<div class="context"><span id="hint">Таймкод ведёт к реплике</span><label><input id="follow" type="checkbox" checked><span aria-hidden="true"></span>Автопрокрутка</label></div>
+<div id="speech" tabindex="0" class="pane" aria-label="Текст диктора">$script</div>
+<div id="board" tabindex="0" class="pane" hidden aria-label="Планы эпизода">$board</div>
+<div id="issues" tabindex="0" class="pane" hidden aria-label="Замечания к версии"><h2>Открытые замечания</h2>$issues</div>
+<div id="gates" tabindex="0" class="pane" hidden aria-label="Необходимые решения"><h2>На рассмотрение · $version</h2>
+<p>Решения принимаются по очереди. Для каждого этапа можно согласовать версию (Approve), вернуть на доработку (Rework) или отклонить (Reject).</p>
+<p>$packet</p>$decisions
+<p class="notice">Страница открыта для просмотра. Исследовательский монтаж и голос остаются черновыми.</p>
+<small>SHA-256 beats.json · $hash…</small></div>
+</aside>
+</main>
+<dialog id="reader" aria-label="Чтение материалов"><div class="bar"><button id="back">← Документы</button><a id="raw" target="_blank" rel="noopener">Открыть файл ↗</a><button type="button" class="close" aria-label="Закрыть документы">×</button></div><div id="view" tabindex="0"></div></dialog>
+<template id="index"><h1>Документы $episode</h1><div class="index">$docs</div></template>
+$full_docs
+<dialog id="zoom" aria-label="Кадр плана"><div class="bar"><span id="frame-name"></span><button type="button" class="close" aria-label="Закрыть кадр">×</button></div><img alt=""></dialog>
+<script>const cuts=$timing;
+$js</script></body></html>

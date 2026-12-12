@@ -1,0 +1,91 @@
+id: input-checks-v1
+version: "0.1"
+canonical_name: input-checks-v1@0.1
+title: Проверка входных данных
+description: Уточнить требование, подготовить отчёт, проверить результат.
+start_node_id: prepare
+failure_node_id: fail
+fail_on_missing_declared_output: true
+fail_on_missing_expected_mutation: true
+nodes:
+  - id: prepare
+    type: command
+    title: Подготовить вопрос
+    execution_context: []
+    instruction: |
+      set -eu
+      current=$(ls -d .hgsdlc/nodes/prepare/attempt-* | sort | tail -n 1)
+      cat > "$current/question.json" <<'FORM'
+      {"kind":"human-form","title":"Проверка входных данных","fields":[{"id":"answer","type":"textarea","label":"Что делать, если поле пустое?","required":true,"value":""}]}
+      FORM
+    produced_artifacts:
+      - { scope: run, path: question.json, required: true }
+    expected_mutations: []
+    on_success:
+      transition: clarify
+  - id: clarify
+    type: human_input
+    title: Уточнить требование
+    assignee: TEAM_MEMBER
+    instruction: Укажите, как система должна отвечать на пустое поле.
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_ref, node_id: prepare, path: question.json, modifiable: true }
+    produced_artifacts:
+      - { scope: run, path: question.json, required: true, modifiable: true }
+    expected_mutations: []
+    on_submit:
+      transition: checks
+    on_rework:
+      transition: prepare
+  - id: checks
+    type: command
+    title: Подготовить отчёт
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_ref, node_id: clarify, path: question.json }
+    instruction: |
+      set -eu
+      current=$(ls -d .hgsdlc/nodes/checks/attempt-* | sort | tail -n 1)
+      answer=$(ls .hgsdlc/nodes/clarify/attempt-*/question.json | sort | tail -n 1)
+      grep -Fq 'Показать ошибку' "$answer"
+      <#if ((step["review"].rework_instruction)!"")?contains("Добавьте проверку пустого поля")>
+      printf '%s\n' 'Assignee instruction:' 'Добавьте проверку пустого поля' > "$current/feedback.txt"
+      <#else>
+      : > "$current/feedback.txt"
+      </#if>
+      echo '# Проверка входных данных' > "$current/report.md"
+      echo '' >> "$current/report.md"
+      echo 'Заполненное поле → принять значение.' >> "$current/report.md"
+      if grep -Fq 'Добавьте проверку пустого поля' "$current/feedback.txt"; then
+        echo '' >> "$current/report.md"
+        echo 'Пустое поле → показать ошибку.' >> "$current/report.md"
+      fi
+    produced_artifacts:
+      - { scope: run, path: report.md, required: true }
+    expected_mutations: []
+    on_success:
+      transition: review
+  - id: review
+    type: human_approval
+    title: Согласовать отчёт
+    assignee: TEAM_MEMBER
+    instruction: Проверьте, все ли случаи есть в отчёте.
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_ref, node_id: checks, path: report.md }
+    review_artifacts: []
+    allowed_actions: [approve, rework]
+    on_approve:
+      transition: done
+    on_rework:
+      transition: checks
+  - id: done
+    title: Завершение
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []
+  - id: fail
+    title: Ошибка
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []
