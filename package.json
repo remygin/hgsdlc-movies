@@ -1,0 +1,29 @@
+{
+  "name": "hgsdlc-movies",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "hf": "node tools/media/hyperframes.mjs",
+    "smoke:prepare": "node tools/media/prepare-smoke.mjs",
+    "smoke:check": "npm run --silent smoke:prepare && npm run --silent hf -- check compositions/smoke --json",
+    "smoke:preview": "npm run --silent smoke:prepare && npm run --silent hf -- preview compositions/smoke --no-open",
+    "smoke:render": "npm run --silent smoke:prepare && npm run --silent hf -- render compositions/smoke --fps 30 --quality looks -o output/smoke.mp4 && node tools/media/check-smoke.mjs",
+    "media": "node tools/media/media.mjs",
+    "episode": "node tools/episode/episode.mjs",
+    "record": "node --env-file-if-exists=.env recording/playwright/record.mjs",
+    "voice": "node --env-file-if-exists=.env voiceover/voice.mjs",
+    "platform": "python3 tools/platform/platform.py",
+    "cut": "node tools/episode/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "ajv": "8.20.0",
+    "gsap": "3.14.2",
+    "hyperframes": "0.10.36",
+    "playwright": "1.66.0"
+  }
+}

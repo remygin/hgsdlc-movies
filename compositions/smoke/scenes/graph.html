@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #graph-scene { position: absolute; inset: 0; }
+    #graph-copy { position: absolute; left: 132px; top: 104px; }
+    #graph-copy h2 { margin-top: 12px; }
+    #graph-row { position: absolute; left: 132px; top: 292px; display: flex; align-items: center; }
+    .node { display: grid; width: 232px; height: 98px; place-content: center; background: var(--white); border: 2px solid var(--secondary); border-radius: 14px; color: var(--ink); font-size: 30px; font-weight: 700; }
+    .edge { width: 140px; height: 3px; background: var(--rule); transform-origin: left center; }
+    #graph-emphasis { position: absolute; left: 132px; top: 441px; font-size: 31px; font-weight: 700; color: var(--active); margin: 0; }
+  </style>
+  <section id="graph-scene" data-composition-id="graph" data-width="1280" data-height="720">
+    <header id="graph-copy"><p class="kicker">Тестовый граф</p><h2 class="graph-title">Путь сигнала</h2></header>
+    <div id="graph-row"><div id="node-a" class="node">Вход</div><div id="edge-a" class="edge"></div><div id="node-b" class="node">Шаг</div><div id="edge-b" class="edge"></div><div id="node-c" class="node">Выход</div></div>
+    <p id="graph-emphasis">Сигнал получен</p>
+  </section>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#graph-copy', { x: 30 }, { x: 0, duration: 0.35, ease: 'power2.out' }, 0);
+    for (const [index, id] of ['#node-a', '#node-b', '#node-c'].entries()) {
+      tl.fromTo(id, { backgroundColor: '#ffffff', color: '#202728' }, { backgroundColor: '#2c5653', color: '#ffffff', duration: 0.18 }, 0.4 + index * 1.4);
+    }
+    for (const [index, id] of ['#edge-a', '#edge-b'].entries()) {
+      tl.fromTo(id, { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: 'power1.inOut' }, 0.82 + index * 1.4);
+    }
+    tl.fromTo('#graph-emphasis', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }, 3.45);
+    window.__timelines.graph = tl;
+  </script>
+</template>

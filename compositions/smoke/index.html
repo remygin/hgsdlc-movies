@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><title>Проверка композиции</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/smoke.css">
+  <script src="assets/gsap.min.js"></script>
+</head>
+<body>
+  <main id="canvas" data-composition-id="smoke" data-start="0" data-duration="12" data-width="1280" data-height="720" data-fps="30">
+    <div id="intro" class="clip frame" data-composition-id="intro" data-composition-src="scenes/intro.html" data-start="0" data-duration="3.4" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+    <div id="graph" class="clip frame" data-composition-id="graph" data-composition-src="scenes/graph.html" data-start="3.4" data-duration="8.6" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+    <div id="caption" class="clip caption" data-start="7.15" data-duration="4.85" data-track-index="1" data-track-kind="captions"><span>Подсветка дошла до третьего узла.</span></div>
+    <audio id="reference-audio" src="assets/sync.wav" data-start="0" data-duration="12" data-track-index="2"></audio>
+  </main>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.smoke = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

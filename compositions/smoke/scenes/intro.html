@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #intro-scene { position: absolute; inset: 0; }
+    #intro-copy { position: absolute; left: 132px; top: 242px; }
+    #intro-copy h1 { margin-top: 18px; }
+    #intro-rule { margin-top: 34px; width: 120px; height: 6px; background: var(--active); transform-origin: left center; }
+  </style>
+  <section id="intro-scene" data-composition-id="intro" data-width="1280" data-height="720">
+    <div id="intro-copy"><p class="kicker">HGSDLC Academy</p><h1 class="title">Проверка композиции</h1><div id="intro-rule"></div></div>
+  </section>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#intro-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 0);
+    tl.to('#intro-copy', { x: -48, opacity: 0.1, duration: 0.28, ease: 'power2.in' }, 3.12);
+    window.__timelines.intro = tl;
+  </script>
+</template>

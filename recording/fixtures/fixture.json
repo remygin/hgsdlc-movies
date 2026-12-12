@@ -1,0 +1,6 @@
+{
+  "target": "fixture", "path": "/",
+  "initial": {"text":"Готово к записи"},
+  "steps":[{"id":"confirm","action":"click","target":{"role":"button","name":"Выполнить шаг"}}],
+  "final":{"text":"Шаг выполнен"}, "redact":[]
+}

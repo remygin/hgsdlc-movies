@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "project": {
+    "title": "Черновик эпизода",
+    "topic": "Уточнить тему в брифе",
+    "language": "ru", "aspect": "16:9", "fps": 30, "target_duration": 6,
+    "motion_backend": "hyperframes", "image_backend": "local-assets"
+  },
+  "academy": {"mode": "tutorial", "arc": "how_it_works"},
+  "visual": {},
+  "beats": [{
+    "id": "b01", "duration": 6, "purpose": "Ориентация",
+    "headline": "", "narration": "", "silent_purpose": "Заготовка для согласования результата",
+    "visual_intent": "Показать результат, определённый в брифе",
+    "transition": "cut", "layers": [],
+    "academy": {"objective": "Сформулировать наблюдаемый результат", "material": "title", "actions": [], "claims": [], "artifacts": []}
+  }]
+}

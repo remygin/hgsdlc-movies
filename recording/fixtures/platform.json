@@ -1,0 +1,6 @@
+{
+  "target":"platform","path":"/#/overview",
+  "initial":{"text":"Нет открытых гейтов"},
+  "steps":[{"id":"open-inbox","action":"click","target":{"role":"link","name":"Открыть входящие"}}],
+  "final":{"css":".gates-inbox-table-card"}, "redact":[]
+}
