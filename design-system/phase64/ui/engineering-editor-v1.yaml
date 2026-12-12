@@ -1,0 +1,36 @@
+id: engineering-review
+version: "0.1"
+canonical_name: engineering-review@0.1
+title: Работа с требованием
+description: Учебная фикстура для чтения версии и графа в редакторе.
+start_node_id: prepare-spec
+failure_node_id: done
+fail_on_missing_declared_output: false
+fail_on_missing_expected_mutation: false
+nodes:
+  - id: prepare-spec
+    title: Подготовить спецификацию
+    type: ai
+    routing_type: static
+    execution_context: []
+    instruction: Опиши требование и критерии приёмки.
+    produced_artifacts: []
+    expected_mutations: []
+    on_success:
+      transition: review
+  - id: review
+    title: Проверить спецификацию
+    type: human_approval
+    execution_context: []
+    review_artifacts: []
+    allowed_actions: [approve, rework]
+    on_approve:
+      transition: done
+    on_rework:
+      transition: prepare-spec
+  - id: done
+    title: Завершение
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []

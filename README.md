@@ -4,7 +4,9 @@
 
 [Предлагаемая образовательная программа](curriculum/README.md) · [Каталог уроков](curriculum/episode-catalog.md) · [Решения по первой публикации и пилоту](curriculum/curriculum-design-report.md) · [Сценарная мастерская](narrative/README.md)
 
-Для пилота E02 «Как работает HGSDLC» доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Выбор сценария остаётся за пользователем. Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
+Текущая [проба E02 «Как работает Human Guided SDLC»](design-system/phase65/README.md) посвящена инженерному процессу команды. Редакция V6.5 ожидает согласования.
+
+В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Выбор сценария остаётся за пользователем. Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 
 ## Запуск с чистого checkout
 
