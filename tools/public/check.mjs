@@ -12,15 +12,30 @@ const markers = [
   /(?:^|\n)(?:[A-Z0-9_]*(?:API_KEY|SECRET|PASSWORD|ACCESS_TOKEN))\s*=\s*["']?[A-Za-z0-9/+._=-]{12,}/,
 ];
 
+const reportNames = ['production-report.md','product-capture-quality-report.md','creative-review.md'];
+const previews = new Map();
+const reports = new Map();
+const lfsPointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\noid sha256:([a-f0-9]{64})\nsize [1-9]\d*\n$/;
+
 function check(file,mode,oid) {
+  const review = /^reviews\/(E\d{2,})\/([^/]+)$/.exec(file);
+  const preview = review?.[2] === 'preview.mp4';
+  if (file.startsWith('reviews/') && !preview && !reportNames.includes(review?.[2])) return 'вне комплекта для просмотра';
   if ((file.startsWith('episodes/') && file !== 'episodes/README.md') ||
-      (file !== '.env.example' && privatePath.test(file))) return 'локальный материал';
+      (file !== '.env.example' && !preview && privatePath.test(file))) return 'локальный материал';
   if (!['100644','100755'].includes(mode)) return 'ссылка или вложенный репозиторий';
   if (Number(git('cat-file','-s',oid)) > 8*1024*1024) return 'требуется отдельная проверка крупного файла';
   const raw = git('cat-file','blob',oid);
   if (raw.includes(0)) return 'двоичный материал требует отдельного решения о публикации';
   const body = raw.toString('utf8');
   if (markers.some(rule=>rule.test(body))) return 'возможная учётная информация';
+  if (preview) {
+    const pointer = lfsPointer.exec(body);
+    if (!pointer) return 'для preview.mp4 нужен указатель Git LFS';
+    previews.set(review[1],pointer[1]);
+  } else if (review) {
+    reports.set(file,body);
+  }
   if (file.endsWith('.json')) {
     try {
       const data = JSON.parse(body);
@@ -41,6 +56,15 @@ try {
     const [mode,second,third] = record.slice(0,tab).split(' ');
     const reason = scope === 'staged' && third !== '0' ? 'незавершённое слияние' : check(file,mode,scope === 'staged' ? second : third);
     if (reason) { failures++; console.error(JSON.stringify(file) + ' — ' + reason); }
+  }
+  for (const [episode,sha] of previews) {
+    for (const name of reportNames) {
+      const file = 'reviews/' + episode + '/' + name;
+      if (!reports.get(file)?.includes('`' + sha + '`')) {
+        console.error(file + ' — нет отчёта с SHA-256 текущего preview.mp4');
+        failures++;
+      }
+    }
   }
   console.log('Проверено Git-объектов: ' + records.length + ', замечаний: ' + failures);
   if (failures) process.exitCode = 1;

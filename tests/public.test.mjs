@@ -25,3 +25,42 @@ test('credential findings report filenames only',t=>{
   const check=spawnSync(process.execPath,[path.join(root,'tools/public/check.mjs')],{cwd:dir,encoding:'utf8'});
   assert.equal(check.status,1);assert.match(check.stderr,/sample.txt/);assert.ok(!(check.stdout+check.stderr).includes(sample));
 });
+
+test('public preview requires an LFS pointer and three reports for the same Git version',t=>{
+  const dir=temp(t);
+  const git=(...args)=>execFileSync('git',args,{cwd:dir,stdio:'pipe'}).toString();
+  const check=(scope='staged')=>spawnSync(process.execPath,[path.join(root,'tools/public/check.mjs'),scope],{cwd:dir,encoding:'utf8'});
+  git('init','-q');
+  fs.copyFileSync(path.join(root,'.gitignore'),path.join(dir,'.gitignore'));
+  const folder='reviews/E02/';
+  fs.mkdirSync(path.join(dir,folder),{recursive:true});
+  const video=folder+'preview.mp4';
+  const sha='a'.repeat(64);
+  const pointer='version https://git-lfs.github.com/spec/v1\noid sha256:'+sha+'\nsize 1234\n';
+  write(dir,video,'raw preview');
+  write(dir,folder+'draft.md','private draft');
+  write(dir,folder+'take.mp4',pointer);
+  git('add','reviews');
+  assert.equal(git('ls-files').trim(),video);
+  assert.match(check().stderr,/Git LFS/);
+  write(dir,video,pointer);
+  git('add',video);
+  assert.match(check().stderr,/SHA-256/);
+  for (const name of ['production-report','product-capture-quality-report','creative-review']) {
+    write(dir,folder+name+'.md','SHA-256 MP4 — `'+sha+'`\n');
+  }
+  git('add','reviews');
+  assert.equal(check().status,0);
+  git('-c','user.name=Test','-c','user.email=test@example.com','commit','-qm','Review');
+  write(dir,video,pointer.replace(sha,'b'.repeat(64)));
+  git('add',video);
+  write(dir,video,pointer);
+  assert.match(check().stderr,/SHA-256/);
+  assert.equal(check('HEAD').status,0);
+  git('add',video);
+  git('add','-f',folder+'take.mp4');
+  assert.match(check().stderr,/take\.mp4/);
+  fs.copyFileSync(path.join(root,'.gitattributes'),path.join(dir,'.gitattributes'));
+  assert.match(git('check-attr','filter','--',video),/filter: lfs/);
+  assert.match(git('check-attr','filter','--','episodes/EP-002-e02/previews/preview.mp4'),/unspecified/);
+});

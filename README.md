@@ -8,11 +8,19 @@
 
 ## E02 · Как работает Human Guided SDLC
 
-На рассмотрении редакция V8.1. В [сценарии](narrative/pilot/E02/candidate-v8.1/script.md) семь смысловых блоков. В [карте сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md) каждая реплика привязана к плану и времени черновой начитки. [Текст диктора](narrative/pilot/E02/candidate-v8.1/narration.md) можно читать без режиссёрских пометок.
+**[Production Preview MP4](reviews/E02/preview.mp4)** · 05:27,5 · Full HD · 187 МБ · Git LFS
 
-Для демонстрации возврата на доработку доступна [учебная фикстура](recording/fixtures/input-checks.md). [Генератор страницы просмотра](tools/episode/study-page/README.md) собирает локальный плеер из материалов рабочего эпизода. Видео и данные стенда остаются у автора.
+Фильм собран по согласованному [сценарию V8.1](narrative/pilot/E02/candidate-v8.1/script.md). В этой версии звучит временная озвучка Milena. Автору предстоит посмотреть фильм со звуком и принять решение по Gate 4.
 
-В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Выбор сценария остаётся за пользователем. Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
+- [Production Report](reviews/E02/production-report.md) описывает три акта фильма и результаты технических проверок.
+- [Product Capture Quality Report](reviews/E02/product-capture-quality-report.md) показывает, как изменилась читаемость интерфейса после пересъёмки.
+- [Creative Review](reviews/E02/creative-review.md) разбирает все 40 монтажных переходов с таймкодами.
+
+В [карте сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md) каждая реплика привязана к плану и времени черновой начитки. [Текст диктора](narrative/pilot/E02/candidate-v8.1/narration.md) можно читать без режиссёрских пометок.
+
+Для демонстрации возврата на доработку доступна [учебная фикстура](recording/fixtures/input-checks.md). [Генератор страницы просмотра](tools/episode/study-page/README.md) собирает локальный плеер из материалов рабочего эпизода. Исходные дубли и данные стенда остаются у автора.
+
+В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 
 ## Запуск с чистого checkout
 
