@@ -1,0 +1,351 @@
+[
+  {
+    "repository": "https://github.com/pbakaus/impeccable",
+    "commit": "d5d8b7526ed8818e8715ae446ed60dc3d949c900",
+    "license": "Apache-2.0",
+    "license_file": "licenses/pbakaus--impeccable.txt",
+    "license_sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+    "materials": [
+      {
+        "path": ".agents/skills/impeccable/SKILL.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/SKILL.md",
+        "sha256": "a11f791e6224801ce30ccc89ddb29f988634bd5fa91b46b61538a40397893343",
+        "name": "impeccable"
+      },
+      {
+        "path": ".agents/skills/impeccable/reference/bolder.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/reference/bolder.md",
+        "sha256": "e8b19038cf77f744939b7052aa861f703e55207f507e9f180f0a6e5bc31e28f7"
+      },
+      {
+        "path": ".agents/skills/impeccable/reference/typeset.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/reference/typeset.md",
+        "sha256": "f943b43e009cedb13e97ab3c44049950b905b36b4325cfefc2155ea810d1b626"
+      },
+      {
+        "path": ".agents/skills/impeccable/reference/critique-rubric.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/reference/critique-rubric.md",
+        "sha256": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866"
+      },
+      {
+        "path": ".agents/skills/impeccable/reference/animate.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/reference/animate.md",
+        "sha256": "e9309714d669e197e953ff0e6d62d707d8f4bcfe17772ccad50a2da37d4c1be1"
+      },
+      {
+        "path": ".agents/skills/impeccable/reference/polish.md",
+        "url": "https://github.com/pbakaus/impeccable/blob/d5d8b7526ed8818e8715ae446ed60dc3d949c900/.agents/skills/impeccable/reference/polish.md",
+        "sha256": "447c77b2b623b9a59c40e8df5c6c4e5faaf80cec17295be9099d9c8d9c37f851"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/emilkowalski/skills",
+    "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+    "license": "MIT",
+    "license_file": "licenses/emilkowalski--skills.txt",
+    "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+    "materials": [
+      {
+        "path": "skills/animation-vocabulary/SKILL.md",
+        "url": "https://github.com/emilkowalski/skills/blob/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/animation-vocabulary/SKILL.md",
+        "sha256": "7e0593f58ad717324713112311d0460db336965c1ce063986586e3db3df2d837",
+        "name": "animation-vocabulary"
+      },
+      {
+        "path": "skills/animation-performance/SKILL.md",
+        "url": "https://github.com/emilkowalski/skills/blob/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/animation-performance/SKILL.md",
+        "sha256": "fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099",
+        "name": "animation-performance"
+      },
+      {
+        "path": "skills/apple-design/SKILL.md",
+        "url": "https://github.com/emilkowalski/skills/blob/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/apple-design/SKILL.md",
+        "sha256": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8",
+        "name": "apple-design"
+      },
+      {
+        "path": "skills/choreograph/SKILL.md",
+        "url": "https://github.com/emilkowalski/skills/blob/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/choreograph/SKILL.md",
+        "sha256": "1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6",
+        "name": "choreograph"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/greensock/gsap-skills",
+    "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "license": "MIT",
+    "license_file": "licenses/greensock--gsap-skills.txt",
+    "license_sha256": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
+    "materials": [
+      {
+        "path": "skills/gsap-core/SKILL.md",
+        "url": "https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core/SKILL.md",
+        "sha256": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3",
+        "name": "gsap-core"
+      },
+      {
+        "path": "skills/gsap-timeline/SKILL.md",
+        "url": "https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline/SKILL.md",
+        "sha256": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02",
+        "name": "gsap-timeline"
+      },
+      {
+        "path": "skills/gsap-plugins/SKILL.md",
+        "url": "https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins/SKILL.md",
+        "sha256": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4",
+        "name": "gsap-plugins"
+      },
+      {
+        "path": "skills/gsap-utils/SKILL.md",
+        "url": "https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-utils/SKILL.md",
+        "sha256": "1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba",
+        "name": "gsap-utils"
+      },
+      {
+        "path": "skills/gsap-performance/SKILL.md",
+        "url": "https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance/SKILL.md",
+        "sha256": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e",
+        "name": "gsap-performance"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/LottieFiles/motion-design-skill",
+    "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+    "license": "MIT",
+    "license_file": "licenses/LottieFiles--motion-design-skill.txt",
+    "license_sha256": "9fc2e8685daa09e28d54b6afa8a38f168417c5735a3cd676c80c159785e93a80",
+    "materials": [
+      {
+        "path": "skills/motion-design/SKILL.md",
+        "url": "https://github.com/LottieFiles/motion-design-skill/blob/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb/skills/motion-design/SKILL.md",
+        "sha256": "c639050706d07e62501db06c90c644d24d4815d5c05908b64771e1bf775778d7",
+        "name": "motion-design"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/motion-skills",
+    "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/motion-art-direction/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/motion-art-direction/SKILL.md",
+        "sha256": "0337edf7c93b8e130bd7658e3d43f546c46f333cacbb2bb970613d65d340c5de",
+        "name": "motion-art-direction"
+      },
+      {
+        "path": "skills/animation-principles/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/animation-principles/SKILL.md",
+        "sha256": "21637766f8ae115f427ab086ec903106b3dfa5eac7fdf05d9926e4b557bff892",
+        "name": "animation-principles"
+      },
+      {
+        "path": "skills/animated-infographic/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/animated-infographic/SKILL.md",
+        "sha256": "154afc178c2ecdcb7f4359cea2a06b8f48615347328b909ed117bbe4c1f0e17b",
+        "name": "animated-infographic"
+      },
+      {
+        "path": "skills/explainer-video/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/explainer-video/SKILL.md",
+        "sha256": "7f437af294cee889046f30482c688cdad5cd339dd0dbb262bfd5e5396594484a",
+        "name": "explainer-video"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/motion-design-skills",
+    "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/shot-composition/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-design-skills/blob/1af52293e16d104cf95e2f56f8b13b73a1e5d476/skills/shot-composition/SKILL.md",
+        "sha256": "c2bbedc1d615ba9969755054bae4fb9d6733df17226b8010b02e064e7838f0c1",
+        "name": "shot-composition"
+      },
+      {
+        "path": "skills/motion-background/SKILL.md",
+        "url": "https://github.com/iart-ai/motion-design-skills/blob/1af52293e16d104cf95e2f56f8b13b73a1e5d476/skills/motion-background/SKILL.md",
+        "sha256": "2eeb78bb147dac3b128afc05d4c108249c15ad83ba97cd2ceb7f7fcb24b5e5ea",
+        "name": "motion-background"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/kinetic-typography-skills",
+    "commit": "d87bc83a5f143e6277738d6745b238aae408751d",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/kinetic-typography/SKILL.md",
+        "url": "https://github.com/iart-ai/kinetic-typography-skills/blob/d87bc83a5f143e6277738d6745b238aae408751d/skills/kinetic-typography/SKILL.md",
+        "sha256": "0e45dfdf8393137b61fcccf5c681c05dcde053076c5dd61f7b6ca0765290f77e",
+        "name": "kinetic-typography"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/adamperlis/video-skills",
+    "commit": "5187e6da83bd13106a0a024e3d603d71032c66bc",
+    "license": "MIT",
+    "license_file": "licenses/adamperlis--video-skills.txt",
+    "license_sha256": "88b1998731e8f5c59754e4dea35745abb6557e397b7dc2eba47959f06a55989c",
+    "materials": [
+      {
+        "path": "skills/brand-film/SKILL.md",
+        "url": "https://github.com/adamperlis/video-skills/blob/5187e6da83bd13106a0a024e3d603d71032c66bc/skills/brand-film/SKILL.md",
+        "sha256": "4f44ea62208052d51443af38cba9def03095e538b4659cbe4d2ca72b471beb15",
+        "name": "brand-film"
+      },
+      {
+        "path": "skills/feature-video/SKILL.md",
+        "url": "https://github.com/adamperlis/video-skills/blob/5187e6da83bd13106a0a024e3d603d71032c66bc/skills/feature-video/SKILL.md",
+        "sha256": "5c8baba9ec77688a9b973476e6216c324b4501b425d1abcd26dbc94959890646",
+        "name": "feature-video"
+      },
+      {
+        "path": "skills/narrated-product-film/SKILL.md",
+        "url": "https://github.com/adamperlis/video-skills/blob/5187e6da83bd13106a0a024e3d603d71032c66bc/skills/narrated-product-film/SKILL.md",
+        "sha256": "8f3b155a1a1ed5161dca76f885f9555e60683796a0cfed3312e14c0fc3b804dd",
+        "name": "narrated-product-film"
+      },
+      {
+        "path": "skills/video-brand-system/SKILL.md",
+        "url": "https://github.com/adamperlis/video-skills/blob/5187e6da83bd13106a0a024e3d603d71032c66bc/skills/video-brand-system/SKILL.md",
+        "sha256": "e7402ebf93fbf1d68db058217bf9c3e6cbaa566202b476dbe3bdbb03d3159948",
+        "name": "video-brand-system"
+      },
+      {
+        "path": "skills/ui-component-clip/SKILL.md",
+        "url": "https://github.com/adamperlis/video-skills/blob/5187e6da83bd13106a0a024e3d603d71032c66bc/skills/ui-component-clip/SKILL.md",
+        "sha256": "729e9157e7ff38add92c8661e946b6e44e966dcf281cb145b13b6185b1b3d929",
+        "name": "ui-component-clip"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/heygen-com/hyperframes-community-skills",
+    "commit": "ba7a0bb6d3567d124c51f6074625043bfe0b32eb",
+    "license": "Apache-2.0",
+    "license_file": "licenses/heygen-com--hyperframes-community-skills.txt",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "materials": [
+      {
+        "path": "skills/camera-3d-captions/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/camera-3d-captions/SKILL.md",
+        "sha256": "2f5507777cea180934471344a98cd7bfd59444269a09b007a94eb9e5908444e8",
+        "name": "camera-3d-captions"
+      },
+      {
+        "path": "skills/day-in-my-life/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/day-in-my-life/SKILL.md",
+        "sha256": "462099a518fb2135821b32bbccddeb6f8f70fdc66ce65246196a4564f90129ea",
+        "name": "day-in-my-life"
+      },
+      {
+        "path": "skills/duo/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/duo/SKILL.md",
+        "sha256": "ebf19d43a676b46dcbbd3ab5e9002477efd5c18de06f039e8eea24e00a58c69a",
+        "name": "duo"
+      },
+      {
+        "path": "skills/p5-paint-animation/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/p5-paint-animation/SKILL.md",
+        "sha256": "5590180ff81dd7a6c9cf92c141d6d0600d23dba596043e5fb0d3113c73a77b8c",
+        "name": "p5-paint-animation"
+      },
+      {
+        "path": "skills/prod-by-claude/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/prod-by-claude/SKILL.md",
+        "sha256": "4180fcb9e029828b3b7ae3ad57cba6b8308aab1758621842d5332536fdaf18c0",
+        "name": "prod-by-claude"
+      },
+      {
+        "path": "skills/session-story/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/session-story/SKILL.md",
+        "sha256": "6f51892638993db78378532774fbd1df885cd75133f923a4a5af9ea3eedeecb3",
+        "name": "session-story"
+      },
+      {
+        "path": "skills/vox-explainer/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/vox-explainer/SKILL.md",
+        "sha256": "ac4e0a864da43503d689369989874545ece8c3fe9f821aa8c20dd2acb12ca0a5",
+        "name": "vox-explainer"
+      },
+      {
+        "path": "skills/x-posting-license/SKILL.md",
+        "url": "https://github.com/heygen-com/hyperframes-community-skills/blob/ba7a0bb6d3567d124c51f6074625043bfe0b32eb/skills/x-posting-license/SKILL.md",
+        "sha256": "67cfed355605153b6f399f595d6f9b60a02056a872875ebcb8ae18a0d234af0c",
+        "name": "x-posting-license"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/freelance-motion-skills",
+    "commit": "fbee875e94fd2c8cbc499b7d259a1d228220516a",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/brand-motion-guidelines/SKILL.md",
+        "url": "https://github.com/iart-ai/freelance-motion-skills/blob/fbee875e94fd2c8cbc499b7d259a1d228220516a/skills/brand-motion-guidelines/SKILL.md",
+        "sha256": "1aae480ca4e68ece2d546fd3e279fcb8da444198ba2d88a3b3e15cbc8da2b555",
+        "name": "brand-motion-guidelines"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/webgl-animation-skills",
+    "commit": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/shader-glsl/SKILL.md",
+        "url": "https://github.com/iart-ai/webgl-animation-skills/blob/e4430a8537dbc7427941ba717a6af4b5e9ca8d32/skills/shader-glsl/SKILL.md",
+        "sha256": "5fbaf3066c303c2addd0c309718d4fb67c22e424091bb174bc44c5a6a86ee564",
+        "name": "shader-glsl"
+      },
+      {
+        "path": "skills/particle-system/SKILL.md",
+        "url": "https://github.com/iart-ai/webgl-animation-skills/blob/e4430a8537dbc7427941ba717a6af4b5e9ca8d32/skills/particle-system/SKILL.md",
+        "sha256": "0cb2c5559bef8bbad82406b4e764a470d011a910e8bc2ca1757425765906ecd2",
+        "name": "particle-system"
+      },
+      {
+        "path": "skills/threejs-animation/SKILL.md",
+        "url": "https://github.com/iart-ai/webgl-animation-skills/blob/e4430a8537dbc7427941ba717a6af4b5e9ca8d32/skills/threejs-animation/SKILL.md",
+        "sha256": "5d9e36ae05b4d9fee1d665d147c37b5e726252c7935c74f692e513ed36e11a45",
+        "name": "threejs-animation"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/iart-ai/generative-illustration-skills",
+    "commit": "0663e9c405ebb3d9f06bdfbe212ab977a096ddd5",
+    "license": "MIT",
+    "license_file": "licenses/iart-ai.txt",
+    "license_sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668",
+    "materials": [
+      {
+        "path": "skills/generative-illustration/SKILL.md",
+        "url": "https://github.com/iart-ai/generative-illustration-skills/blob/0663e9c405ebb3d9f06bdfbe212ab977a096ddd5/skills/generative-illustration/SKILL.md",
+        "sha256": "8204bb7d8df821b4d0e1bc3ed78c339f38e1befcb0ff1b9356250a93da6cbb3e",
+        "name": "generative-illustration"
+      }
+    ]
+  }
+]

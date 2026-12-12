@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HGSDLC Academy · Видеопробы E–G</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111417;color:#f8f6f1;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:2100px;margin:auto;padding:2.4vw 3.4vw}header,nav,.tools,.play,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}small,.label{font:13px/1.4 ui-monospace,monospace;letter-spacing:.025em;color:#acb6bd}h1{font-size:clamp(34px,4.6vw,74px);letter-spacing:-.055em;line-height:1.04;margin:26px 0 15px}p{color:#c6cfd0;margin:8px 0 20px;max-width:90ch}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{background:#24292c;color:#f8f6f1;border:1px solid #444d50;padding:.55em .9em;border-radius:8px}button:hover,select:hover{border-color:#adffda}button[aria-pressed=true],#play{background:#adffcf;color:#13271e;border-color:transparent}a{text-underline-offset:4px;color:#c1f3db}nav{gap:7px}.tools{margin:24px 0 13px}.tools label{color:#adbbbe}.tools select{margin-left:7px}.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px}article{min-width:0}h2{font-size:clamp(17px,1.34vw,23px);font-weight:550;letter-spacing:-.03em}video{display:block;width:100%;aspect-ratio:16/9;background:#080b0c;cursor:pointer;object-fit:contain}video:fullscreen{object-fit:contain}article .row{margin-top:11px;font-size:14px}.play{margin:15px 0 20px;padding:14px 0;border-block:1px solid #394144;gap:14px}input{flex:1;min-width:140px;accent-color:#adffcf}#play{min-width:115px}#pos{font-variant-numeric:tabular-nums}summary{cursor:pointer;font-size:16px;font-weight:600;margin:15px 0}article p{font-size:15px}details div{padding:10px 0;border-top:1px solid #373f42}details p{margin:5px 0}footer{margin-top:30px;border-top:1px solid #414a4d;padding-top:22px}#subtitle{min-height:44px;text-align:center;color:#fff4d9;font-size:clamp(16px,1.5vw,25px);letter-spacing:-.02em}#guide{font-size:14px;color:#b1c2c6}#choices{margin:12px 0}#err{color:#ffbfa2} @media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:20px}.tools label{display:block}button,select{font-size:15px}.play{position:sticky;top:0;background:#111417;z-index:2}video{max-height:58vh}}
+</style>
+<main>
+<header><strong>HGSDLC <span style="font-weight:400">Academy</span></strong><small>PHASE 6.2　 /　 1080p　 30 fps　 16 с</small></header>
+<h1>Один сюжет, три постановки</h1>
+<p id="question"></p>
+<nav id="scenes"><button data-s="hero">01　Личный пример</button><button data-s="context">02　Контекст агента</button><button data-s="product">03　Два запуска</button></nav>
+<div class="tools">
+<label>На экране<select id="focus"><option value="">E + F + G</option><option>E</option><option>F</option><option>G</option></select></label>
+<label>Сравнить с<select id="base"><option value="">Без сравнения</option><option value="rough">Первый монтаж</option><option value="a">A · Editorial</option><option value="b">B · Cinematic</option><option value="c">C · Educational</option><option value="d">D · Native</option></select></label>
+<span id="guide"></span></div>
+<div class="play"><button id="play">Смотреть</button><button id="home" aria-label="В начало">↺</button><input id="seek" type="range" min="0" max="16" step=".001" value="0" aria-label="Время"><span id="pos"></span><button id="sound">Звук включён</button><select id="rate" aria-label="Скорость"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>
+<div id="err" role="alert"></div><div id="subtitle"></div>
+<section class="grid" id="grid"></section>
+<footer><strong>Какой подход стоит развивать в этой сцене?</strong>
+<nav id="choices"></nav><div class="row"><span id="saved"></span><button id="save">Скачать заметку</button></div>
+<p>Выбор остаётся в этом браузере. Он не утверждает стиль и не меняет статус E02. Оценки рецензента относятся к конкретным пробам. Для сцен без интерфейса максимум составляет 90 баллов.</p>
+<small>Редактор HGSDLC 2.4.0 подтверждает версию 0.1 и граф. Два запуска, действия и примеры брони показаны условно. Голос Milena служит для сравнения.</small>
+</footer></main>
+<script>
+const DATA=/*DATA*/null, $=id=>document.getElementById(id)
+const titles={E:'Оптическое волокно',F:'Наборный цех',G:'Сборочный стол'}
+const scenes={hero:'Кому агент передаёт пример и кто принимает результат?',context:'Откуда берётся правило бронирования и что должен подготовить агент?',product:'В какой попытке искать исправленный пример про бронь с 11:00?'}
+let scene='hero',playing=false,muted=false,videos=[],choices={},generation=0
+try{choices=JSON.parse(localStorage.getItem('hg62-v2')||'{}')}catch{}
+function pick(){
+ $('choices').replaceChildren()
+ for(const k of ['E','F','G','Доработать','Ни один','Сбросить']){
+   const b=document.createElement('button');b.textContent=k
+   b.setAttribute('aria-pressed',String(choices[scene]===k))
+   b.onclick=()=>{if(k==='Сбросить')delete choices[scene];else choices[scene]=k
+     try{localStorage.setItem('hg62-v2',JSON.stringify(choices))}catch{}pick()}
+   $('choices').append(b)
+ }
+ $('saved').textContent=Object.keys(scenes).map((s,i)=>'0'+(i+1)+' · '+(choices[s]||'без выбора')).join('　 /　 ')
+}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['HGSDLC Academy · Phase 6.2\n'+Object.keys(scenes).map(s=>s+' — '+(choices[s]||'без выбора')).join('\n')],{type:'text/plain;charset=utf-8'}))
+ link.download='HGSDLC-6.2.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function update(t){
+ $('seek').value=t;$('pos').textContent=t.toFixed(2)+' / 16 c'
+ $('subtitle').textContent=DATA.cues[scene].find(c=>c.start<=t&&t<c.end+.38)?.text||''
+}
+function seek(t){for(const v of videos){v.currentTime=v.offset+t*v.factor}update(t)}
+function stop(){playing=false;videos.forEach(v=>v.pause());$('play').textContent='Смотреть'}
+function speed(){videos.forEach(v=>v.playbackRate=Number($('rate').value)*v.factor)}
+async function toggle(){
+ if(playing)return stop()
+ if(videos[0].currentTime>=15.94)seek(0)
+ const gen=generation
+ playing=true;$('play').textContent='Пауза';speed()
+ try{await Promise.all(videos.map(v=>v.play()))}catch(e){if(gen===generation&&playing){stop();$('err').textContent='Плеер не запустился. '+e.message}}
+}
+function tick(){
+ if(playing){
+   const t=videos[0].currentTime;update(t)
+   for(const v of videos.slice(1)){
+     const diff=t*v.factor+v.offset-v.currentTime
+     if(Math.abs(diff)>.085&&!v.seeking)v.currentTime+=diff
+   }
+   if(videos[0].ended||t>=15.999)stop()
+ }
+ requestAnimationFrame(tick)
+}
+function mount(){
+ generation++;stop();videos=[];$('grid').replaceChildren();$('err').textContent=''
+ $('question').textContent=scenes[scene]
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===scene)))
+ const keys=$('focus').value?[$('focus').value]:['E','F','G'],base=$('base').value
+ const [start,end]={hero:[3,16],context:[16,29],product:[34,53]}[scene]
+ $('guide').textContent=base&&base!=='rough'?'A–D без звука. Отрезок '+start+'–'+end+' с приведён к 16 с. Совпадает тема, реплики различаются.':'Одна фонограмма на три варианта. Нажмите на видео для паузы.'
+ function add(k,ref){
+   const original=ref&&base!=='rough',n=k+'-'+scene
+   const url=original?'baseline/'+base+'.mp4':(ref?'rough/':'')+n+'.mp4'
+   const article=document.createElement('article')
+   const caption=original?base.toUpperCase()+'　 /　Прежняя проба':k+'　 /　'+(ref?'Первый монтаж':titles[k])
+   const details=ref?'':DATA.rows[n]
+   article.innerHTML='<h2>'+caption+'</h2><video preload="auto" playsinline></video><div class="row"><a href="'+url+'">Открыть MP4</a>'+(ref?'':'<a href="'+n+'.jpg">16 кадров</a><a href="'+n+'-key.jpg">Ключевой кадр</a>')+'</div>'+details
+   const v=article.querySelector('video')
+   v.offset=original?start:0;v.factor=original?(end-start)/16:1
+   v.muted=muted||videos.length!==0;v.onclick=toggle
+   v.onloadedmetadata=()=>{v.currentTime=v.offset+Number($('seek').value)*v.factor}
+   v.onerror=()=>{$('err').textContent='Не удалось открыть '+url}
+   v.src=url;videos.push(v);$('grid').append(article)
+ }
+ keys.forEach(k=>add(k,false));if(base)add(keys[0],true)
+ $('grid').style.setProperty('--n',videos.length);seek(0);speed();pick()
+}
+$('base').onchange=()=>{if($('base').value&&!$('focus').value)$('focus').value='E';mount()}
+$('focus').onchange=()=>{if(!$('focus').value)$('base').value='';mount()}
+$('home').onclick=()=>seek(0);$('play').onclick=toggle;$('seek').oninput=e=>seek(+e.target.value)
+$('sound').onclick=()=>{muted=!muted;videos[0].muted=muted;$('sound').textContent=muted?'Без звука':'Звук включён'}
+$('rate').onchange=speed
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{scene=b.dataset.s;mount()})
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}})
+mount();tick()
+</script></html>

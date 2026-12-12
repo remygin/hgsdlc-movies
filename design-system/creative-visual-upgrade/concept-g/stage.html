@@ -1,0 +1,14 @@
+<style>
+main{background:radial-gradient(ellipse at 18% 0%,white,transparent 71%),linear-gradient(122deg,#dde9ed,#b4cad3 68%,#9fb5c0);perspective:2200px;color:#0f3335}
+#table{position:absolute;inset:-80%;background-image:linear-gradient(90deg,#f9ffff83 1px,transparent 2px),linear-gradient(#f9ffff83 1px,transparent 2px);background-size:120px 120px;transform:rotateX(58deg) rotateZ(-27deg)}
+#rig{position:absolute;inset:0;perspective:2200px}
+#rig>*{position:absolute;will-change:transform,opacity;transform-origin:50% 50%;box-sizing:border-box}
+.slice{background:url(assets/flow-editor.png) 0 0/1440px 900px no-repeat;border-radius:6px;box-shadow:0 1px 0 #fff,0 3px 0 #d9e8e9,0 5px 0 #abbfc5,0 20px 34px -9px #102e4142,0 39px 54px -21px #102e413f}
+.tit{white-space:nowrap;letter-spacing:-.062em;font-weight:600;line-height:1;text-align:center}
+.pane{display:flex;align-items:center;justify-content:space-between;padding:0 55px;background:linear-gradient(114deg,#ffffffed,#ebffffbc 47%,#fff);border:2px solid #fff;box-shadow:0 4px #91b4be,0 8px #82a1aa,0 52px 83px -28px #28465364,inset 0 -7px 17px #e3faff;letter-spacing:-.05em;font-size:58px;font-weight:600}
+.pane b{font-size:44px;font-weight:400;letter-spacing:-.02em}
+.green{color:white;background:#00624e;box-shadow:0 8px #004a40,0 36px 64px -14px #2c5b62a0;border:1px solid #6be4bd}
+.context .green{color:#092f27;background:#65efbf}.product .pane b{font-size:54px}.product .green{color:#082e2a;background:linear-gradient(112deg,#57dfb7,#8df3ca)}.rule{background:repeating-linear-gradient(90deg,#00775c 0 12px,transparent 12px 20px)}
+</style>
+<div id="table"></div>
+<div id="rig" class="SCENE" data-layout-allow-overlap data-layout-allow-overflow></div>
