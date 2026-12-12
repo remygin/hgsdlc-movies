@@ -1,0 +1,505 @@
+{
+  "claims": [
+    {
+      "id": "A-AGENT",
+      "kind": "confirmed",
+      "statement": "Ход AI узла передаёт prompt, модель, режим сессии, файлы логов и MCP-конфигурацию через AcpRuntimePort. Адаптер выполняет протокольный ход.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-AGENT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-ARTIFACT",
+      "kind": "confirmed",
+      "statement": "Выходы узла проверяются по объявленным путям/маскам, ожидаемым изменениям, политике попытки и флагам Flow. Версия сохраняет scope, ключ, путь и checksum.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-ARTIFACT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-CATALOG",
+      "kind": "confirmed",
+      "statement": "SkillVersion и SubagentVersion задают версионированное содержимое. Resolver получает его из записи либо зеркала. Список ссылок входит в prompt package узла.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-CATALOG]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-CONTEXT",
+      "kind": "confirmed",
+      "statement": "execution_context поддерживает user_request и artifact_ref. Отсутствие обязательного файла даёт MISSING_EXECUTION_CONTEXT. Для by_value действует суммарный бюджет inline, превышение ведёт к передаче ссылкой.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-CONTEXT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-CREATE",
+      "kind": "confirmed",
+      "statement": "Создание Run связывает активный Project, версию Flow, параметры и выбранные репозитории. Обычный запуск проверяет PUBLISHED, разрешены исключения для debug и benchmark draft.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-CREATE]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-GRAPH",
+      "kind": "confirmed",
+      "statement": "Версии объединяются по flowId, canonicalName адресует конкретную версию. Начальный узел, обработчики и их цели представлены в моделях графа.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-GRAPH]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-MCP",
+      "kind": "confirmed",
+      "statement": "Глобальные и проектные настройки MCP разрешаются для запуска. Снимок привязывает ссылки к узлам, адаптер готовит конфигурацию выбранного агента для хода.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-MCP]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-REPO",
+      "kind": "confirmed",
+      "statement": "Проект настраивает репозитории по alias; при запуске формируются записи RunRepositoryEntity с рабочими ветками и состояниями публикации.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-REPO]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-REWORK",
+      "kind": "confirmed",
+      "statement": "Rework выбирает повторную работу по разрешённому переходу, сохраняет состояние gate и историю предыдущих попыток; удержание изменений зависит от политики.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-REWORK]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "A-STEP",
+      "kind": "confirmed",
+      "statement": "Работник разбирает снимок, находит currentNodeId, при необходимости ждёт ACP capacity, создаёт попытку и передаёт тип узла зарегистрированному исполнителю.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/architecture/sources.json",
+          "locator": "claims[id=A-STEP]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-ANALYTICS-TEAM",
+      "kind": "confirmed",
+      "statement": "Сервис строит выборку запусков по периоду, команде и проекту. В результатах отдельно представлены покрытие данных о токенах, времени AI и ожидании человека.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-ANALYTICS-TEAM]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-BENCH-BASKET",
+      "kind": "confirmed",
+      "statement": "Корзина формируется из подходящих исторических запусков. Сервер проверяет исходный рабочий каталог и состояние кейса.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-BENCH-BASKET]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-BENCH-RUN",
+      "kind": "confirmed",
+      "statement": "Сохранение BenchmarkDefinition и запуск BenchmarkRun разделены. При запуске передаются версии конфигурации и корзины, затем создаются кейсы.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-BENCH-RUN]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-GATE-APPROVE",
+      "kind": "confirmed",
+      "statement": "Решение approve принимается для текущего human_approval с проверками контекста и роли и применяет переход сценария.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-GATE-APPROVE]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-GATE-INPUT",
+      "kind": "confirmed",
+      "statement": "Human input использует submit-input, allowed_roles и собственный контракт выходного артефакта.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-GATE-INPUT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-INTEGRATION-EXTERNAL",
+      "kind": "confirmed",
+      "statement": "У external_gate есть проектный адаптер, preflight, отправка и принимаемый callback. Реализованы провайдеры Jenkins и GitLab.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-INTEGRATION-EXTERNAL]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-RUN-AUDIT",
+      "kind": "confirmed",
+      "statement": "Экран аудита ревью выбирает из событий gate_approved и gate_rework_requested. Сервер позволяет читать записи конкретного Run.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-RUN-AUDIT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-RUN-COMMAND",
+      "kind": "confirmed",
+      "statement": "CommandNodeExecutionService исполняет команду с вычисленными аргументами и рабочей директорией. Схема задаёт success_exit_codes.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-RUN-COMMAND]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "C-RUN-CONSOLE",
+      "kind": "confirmed",
+      "statement": "API читает Run, список исполнений узлов, событий аудита и лог определённой попытки.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-RUN-CONSOLE]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-ANALYTICS",
+      "kind": "confirmed",
+      "statement": "Командная аналитика предлагает интервалы 7, 30 и 90 дней, сводки ожидания, запусков и участия человека.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-ANALYTICS]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-BENCH",
+      "kind": "confirmed",
+      "statement": "Корзина сравнения использует завершённые подходящие Reference Runs. Первый этап включает проверку исходного workspace.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-BENCH]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-FLOW",
+      "kind": "confirmed",
+      "statement": "Flow задаёт шаги и переходы. Для изменения опубликованной версии команда готовит новую редакцию.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-FLOW]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-JUDGE",
+      "kind": "confirmed",
+      "statement": "Судья оценивает результаты кейса по конфигурации. Отчёт учитывает покрытие оценок, а решение пользователя сохраняется отдельно.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-JUDGE]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-PRODUCT",
+      "kind": "concept",
+      "statement": "HG SDLC организует последовательность работы над задачей, хранит ход запуска и запрашивает решения в заданных точках.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-PRODUCT]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-PROJ",
+      "kind": "confirmed",
+      "statement": "Конфигурация проекта связывает репозитории и правила публикации с конкретным рабочим контекстом.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-PROJ]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-REWORK",
+      "kind": "confirmed",
+      "statement": "На пути on_rework следующий шаг может прочитать сформированную инструкцию по возврату.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-REWORK]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-SKILL",
+      "kind": "confirmed",
+      "statement": "Автор может привязать версию навыка к AI-ноде. Навык задаёт инструкции исполнителю.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-SKILL]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "E-SUB",
+      "kind": "confirmed",
+      "statement": "Ссылка subagent_refs задаёт роль дополнительного исполнителя в AI-ноде.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/platform/sources.json",
+          "locator": "claims[id=E-SUB]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-BASKET",
+      "kind": "demo",
+      "statement": "Корзина приняла здоровый source Run. Запрос определения без модели судьи получил 400.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-BASKET]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-FLOW-AUTHORING-UI-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «configurator creates and publishes a Flow in graph UI, then starts its next draft version».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-FLOW-AUTHORING-UI-6]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-FLOW-DEBUG-JOURNEY-43",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «debug draft follows rework back to the AI node and completes after approval».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-FLOW-DEBUG-JOURNEY-43]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-FLOW-HAPPY-JOURNEY-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «flow-happy-journey: сквозной путь — опросник(UI) → одобрение(UI) → completed».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-FLOW-HAPPY-JOURNEY-7]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-GATE-REWORK-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «gate-rework: rework на human_approval (3 строки + целый файл) перезапускает ai-ноду, повторный approve завершает ран».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-GATE-REWORK-4]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-RUN-ARTIFACTS-5",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «run-artifacts: артефакт опросника сохранён на ране, его контент читается и виден на странице Artifacts».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-RUN-ARTIFACTS-5]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "T-RUN-WEBHOOK-ANALYTICS-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «completed DEV Run delivers its project webhook and is discoverable in Analytics filters».",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "knowledge/research/sources.json",
+          "locator": "claims[id=T-RUN-WEBHOOK-ANALYTICS-7]",
+          "revision": "doc:991d4abeef7edc1b7eb725f2caff44233147f297",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
+    },
+    {
+      "id": "V6-EXAMPLE",
+      "kind": "concept",
+      "statement": "Участники, заявки, черновик, две истории MeetingRoom и сравнение версий придуманы для объяснения. Числовых результатов опыта нет.",
+      "evidence": [
+        {
+          "source": "Авторский учебный пример E02 V6",
+          "locator": "beats.json · b01, b03–b07"
+        }
+      ]
+    }
+  ]
+}
