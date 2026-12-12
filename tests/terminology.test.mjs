@@ -42,6 +42,14 @@ test('titles pair the inflected Russian speech with an English equivalent, UI an
   assert.equal(result.ui, 1);
 });
 
+test('AI node uses a Russian title and preserves the exact product tooltip', () => {
+  const f = sample();
+  const node = cards.find(t => t.term === 'AI Node');
+  assert.equal(node.preferred_ru, 'ИИ-узел');
+  f.shots.push({ id: 'S02', titles: ['ИИ-узел\n(AI Node)'], ui: [node.ui] });
+  assert.deepEqual(check(f).errors, []);
+});
+
 test('identifiers, code, commands, protocols, filenames and original names survive', () => {
   const f = sample();
   f.shots[0].titles.push('Human Guided SDLC · Git · MCP · ACP · JSON · YAML · API · OpenSpec',

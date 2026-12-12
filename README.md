@@ -8,17 +8,17 @@
 
 ## E02 · Как работает Human Guided SDLC
 
-**[Production Preview MP4](reviews/E02/preview.mp4)** · 05:27,5 · Full HD · 187 МБ · Git LFS
+**[Исследовательская версия V8.3.1](reviews/E02/preview.mp4)** · 05:32,933 · Full HD · 30 кадров/с · Git LFS
 
-Фильм собран по согласованному [сценарию V8.1](narrative/pilot/E02/candidate-v8.1/script.md). В этой версии звучит временная озвучка Milena. Автору предстоит посмотреть фильм со звуком и принять решение по Gate 4.
+Инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил ИИ-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Временный голос — Milena.
 
-- [Production Report](reviews/E02/production-report.md) описывает три акта фильма и результаты технических проверок.
-- [Product Capture Quality Report](reviews/E02/product-capture-quality-report.md) показывает, как изменилась читаемость интерфейса после пересъёмки.
-- [Creative Review](reviews/E02/creative-review.md) разбирает все 40 монтажных переходов с таймкодами.
+Сценарий и постановка предложены на рассмотрение. Прежние решения по этим этапам утратили актуальность. Gate 4 открыт.
 
-В [карте сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md) каждая реплика привязана к плану и времени черновой начитки. [Текст диктора](narrative/pilot/E02/candidate-v8.1/narration.md) можно читать без режиссёрских пометок.
+- [Отчёт о сборке](reviews/E02/production-report.md) содержит таймкоды демонстрации и результаты технических проверок.
+- [Качество съёмки](reviews/E02/product-capture-quality-report.md) описывает проверку 22 снимков в декодированном видео.
+- [Художественная рецензия](reviews/E02/creative-review.md) сопоставляет обе редакции и разбирает движение в изменённых сценах.
 
-Для демонстрации возврата на доработку доступна [учебная фикстура](recording/fixtures/input-checks.md). [Генератор страницы просмотра](tools/episode/study-page/README.md) собирает локальный плеер из материалов рабочего эпизода. Исходные дубли и данные стенда остаются у автора.
+Для сравнения сохранены [предыдущий публичный комплект](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
 
 В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 

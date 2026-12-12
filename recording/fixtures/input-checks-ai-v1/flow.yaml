@@ -1,0 +1,84 @@
+id: input-checks-ai-v1
+version: "0.1"
+canonical_name: input-checks-ai-v1@0.1
+title: Сценарии проверки
+description: Уточнить требование, подготовить сценарии проверки входных данных и согласовать их с инженером.
+start_node_id: prepare
+failure_node_id: fail
+fail_on_missing_declared_output: true
+fail_on_missing_expected_mutation: true
+nodes:
+  - id: prepare
+    type: command
+    title: Подготовить форму
+    execution_context: []
+    instruction: |
+      set -eu
+      current=$(ls -d .hgsdlc/nodes/prepare/attempt-* | sort | tail -n 1)
+      cat > "$current/question.json" <<'FORM'
+      {"kind":"human-form","title":"Проверка входных данных","fields":[{"id":"answer","type":"textarea","label":"Что делать, если поле пустое?","required":true,"value":""}]}
+      FORM
+    produced_artifacts:
+      - { scope: run, path: question.json, required: true }
+    expected_mutations: []
+    on_success:
+      transition: clarify
+  - id: clarify
+    type: human_input
+    title: Уточнить требование
+    assignee: TEAM_MEMBER
+    instruction: Укажите, как система должна отвечать на пустое поле.
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_ref, node_id: prepare, path: question.json, modifiable: true }
+    produced_artifacts:
+      - { scope: run, path: question.json, required: true, modifiable: true }
+    expected_mutations: []
+    on_submit:
+      transition: checks
+    on_rework:
+      transition: prepare
+  - id: checks
+    type: ai
+    title: Подготовить сценарии проверок
+    routing_type: static
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_value, node_id: clarify, path: question.json }
+    instruction: |
+      Подготовь сценарий проверки заполненного поля.
+      Если поле заполнено, система должна принять значение. Ожидаемые результаты запиши в report.md.
+      Сохрани первое предложение задания в task.txt. Если инженер вернул работу, учти замечание и сохрани его дословно в feedback.txt. До возврата запиши в этот файл «Замечаний пока нет».
+      <#if ((step["review"].rework_instruction)!"")?has_content>
+      Замечание инженера: ${step["review"].rework_instruction}
+      </#if>
+    produced_artifacts:
+      - { scope: run, path: report.md, required: true }
+      - { scope: run, path: task.txt, required: true }
+      - { scope: run, path: feedback.txt, required: true }
+    expected_mutations: []
+    on_success:
+      transition: review
+  - id: review
+    type: human_approval
+    title: Согласовать сценарии
+    assignee: TEAM_MEMBER
+    instruction: Проверьте сценарии и ожидаемые результаты в report.md.
+    execution_context:
+      - { type: artifact_ref, required: true, scope: run, transfer_mode: by_ref, node_id: checks, path: report.md }
+    review_artifacts: []
+    allowed_actions: [approve, rework]
+    on_approve:
+      transition: done
+    on_rework:
+      transition: checks
+  - id: done
+    title: Завершение
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []
+  - id: fail
+    title: Ошибка
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []
