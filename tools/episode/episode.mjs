@@ -15,6 +15,13 @@ const stages = {
   preview: ['assets.json', 'assets', 'recordings', 'audio', 'composition', 'previews', 'qa-report.md', 'video-review.json']
 };
 
+function evidencePlatformCommit(evidence) {
+  const revisionSha = /^[a-f0-9]{40}$/i.test(evidence.revision ?? '') ? evidence.revision.toLowerCase() : undefined;
+  check(!revisionSha || !evidence.platform_commit || evidence.platform_commit === revisionSha,
+    'Разные SHA платформы в revision и platform_commit: ' + evidence.locator);
+  return evidence.platform_commit ?? revisionSha;
+}
+
 function inspect(dir) {
   const load = name => json(localFile(dir, name));
   const contract = name => schemaCheck(name, load(name + '.json'));
@@ -34,8 +41,11 @@ function inspect(dir) {
   unique(claims.map(c => c.id), 'claim');
   for (const c of claims) {
     check(c.kind === 'assumption' || c.evidence.length > 0, 'Нет источника ' + c.id);
-    if (c.kind === 'confirmed')
-      check(c.evidence.every(e => e.revision), 'У подтверждённого источника отсутствует версия ' + c.id);
+    for (const evidence of c.evidence) {
+      const commit = evidencePlatformCommit(evidence);
+      check(!c.platform_commit || !commit || commit === c.platform_commit,
+        'SHA платформы в свидетельстве расходится с карточкой ' + c.id + ': ' + evidence.locator);
+    }
   }
   const plan = contract('recording-plan');
   check(plan.target === 'platform', 'Эпизод требует recording-plan.target=platform');
@@ -172,7 +182,7 @@ function readyScript(dir, model, notices) {
     const linked = claims.filter(c => b.academy.claims.includes(c.id));
     if (ui) {
       check(linked.some(c => ['confirmed', 'demo'].includes(c.kind) &&
-        c.evidence.some(e => (e.platform_commit || e.revision) === lock.commit)),
+        c.evidence.some(e => evidencePlatformCommit(e) === lock.commit)),
         'Требуется источник поведения UI на закреплённой версии для ' + b.id);
     } else if (needsEvidence) {
       check(linked.some(c => c.evidence.length && c.kind !== 'assumption'), 'Требуется технический источник для ' + b.id);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blank, deny, episode, fillBrief, fillScript, fillVisual, get, put, review, write } from './helpers/episode.mjs';
+import { blank, deny, episode, fillBrief, fillScript, fillVisual, get, put, review, root, write } from './helpers/episode.mjs';
 
 function draft(t) {
   const dir = blank(t);
@@ -29,6 +29,55 @@ test('UI evidence names the actual pinned product revision', t => {
   for (const check of result.checks) check.status = 'pass';
   put(dir, 'technical-review.json', result);
   episode(dir, 'ready', 'script');
+});
+
+test('public research cards transfer intact to a technical episode at the research pin', t => {
+  const dir = draft(t);
+  const manifest = get(root, 'knowledge/research/research-manifest.json');
+  const claims = Object.keys(manifest.claim_registers).flatMap(file => get(root, file).claims);
+  put(dir, 'sources.json', {claims});
+  episode(dir, 'validate');
+
+  const selected = ['C-ADMIN-LOGIN', 'T-LOGIN'].map(id => {
+    const card = claims.find(claim => claim.id === id);
+    assert.ok(card?.evidence.every(item => item.locator && item.method && item.platform_commit));
+    assert.ok(card.conditions && card.limitations);
+    return card;
+  });
+  put(dir, 'sources.json', {claims:selected});
+  const doc = get(dir, 'beats.json');
+  Object.assign(doc.beats[0].academy, {material:'screenshot', claims:selected.map(card => card.id)});
+  put(dir, 'beats.json', doc);
+  episode(dir, 'views');
+  review(dir, 'technical');
+  assert.match(deny(dir, 'ready', 'script'), /закреплённой версии/);
+
+  put(dir, 'platform-lock.json', get(root, 'knowledge/research/platform-lock.json'));
+  review(dir, 'technical');
+  episode(dir, 'ready', 'script');
+  assert.deepEqual(get(dir, 'sources.json').claims, selected);
+});
+
+test('source versions retain legacy document revisions and reject ambiguous platform SHAs', t => {
+  const dir = draft(t);
+  const commit = get(dir, 'platform-lock.json').commit;
+  const otherSha = 'b'.repeat(40);
+  const source = {source:'Проверка контракта', locator:'Раздел A'};
+  const claim = {id:'C1', statement:'Синтетическое утверждение.', kind:'confirmed'};
+  const save = (versions, extra = {}) => put(dir, 'sources.json', {claims:[{
+    ...claim, ...extra, evidence:versions.map(version => ({...source, ...version}))
+  }]});
+  save([{revision:commit}, {revision:'издание 2'}, {platform_commit:commit},
+    {revision:commit, platform_commit:commit}, {revision:'doc:' + otherSha, platform_commit:commit}]);
+  episode(dir, 'validate');
+  save([{revision:commit}, {}]);
+  assert.match(deny(dir, 'validate'), /revision|platform_commit/);
+  save([{platform_commit:'short'}]);
+  assert.match(deny(dir, 'validate'), /platform_commit/);
+  save([{revision:otherSha, platform_commit:commit}]);
+  assert.match(deny(dir, 'validate'), /Разные SHA платформы/);
+  save([{platform_commit:otherSha}], {kind:'demo', platform_commit:commit});
+  assert.match(deny(dir, 'validate'), /расходится с карточкой/);
 });
 
 test('technical scope is performed, a reason for na cannot waive it', t => {

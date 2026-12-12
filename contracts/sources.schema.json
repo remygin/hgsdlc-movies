@@ -29,6 +29,9 @@
               "assumption"
             ]
           },
+          "platform_commit": {
+            "$ref": "#/definitions/platformCommit"
+          },
           "statement": {
             "type": "string",
             "pattern": "\\S"
@@ -52,17 +55,36 @@
                 },
                 "revision": {
                   "type": "string",
-                  "pattern": "\\S"
+                  "pattern": "\\S",
+                  "description": "Версия источника. Полный SHA без префикса обозначает ревизию платформы. Для независимого SHA документа используйте doc:<SHA>."
                 },
                 "platform_commit": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{40}$"
+                  "$ref": "#/definitions/platformCommit"
                 }
+              }
+            }
+          }
+        },
+        "if": { "properties": { "kind": { "const": "confirmed" } } },
+        "then": {
+          "properties": {
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "anyOf": [
+                  { "required": ["revision"] },
+                  { "required": ["platform_commit"] }
+                ]
               }
             }
           }
         }
       }
     }
+  },
+  "definitions": {
+    "platformCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
   }
 }
