@@ -17,7 +17,11 @@
     "record": "node --env-file-if-exists=.env recording/playwright/record.mjs",
     "voice": "node --env-file-if-exists=.env voiceover/voice.mjs",
     "platform": "python3 tools/platform/platform.py",
-    "cut": "node tools/episode/render.mjs"
+    "cut": "node tools/episode/render.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "public:check": "node tools/public/check.mjs",
+    "timeline": "node tools/episode/timeline.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.1",

@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { blank,cli,decision,deny,episode,fillBrief,get,prepared,put,root,temp,write } from './helpers/episode.mjs';
+
+for (const [mode,arc] of Object.entries({trailer:'bab',explainer:'how_it_works',tutorial:'how_it_works','case-study':'man_in_hole'})) {
+  test('new '+mode+' from normal CLI, projections and overwrite guard',t=>{
+    const workspace=temp(t);
+    for(const dir of ['tools','contracts','templates','voiceover']) fs.cpSync(path.join(root,dir),path.join(workspace,dir),{recursive:true});
+    fs.symlinkSync(path.join(root,'node_modules'),path.join(workspace,'node_modules'),'dir');
+    fs.mkdirSync(path.join(workspace,'episodes'));
+    const id='EP-501-check';
+    const args=['new',id,mode];
+    cli('tools/episode/episode.mjs',args,{cwd:workspace});
+    const dir=path.join(workspace,'episodes',id);
+    assert.deepEqual(get(dir,'beats.json').academy,{mode,arc});
+    for(const name of ['script.md','narration.md','storyboard.md']) assert.ok(fs.statSync(path.join(dir,name)).size);
+    episode(dir,'validate'); deny(dir,'ready','brief');
+    cli('tools/episode/episode.mjs',args,{cwd:workspace,ok:false});
+    assert.deepEqual(get(dir,'production-state.json').decisions,[]);
+  });
+}
+const asset={id:'a1',beat_id:'b01',path:'assets/a.bin',status:'planned'};
+const layer={id:'title',role:'label',asset_kind:'text',motion:'static',z:1};
+const invalid = [
+  ['schema version','beats.json',d=>d.schema_version=1],
+  ['mode','beats.json',d=>d.academy.mode='vlog'],
+  ['unknown narrative arc','beats.json',d=>d.academy.arc='unknown'],
+  ['fps','beats.json',d=>d.project.fps=0],
+  ['negative duration','beats.json',d=>d.beats[0].duration=-1],
+  ['inconsistent target duration','beats.json',d=>d.project.target_duration=70],
+  ['empty beat list','beats.json',d=>d.beats=[]],
+  ['missing purpose','beats.json',d=>delete d.beats[0].purpose],
+  ['invalid beat id','beats.json',d=>d.beats[0].id=' '],
+  ['duplicate beat','beats.json',d=>d.beats.push(d.beats[0])],
+  ['duplicate layer','beats.json',d=>d.beats[0].layers=[layer,layer]],
+  ['invalid stacking order','beats.json',d=>d.beats[0].layers=[{...layer,z:'front'}]],
+  ['silent beat without intent','beats.json',d=>delete d.beats[0].silent_purpose],
+  ['claim not in registry','beats.json',d=>d.beats[0].academy.claims=['unknown']],
+  ['action not in plan','beats.json',d=>d.beats[0].academy.actions=['unknown']],
+  ['artifact not in manifest','beats.json',d=>d.beats[0].academy.artifacts=['unknown']],
+  ['asset on absent layer','assets.json',d=>d.assets.push({...asset,layer_id:'unknown'})],
+  ['asset on absent beat','assets.json',d=>d.assets.push({...asset,beat_id:'unknown'})],
+  ['duplicate asset ID','assets.json',d=>d.assets.push(asset,asset)],
+  ['parent path','assets.json',d=>d.assets.push({...asset,path:'../outside.wav'})],
+  ['absolute path','assets.json',d=>d.assets.push({...asset,path:'/tmp/demo.wav'})],
+  ['unnamed traversal','assets.json',d=>d.assets.push({...asset,path:'assets/./a.bin'})],
+  ['asset outside production directories','assets.json',d=>d.assets.push({...asset,path:'brief.md'})],
+  ['ready asset missing','assets.json',d=>d.assets.push({...asset,status:'ready',license_note:'test',source:'test'})],
+  ['unknown asset state','assets.json',d=>d.assets.push({...asset,status:'done'})],
+  ['confirmed claim missing locator','sources.json',d=>d.claims.push({id:'c1',statement:'Проверка',kind:'confirmed',evidence:[{source:'fixture',revision:'a'}]})],
+  ['duplicate claim IDs','sources.json',d=>{const c={id:'c1',statement:'Оценка',kind:'assumption',evidence:[]};d.claims.push(c,c);}],
+  ['bad recording action','recording-plan.json',d=>d.steps=[{id:'one',action:'missing',target:{css:'body'}}]],
+  ['duplicate recording action ID','recording-plan.json',d=>{const s={id:'step',action:'wait',target:{css:'body'}};d.steps=[s,s];}],
+  ['external start URL','recording-plan.json',d=>d.path='https://invalid.example/'],
+  ['state with malformed decision','production-state.json',d=>d.decisions=[{gate:'brief',decision:'approve'}]],
+];
+for (const [label,name,edit] of invalid) test(label,t=>{
+  const dir=blank(t); const data=get(dir,name); edit(data); put(dir,name,data);
+  deny(dir,'validate');
+});
+test('asset symlink cannot escape its episode',t=>{
+  const dir=blank(t);fs.symlinkSync(dir,path.join(dir,'assets','outside'));
+  put(dir,'assets.json',{schema_version:2,assets:[{...asset,path:'assets/outside/brief.md'}]});
+  deny(dir,'validate');
+});
+for(const name of ['script.md','narration.md','storyboard.md']) test('generated view drift: '+name,t=>{
+  const dir=blank(t); write(dir,name,'Ручная правка'); deny(dir,'validate');
+  episode(dir,'views'); episode(dir,'validate');
+});
+for(const gate of ['script','visual','preview']) test('cannot jump directly to '+gate,t=>{
+  const dir=blank(t); deny(dir,'decide',gate,'approve','test','synthetic');
+  assert.equal(get(dir,'production-state.json').decisions.length,0);
+});
+test('structural validity, readiness and actual approval are independent',t=>{
+  const dir=blank(t); episode(dir,'validate'); deny(dir,'ready','brief');
+  deny(dir,'decide','brief','approve','test','synthetic'); fillBrief(dir); episode(dir,'ready','brief');
+  deny(dir,'require','brief'); decision(dir,'brief'); episode(dir,'require','brief');
+});
+for(const outcome of ['rework','reject']) test(outcome+' invalidates downstream and survives restart',t=>{
+  const dir=prepared(t);
+  for(const gate of ['brief','script','visual']) {decision(dir,gate);episode(dir,'require',gate);}
+  decision(dir,'script',outcome);episode(dir,'require','brief');deny(dir,'require','script');deny(dir,'require','visual');
+  assert.equal(get(dir,'production-state.json').decisions.at(-1).decision,outcome);
+  decision(dir,'script');deny(dir,'require','visual');
+});
+test('changed script invalidates decisions and requires new review, even after views',t=>{
+  const dir=prepared(t); for(const gate of ['brief','script','visual']) decision(dir,gate);
+  const doc=get(dir,'beats.json');doc.beats[0].narration='Тест изменён.';put(dir,'beats.json',doc);
+  deny(dir,'validate');episode(dir,'views');episode(dir,'require','brief');deny(dir,'require','script');deny(dir,'require','visual');deny(dir,'ready','script');
+});
+for(const name of ['research.md','technical-review.md','technical-review.json','platform-lock.json']) test('missing required '+name,t=>{
+  const dir=prepared(t); fs.unlinkSync(path.join(dir,name));deny(dir,'ready','script');
+});
+for(const [label,edit] of [
+  ['incomplete checks',r=>r.checks.pop()], ['negative check',r=>r.checks[0].status='fail'],
+  ['empty evidence',r=>r.checks[0].evidence=' '],['open blocker',r=>r.findings=[{id:'f',severity:'blocker',status:'open',note:'Тест'}]],
+  ['wrong subject',r=>r.subject_sha256='0'.repeat(64)]
+]) test('technical review: '+label,t=>{
+  const dir=prepared(t);const r=get(dir,'technical-review.json');edit(r);put(dir,'technical-review.json',r);deny(dir,'ready','script');
+});
+test('changing product pin invalidates reviewed script',t=>{
+  const dir=prepared(t);decision(dir,'brief');decision(dir,'script');
+  const lock=get(dir,'platform-lock.json');lock.commit='c'.repeat(40); lock.history.push({...lock.history[0],commit:lock.commit});put(dir,'platform-lock.json',lock);
+  deny(dir,'require','script');deny(dir,'ready','script');
+});
+test('a released video cannot be created on an unapproved episode',t=>{
+  const dir=prepared(t);cli('tools/episode/render.mjs',['final',dir],{ok:false});
+  assert.equal(fs.existsSync(path.join(dir,'final','final.mp4')),false);
+});
+test('legacy timing cannot refer to an absent beat when no voice manifest is available',t=>{
+  const dir=blank(t);
+  fs.unlinkSync(path.join(dir,'audio/manifest.json'));
+  put(dir,'audio/timing.json',{unknown:2});
+  assert.match(deny(dir,'validate'),/длительность/);
+});

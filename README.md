@@ -24,6 +24,7 @@
 3. Проверьте запись и рендер на технических примерах. Композиция длится 12 секунд. Снимки, исходные экранные дубли, MP4 и контрольные измерения появляются в `output/`.
 
    ```bash
+   npm test
    npm run record -- fixture
    npm run record -- platform
    npm run smoke:check
@@ -42,14 +43,24 @@ npm run episode -- new EP-001-example tutorial
 npm run episode -- status episodes/EP-001-example
 ```
 
-Заполните brief.md и learning-objectives.md, проведите Gate 1. Затем исследуйте платформу, внесите утверждения и источники, отредактируйте beats.json, выполните команды ниже и предъявите полный сценарий для Gate 2. После выбора раскадровки и визуального направления на Gate 3 становятся доступны команды записи, озвучки и сборки preview.
+Заполните разделы brief.md и learning-objectives.md. Команда `npm run episode -- ready episodes/EP-001-example brief` проверяет комплект для Gate 1. Решение принимает человек. После исследования latest master закрепите версию продукта командой `npm run platform -- lock episodes/EP-001-example`. Внесите утверждения и источники, отредактируйте beats.json и выполните команды ниже. Рецензент связывает technical-review.json с результатом review-target. Предъявите полный сценарий для Gate 2. После выбора раскадровки и визуального направления на Gate 3 становятся доступны команды записи, озвучки и сборки preview.
 
 ```bash
 npm run episode -- views episodes/EP-001-example
 npm run episode -- validate episodes/EP-001-example
+npm run episode -- review-target episodes/EP-001-example technical
 ```
 
-Для готовой HTML-композиции предусмотрены `npm run cut -- preview episodes/EP-001-example` и, после QA и Gate 4, `npm run cut -- final episodes/EP-001-example`. Порядок действий, возврат на доработку и поля реестра разобраны в [процессе производства](docs/production-workflow.md) и [контракте артефактов](docs/artifacts.md).
+Запись использует закреплённый SHA и версию учебной фикстуры. Изменение SHA выполняйте явно через `npm run platform -- update-lock episodes/EP-001-example` с повторной рецензией. Для готовой HTML-композиции предусмотрены `npm run cut -- preview episodes/EP-001-example` и, после QA и Gate 4, `npm run cut -- final episodes/EP-001-example`. Первая команда формирует также timeline, контактный лист и машинный QA. Вторая выдаёт копию одобренных байтов с release.json. Порядок действий, возврат на доработку и поля реестра разобраны в [процессе производства](docs/production-workflow.md) и [контракте артефактов](docs/artifacts.md).
+
+## Регрессионные проверки и публичный Git
+
+- `npm test` выполняет воспроизводимые проверки контрактов, решений, голоса, платформы и материалов для Git. Для медиапроверок нужен FFmpeg/FFprobe.
+- `npm run test:integration` прогоняет одноразовый эпизод через все четыре Gate, настоящий HyperFrames и публикацию копии. Для него нужны локальный Chromium и возможность открыть loopback-порт.
+- `ACADEMY_TEST_LIVE=1 npm run test:integration` на macOS дополнительно закрепляет текущий HGSDLC, восстанавливает версию демоданных, записывает реальный браузер и синтезирует голос локальным say. Доказательства сохраняются в отдельный output/hardening-live-*.
+- Рабочие эпизоды приватны по умолчанию. Перед коммитом проверьте индекс с помощью `npm run public:check -- staged`, а перед разрешённой отправкой проверьте `npm run public:check -- HEAD`. [Правила публикации](docs/publication.md)
+
+[Ревизия и результаты hardening](docs/hardening-report.md) · [Монтаж и машинный QA](docs/timeline-and-qa.md)
 
 ### Примеры запросов к Codex
 

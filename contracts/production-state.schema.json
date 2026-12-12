@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "version",
+    "decisions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "gate",
+          "decision",
+          "by",
+          "comment",
+          "at",
+          "digest"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "gate": {
+            "enum": [
+              "brief",
+              "script",
+              "visual",
+              "preview"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "rework",
+              "reject"
+            ]
+          },
+          "by": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "comment": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
