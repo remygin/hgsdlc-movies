@@ -30,19 +30,41 @@ compositions/smoke/assets/
 *.mp4
 *.webm
 *.mov
+*.m4v
+*.mkv
+*.avi
+*.mpg
+*.mpeg
+*.mxf
+*.ogv
+*.wmv
 *.wav
+*.wave
+*.aif
 *.aiff
 *.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.flac
+*.pcm
 *.png
 *.jpg
 *.jpeg
 *.webp
+*.gif
+*.avif
+*.heic
+*.heif
+*.bmp
+*.tif
+*.tiff
 .har/
 *.har
 
-# В открытый комплект входят только версия для просмотра и три отчёта.
+# В Git можно добавить только открытые текстовые отчёты.
 /reviews/*/*
-!/reviews/E[0-9][0-9]*/preview.mp4
 !/reviews/E[0-9][0-9]*/production-report.md
 !/reviews/E[0-9][0-9]*/product-capture-quality-report.md
 !/reviews/E[0-9][0-9]*/creative-review.md

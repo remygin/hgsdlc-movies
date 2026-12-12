@@ -26,41 +26,66 @@ test('credential findings report filenames only',t=>{
   assert.equal(check.status,1);assert.match(check.stderr,/sample.txt/);assert.ok(!(check.stdout+check.stderr).includes(sample));
 });
 
-test('public preview requires an LFS pointer and three reports for the same Git version',t=>{
+function reviewRepo(t) {
   const dir=temp(t);
   const git=(...args)=>execFileSync('git',args,{cwd:dir,stdio:'pipe'}).toString();
   const check=(scope='staged')=>spawnSync(process.execPath,[path.join(root,'tools/public/check.mjs'),scope],{cwd:dir,encoding:'utf8'});
   git('init','-q');
-  fs.copyFileSync(path.join(root,'.gitignore'),path.join(dir,'.gitignore'));
-  const folder='reviews/E02/';
-  fs.mkdirSync(path.join(dir,folder),{recursive:true});
-  const video=folder+'preview.mp4';
-  const sha='a'.repeat(64);
-  const pointer='version https://git-lfs.github.com/spec/v1\noid sha256:'+sha+'\nsize 1234\n';
-  write(dir,video,'raw preview');
-  write(dir,folder+'draft.md','private draft');
-  write(dir,folder+'take.mp4',pointer);
-  git('add','reviews');
-  assert.equal(git('ls-files').trim(),video);
-  assert.match(check().stderr,/Git LFS/);
-  write(dir,video,pointer);
-  git('add',video);
-  assert.match(check().stderr,/SHA-256/);
-  for (const name of ['production-report','product-capture-quality-report','creative-review']) {
-    write(dir,folder+name+'.md','SHA-256 MP4 — `'+sha+'`\n');
+  for (const name of ['.gitignore','.gitattributes']) {
+    const source=path.join(root,name);
+    if (fs.existsSync(source)) fs.copyFileSync(source,path.join(dir,name));
   }
+  fs.mkdirSync(path.join(dir,'reviews/E02'),{recursive:true});
+  return {dir,git,check};
+}
+
+test('public reports agree on one local MP4 hash without needing any video in Git or on disk',t=>{
+  const {dir,git,check}=reviewRepo(t);
+  const folder='reviews/E02/';
+  const sha='a'.repeat(64);
+  const report='SHA-256 MP4 `'+sha+'`\n';
+  for (const name of ['production-report','product-capture-quality-report','creative-review']) {
+    write(dir,folder+name+'.md',report);
+  }
+  write(dir,folder+'draft.md','private draft');
   git('add','reviews');
+  assert.equal(git('ls-files').trim().split('\n').length,3);
   assert.equal(check().status,0);
   git('-c','user.name=Test','-c','user.email=test@example.com','commit','-qm','Review');
-  write(dir,video,pointer.replace(sha,'b'.repeat(64)));
-  git('add',video);
-  write(dir,video,pointer);
-  assert.match(check().stderr,/SHA-256/);
+  const file=folder+'production-report.md';
+  for (const [body,error] of [
+    [report.replace(sha,'b'.repeat(64)),/SHA-256/],
+    [report+report,/SHA-256/],
+    ['No digest',/SHA-256/],
+    [report+'[Смотреть](preview.mp4)',/видео/],
+    [report+'/Users/test/recordings',/локальный путь/],
+  ]) {
+    write(dir,file,body);
+    git('add',file);
+    write(dir,file,report);
+    assert.match(check().stderr,error);
+  }
   assert.equal(check('HEAD').status,0);
-  git('add',video);
-  git('add','-f',folder+'take.mp4');
-  assert.match(check().stderr,/take\.mp4/);
-  fs.copyFileSync(path.join(root,'.gitattributes'),path.join(dir,'.gitattributes'));
-  assert.match(git('check-attr','filter','--',video),/filter: lfs/);
-  assert.match(git('check-attr','filter','--','episodes/EP-002-e02/previews/preview.mp4'),/unspecified/);
+  git('add',file);
+  git('add','-f',folder+'draft.md');
+  assert.match(check().stderr,/draft\.md/);
+});
+
+test('forced media and LFS pointers are rejected even outside reviews',t=>{
+  const {dir,git,check}=reviewRepo(t);
+  const video='reviews/E02/preview.mp4';
+  const pointer='version https://git-lfs.github.com/spec/v1\noid sha256:'+'a'.repeat(64)+'\nsize 1234\n';
+  const media=[video,'preview.mp4','max.wav','take.webm','voice.m4a','voice.flac','contact.jpg','cover.png','screen.avif','rc.mkv'];
+  for (const name of media) write(dir,name,name===video?pointer:'media');
+  assert.deepEqual(git('check-ignore','--',...media).trim().split('\n'),media);
+  assert.match(git('check-attr','filter','--',video),/unspecified/);
+  write(dir,'renamed.txt',pointer);
+  write(dir,'RC.MP4','media');
+  git('add','-f',...media,'renamed.txt','RC.MP4');
+  const result=check();
+  assert.equal(result.status,1);
+  for (const name of [...media,'RC.MP4','renamed.txt']) assert.ok(result.stderr.includes('"'+name+'"'),result.stderr);
+  assert.match(result.stderr,/указатель Git LFS/);
+  git('-c','user.name=Test','-c','user.email=test@example.com','commit','-qm','Fixture');
+  assert.equal(check('HEAD').status,1);
 });

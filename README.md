@@ -8,17 +8,17 @@
 
 ## E02 · Как работает Human Guided SDLC
 
-**[Исследовательская версия V8.4.1 с голосом Max на ElevenLabs v3](reviews/E02/preview.mp4)** · 05:04,033 · Full HD · 30 кадров/с · Git LFS
+**V8.5 · Исследовательский Release Candidate** · Max на ElevenLabs v3 · Full HD · 30 кадров/с
 
-В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. В кадре видно, какое замечание получил AI-узел и что изменилось во второй попытке. Платформа исполнила [учебный сценарий](recording/fixtures/input-checks-ai-v1/README.md) с локальным тестовым исполнителем ACP. Ответы агента смоделированы. Max произносит AI как «эй-ай». В семи смысловых блоках сохранился 41 план. Время передачи документа, возврата и показа обеих попыток привязано к словам диктора.
+В проекте «Клиентский портал» инженер просит дополнить документ проверкой пустого поля. На [примере сценария](recording/fixtures/input-checks-ai-v1/README.md) можно проследить, как замечание попадает на тот же AI-узел, что меняется во второй попытке и где инженер принимает результат. Фильм длится 05:02,367.
 
-Бриф согласован. Для сценария и постановки нужны актуальные решения по Gate 2 и 3. Gate 4 открыт. Фильм доступен для просмотра.
+Бриф согласован. Для сценария и постановки нужны актуальные решения по Gate 2 и 3. Gate 4 открыт. MP4 хранится локально. Для независимого просмотра автор передаёт его отдельно. Сверьте SHA-256 полученного видео с суммой в любом из трёх отчётов.
 
 - [Отчёт о сборке](reviews/E02/production-report.md) содержит таймкоды демонстрации и результаты технических проверок.
 - [Качество съёмки](reviews/E02/product-capture-quality-report.md) показывает, сколько времени на чтение остаётся в каждом из 19 фрагментов интерфейса.
 - [Художественная рецензия](reviews/E02/creative-review.md) показывает, как голос и движение помогают проследить за замечанием инженера.
 
-Для сравнения сохранены [V8.4 с Max на Multilingual v2](https://github.com/remygin/hgsdlc-movies/tree/d275b1fdff10c83f799dec6dada0a28313da8b5e/reviews/E02), [V8.3.2 с Milena](https://github.com/remygin/hgsdlc-movies/tree/6c948798d3a8f1cf200d584e77f33febbbd2dbcc/reviews/E02), [V8.3.1](https://github.com/remygin/hgsdlc-movies/tree/c5be1863e6b1e8b28ff4c567406403798bf2a496/reviews/E02), [комплект V8.2](https://github.com/remygin/hgsdlc-movies/tree/05e320a971a4acd2830ba1da3abc6318e53aafab/reviews/E02), [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
+Для сравнения доступны [сценарий V8.1](narrative/pilot/E02/candidate-v8.1/script.md), [карта сцен](narrative/pilot/E02/candidate-v8.1/beat-map.md), [дикторский текст](narrative/pilot/E02/candidate-v8.1/narration.md) и [первая фикстура](recording/fixtures/input-checks.md). [Генератор плеера](tools/episode/study-page/README.md) доступен в репозитории. Страница сравнения редакций, дубли и доказательства запуска остаются локальными.
 
 В архиве сценарного конкурса доступны [пять полных сценариев](narrative/pilot/E02/all-candidates.md). Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
 
@@ -80,9 +80,10 @@ npm run episode -- review-target episodes/EP-001-example technical
 ## Регрессионные проверки и публичный Git
 
 - `npm test` выполняет воспроизводимые проверки контрактов, решений, голоса, платформы и материалов для Git. Для медиапроверок нужен FFmpeg/FFprobe.
-- `npm run test:integration` прогоняет одноразовый эпизод через все четыре Gate, настоящий HyperFrames и публикацию копии. Для него нужны локальный Chromium и возможность открыть loopback-порт.
+- `npm run test:integration` прогоняет одноразовый эпизод через все четыре Gate, настоящий HyperFrames и выпуск локальной копии. Для него нужны локальный Chromium и возможность открыть loopback-порт.
 - `ACADEMY_TEST_LIVE=1 npm run test:integration` на macOS дополнительно закрепляет текущий HGSDLC, восстанавливает версию демоданных, записывает реальный браузер и синтезирует голос локальным say. Доказательства сохраняются в отдельный output/hardening-live-*.
-- Рабочие эпизоды приватны по умолчанию. Перед коммитом проверьте индекс с помощью `npm run public:check -- staged`, а перед разрешённой отправкой проверьте `npm run public:check -- HEAD`. [Правила публикации](docs/publication.md)
+- Все видео, звук и производственные изображения остаются локальными. Рецензирование, QA, согласование и выпуск проходят без загрузки в GitHub. Git LFS не требуется. [Проверка локального пакета и правила публикации](docs/publication.md)
+- Перед коммитом проверьте индекс с помощью `npm run public:check -- staged`, а перед разрешённой отправкой проверьте `npm run public:check -- HEAD`.
 
 [Ревизия и результаты hardening](docs/hardening-report.md) · [Монтаж и машинный QA](docs/timeline-and-qa.md)
 
