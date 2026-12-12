@@ -1,0 +1,4 @@
+# Local copies restored by shared/build.py from lockfile, shared fonts and evidence.
+concept-*/composition/assets/
+__pycache__/
+shared/fonts/*.ttf

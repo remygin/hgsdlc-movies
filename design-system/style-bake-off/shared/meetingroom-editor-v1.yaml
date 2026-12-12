@@ -1,0 +1,36 @@
+id: meetingroom-examples
+version: "0.1"
+canonical_name: meetingroom-examples@0.1
+title: Примеры для MeetingRoom
+description: Учебная фикстура для чтения версии и графа в редакторе.
+start_node_id: prepare-examples
+failure_node_id: done
+fail_on_missing_declared_output: false
+fail_on_missing_expected_mutation: false
+nodes:
+  - id: prepare-examples
+    title: Подготовить примеры
+    type: ai
+    routing_type: static
+    execution_context: []
+    instruction: Подготовь примеры для проверки правил бронирования.
+    produced_artifacts: []
+    expected_mutations: []
+    on_success:
+      transition: review
+  - id: review
+    title: Проверить примеры
+    type: human_approval
+    execution_context: []
+    review_artifacts: []
+    allowed_actions: [approve, rework]
+    on_approve:
+      transition: done
+    on_rework:
+      transition: prepare-examples
+  - id: done
+    title: Завершение
+    type: terminal
+    execution_context: []
+    produced_artifacts: []
+    expected_mutations: []

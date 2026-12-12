@@ -1,0 +1,12 @@
+<template>
+  <section id="end-plate" class="plate" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="mast"><div class="wordmark"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 33 V11 H13 V20 H27 V11 H38 V33 H29 V25 H15 V33 Z" stroke="#24599c" stroke-width="2" fill="#24599c" stroke-linejoin="round" stroke-linecap="round"/></svg><span>HGSDLC <b>Academy</b></span></div><div class="edition">E02 &nbsp; / &nbsp; Проверка понимания</div></div><div class="hero" id="end-hero"><div class="eyebrow">MeetingRoom · результат</div><h1>Где исправленный<br>пример?</h1><p id="end-deck">Запуск → шаг → вторая попытка</p></div><svg class="heroart" id="end-art" viewBox="0 0 700 550"><rect x="95" y="150" width="510" height="232" rx="8" fill="#ffffff" stroke="#a7b7c5" stroke-width="3" /><text x="132" y="209" fill="#44596c" font-size="24" font-family="Mono" font-weight="600" text-anchor="start">RUN 01   /   ПРИМЕРЫ</text><polyline points="132,242 562,242" fill="none" stroke="#a7b7c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><g transform="translate(169 305) scale(1.850)"><path d="M-12 -13 H5 L12 -6 V14 H-12 Z M5 -13 V-6 H12 M-6 3 L-2 7 L6 -2" stroke="#24599c" stroke-width="2.4" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/></g><text x="229" y="318" fill="#202e40" font-size="39" font-family="Inter" font-weight="700" text-anchor="start">С 11:00 можно</text></svg>
+  </section>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#end-hero", {"opacity": 0, "x": -14, "y": 0}, {"duration": 0.36, "ease": "sine.inOut", "opacity": 1, "x": 0, "y": 0}, 0.02);
+tl.fromTo("#end-art", {"scale": 1, "x": 48, "rotation": 0, "opacity": 0.25, "transformOrigin": "50% 50%"}, {"duration": 1.05, "ease": "sine.inOut", "scale": 1, "x": 0, "rotation": 0, "opacity": 1}, 0);
+tl.fromTo("#end-deck", {"opacity": 0, "x": -14, "y": 0}, {"duration": 0.36, "ease": "sine.inOut", "opacity": 1, "x": 0, "y": 0}, 0.44);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

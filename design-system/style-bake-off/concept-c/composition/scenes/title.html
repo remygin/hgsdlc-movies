@@ -1,0 +1,12 @@
+<template>
+  <section id="title-plate" class="plate" data-composition-id="title" data-width="1920" data-height="1080">
+    <div class="mast"><div class="wordmark"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 33 V11 H13 V20 H27 V11 H38 V33 H29 V25 H15 V33 Z" stroke="#3346a1" stroke-width="2" fill="#3346a1" stroke-linejoin="round" stroke-linecap="round"/></svg><span>HGSDLC <b>Academy</b></span></div><div class="edition">E02 &nbsp; / &nbsp; Как работает HGSDLC</div></div><div class="hero" id="title-hero"><div class="eyebrow">Educational Motion</div><h1>Как работает<br><em>HGSDLC</em></h1><p id="title-deck">От задачи до результата шага</p></div><svg class="heroart" id="title-art" viewBox="0 0 700 550"><rect x="110" y="90" width="178" height="178" rx="25" fill="#cbd7fb" stroke="#202c2b" stroke-width="4" /><g transform="translate(199 179) scale(3.300)"><path d="M0 -17 L15 -8 V8 L0 17 L-15 8 V-8 Z M0 -8 L7 -4 V4 L0 8 L-7 4 V-4 Z" stroke="#202c2b" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="389" cy="179" r="88" fill="#f3d09e" stroke="#202c2b" stroke-width="4"/><g transform="translate(389 179) scale(2.700)"><path d="M0 -16 L16 0 L0 16 L-16 0 Z M-6 0 L-1 5 L7 -5" stroke="#202c2b" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g><rect x="205" y="282" width="260" height="134" rx="20" fill="#c1d9ca" stroke="#202c2b" stroke-width="4" /><g transform="translate(335 350) scale(2.750)"><path d="M-14 -12 H14 V12 H-14 Z M-9 -5 L-3 0 L-9 5 M1 5 H8" stroke="#202c2b" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+  </section>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#title-hero", {"opacity": 0, "x": 0, "y": 34}, {"duration": 0.48, "ease": "back.out(1.05)", "opacity": 1, "x": 0, "y": 0}, 0.02);
+tl.fromTo("#title-art", {"scale": 0.92, "x": 0, "rotation": 0, "opacity": 0.25, "transformOrigin": "50% 50%"}, {"duration": 1.05, "ease": "back.out(1.05)", "scale": 1, "x": 0, "rotation": 0, "opacity": 1}, 0);
+tl.fromTo("#title-deck", {"opacity": 0, "x": 0, "y": 34}, {"duration": 0.48, "ease": "back.out(1.05)", "opacity": 1, "x": 0, "y": 0}, 0.44);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

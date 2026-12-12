@@ -1,8 +1,10 @@
 # Что изменилось по сравнению с D и H
 
-Сопоставление выполнено для [канона V6](beats.json) · SHA-256 `b25767ada0e48d72f75273e59ea036704c4a9606ea031b19b3c4f120caf0ab6e`.
+Историческая оценка V6 до Phase 6. Для текущей редакции см. [четыре правки](phase-6-revision.md).
 
-Во внешней рецензии редакции Academy `991d4abeef7edc1b7eb725f2caff44233147f297` кандидат D получил 87/100, H — 86/100. Ниже сопоставлены три текста по редакторскому вопросу E02. [Дикторский текст D](../candidate-d/narration.md) · [Дикторский текст H](../candidate-hybrid/narration.md) · [Дикторский текст V6](narration.md)
+Сопоставление выполнено для [предыдущего канона V6](history/pre-phase-6/beats.json) · SHA-256 `b25767ada0e48d72f75273e59ea036704c4a9606ea031b19b3c4f120caf0ab6e`.
+
+Во внешней рецензии редакции Academy `991d4abeef7edc1b7eb725f2caff44233147f297` кандидат D получил 87/100, H — 86/100. Ниже сопоставлены три текста по редакторскому вопросу E02. [Дикторский текст D](../candidate-d/narration.md) · [Дикторский текст H](../candidate-hybrid/narration.md) · [Дикторский текст V6 до Phase 6](history/pre-phase-6/narration.md)
 
 | Что меняется для зрителя | D · Managed Autonomy | H · Hybrid | V6 · From Individual AI to Agentic Engineering |
 | --- | --- | --- | --- |

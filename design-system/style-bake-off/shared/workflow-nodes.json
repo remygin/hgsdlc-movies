@@ -1,0 +1,74 @@
+[
+  {
+    "role": "task",
+    "label": "Задача",
+    "action": "Заявка",
+    "activate": 0,
+    "height": {
+      "a": 214,
+      "b": 326,
+      "c": 244,
+      "d": 142
+    }
+  },
+  {
+    "role": "ai",
+    "label": "AI-агент",
+    "action": "Правка кода",
+    "activate": 0.42,
+    "height": {
+      "a": 214,
+      "b": 286,
+      "c": 244,
+      "d": 142
+    }
+  },
+  {
+    "role": "command",
+    "label": "Команда",
+    "action": "Автотесты",
+    "activate": 3.35,
+    "height": {
+      "a": 214,
+      "b": 198,
+      "c": 244,
+      "d": 255
+    }
+  },
+  {
+    "role": "external",
+    "label": "Внешняя CI",
+    "action": "Сборка",
+    "activate": 6.45,
+    "height": {
+      "a": 214,
+      "b": 168,
+      "c": 244,
+      "d": 255
+    }
+  },
+  {
+    "role": "human",
+    "label": "Инженер",
+    "action": "Согласование",
+    "activate": 9.25,
+    "height": {
+      "a": 214,
+      "b": 224,
+      "c": 244,
+      "d": 365
+    }
+  },
+  {
+    "role": "artifact",
+    "label": "Результат",
+    "action": "Решение",
+    "activate": 11.15,
+    "height": {
+      "a": 214,
+      "b": 276,
+      "c": 244,
+      "d": 365
+    }
+  }
+]

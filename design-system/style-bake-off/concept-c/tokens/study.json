@@ -1,0 +1,32 @@
+{
+  "name": "Educational Motion",
+  "bg": "#f7f3e8",
+  "panel": "#fffdf5",
+  "ink": "#202c2b",
+  "muted": "#485a52",
+  "rule": "#899a8c",
+  "active": "#3346a1",
+  "soft": "#e0e5f7",
+  "ai": "#344a99",
+  "human": "#855020",
+  "command": "#30604d",
+  "external": "#713d73",
+  "artifact": "#764519",
+  "context": "#42589e",
+  "completed": "#316148",
+  "waiting": "#665420",
+  "rework": "#8a441f",
+  "error": "#8e2638",
+  "version": "#423b85",
+  "run": "#31574e",
+  "attempt": "#674e31",
+  "titleFace": "Inter",
+  "heading": 78,
+  "radius": 17,
+  "ease": "back.out(1.05)",
+  "entry": [
+    0,
+    34
+  ],
+  "duration": 0.48
+}

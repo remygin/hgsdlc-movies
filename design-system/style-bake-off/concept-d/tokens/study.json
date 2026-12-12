@@ -1,0 +1,32 @@
+{
+  "name": "Product Native",
+  "bg": "#eaf0f5",
+  "panel": "#ffffff",
+  "ink": "#202e40",
+  "muted": "#44596c",
+  "rule": "#a7b7c5",
+  "active": "#24599c",
+  "soft": "#d9e7f6",
+  "ai": "#285197",
+  "human": "#7f4b24",
+  "command": "#28614f",
+  "external": "#62478c",
+  "artifact": "#765020",
+  "context": "#285197",
+  "completed": "#256049",
+  "waiting": "#725821",
+  "rework": "#8d461e",
+  "error": "#922b3c",
+  "version": "#38558c",
+  "run": "#27645b",
+  "attempt": "#605432",
+  "titleFace": "Inter",
+  "heading": 72,
+  "radius": 8,
+  "ease": "sine.inOut",
+  "entry": [
+    -14,
+    0
+  ],
+  "duration": 0.36
+}

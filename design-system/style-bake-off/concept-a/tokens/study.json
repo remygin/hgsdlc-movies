@@ -1,0 +1,32 @@
+{
+  "name": "Engineering Editorial",
+  "bg": "#f4f1e8",
+  "panel": "#fffcf4",
+  "ink": "#242823",
+  "muted": "#52584d",
+  "rule": "#b6bbab",
+  "active": "#973b21",
+  "soft": "#e6dec9",
+  "ai": "#525a30",
+  "human": "#973b21",
+  "command": "#2e5650",
+  "external": "#65516c",
+  "artifact": "#704423",
+  "context": "#525a30",
+  "completed": "#36573f",
+  "waiting": "#615333",
+  "rework": "#963e23",
+  "error": "#921f36",
+  "version": "#434c36",
+  "run": "#31545a",
+  "attempt": "#5e4d32",
+  "titleFace": "Folio",
+  "heading": 82,
+  "radius": 4,
+  "ease": "power2.inOut",
+  "entry": [
+    0,
+    20
+  ],
+  "duration": 0.5
+}

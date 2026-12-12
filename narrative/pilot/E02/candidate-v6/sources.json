@@ -500,6 +500,44 @@
           "locator": "beats.json · b01, b03–b07"
         }
       ]
+    },
+    {
+      "id": "V6-TEAM-METRICS",
+      "kind": "confirmed",
+      "statement": "В командной сводке видны счётчик Rework и среднее время ожидания ответа человека. У среднего есть покрытие измерений. Сведения о событии и замечании проверяются в истории Run.",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "evidence": [
+        {
+          "source": "HG-MASTER",
+          "locator": "frontend/src/domains/analytics/ui/TeamResults.tsx:40–44",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/analytics/TeamAnalyticsService.java:160–169",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        },
+        {
+          "source": "knowledge/features/sources.json",
+          "locator": "claims[id=C-RUN-AUDIT]",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "frontend/src/domains/runtime/run-detail/ui/AuditTab.tsx:185–240",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:760–768,862–867",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-rework.spec.ts:38–49",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ]
     }
   ]
 }

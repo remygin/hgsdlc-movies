@@ -1,0 +1,32 @@
+{
+  "name": "Cinematic Tech",
+  "bg": "#121820",
+  "panel": "#1c2833",
+  "ink": "#f4f7f5",
+  "muted": "#b4c5c9",
+  "rule": "#526974",
+  "active": "#a7e7d2",
+  "soft": "#253940",
+  "ai": "#a7e7d2",
+  "human": "#ffd898",
+  "command": "#a3d8fb",
+  "external": "#d3b9ec",
+  "artifact": "#ffd898",
+  "context": "#a3d8fb",
+  "completed": "#a7e7d2",
+  "waiting": "#e7d99f",
+  "rework": "#ffc396",
+  "error": "#ffa8b1",
+  "version": "#a7e7d2",
+  "run": "#a3d8fb",
+  "attempt": "#ffe0ab",
+  "titleFace": "Inter",
+  "heading": 84,
+  "radius": 25,
+  "ease": "power3.inOut",
+  "entry": [
+    32,
+    12
+  ],
+  "duration": 0.52
+}

@@ -1,0 +1,22 @@
+{
+  "a": {
+    "name": "Engineering Editorial", "bg": "#f4f1e8", "panel": "#fffcf4", "ink": "#242823", "muted": "#52584d", "rule": "#b6bbab", "active": "#973b21", "soft": "#e6dec9", "ai": "#525a30", "human": "#973b21", "command": "#2e5650", "external": "#65516c",
+    "artifact":"#704423", "context":"#525a30", "completed":"#36573f", "waiting":"#615333", "rework":"#963e23", "error":"#921f36","version":"#434c36","run":"#31545a","attempt":"#5e4d32",
+    "titleFace": "Folio", "heading": 82, "radius": 4, "ease": "power2.inOut", "entry": [0,20], "duration": 0.5
+  },
+  "b": {
+    "name": "Cinematic Tech", "bg": "#121820", "panel": "#1c2833", "ink": "#f4f7f5", "muted": "#b4c5c9", "rule": "#526974", "active": "#a7e7d2", "soft": "#253940", "ai": "#a7e7d2", "human": "#ffd898", "command": "#a3d8fb", "external": "#d3b9ec",
+    "artifact":"#ffd898", "context":"#a3d8fb", "completed":"#a7e7d2", "waiting":"#e7d99f", "rework":"#ffc396", "error":"#ffa8b1","version":"#a7e7d2","run":"#a3d8fb","attempt":"#ffe0ab",
+    "titleFace": "Inter", "heading": 84, "radius": 25, "ease": "power3.inOut", "entry": [32,12], "duration": 0.52
+  },
+  "c": {
+    "name": "Educational Motion", "bg": "#f7f3e8", "panel": "#fffdf5", "ink": "#202c2b", "muted": "#485a52", "rule": "#899a8c", "active": "#3346a1", "soft": "#e0e5f7", "ai": "#344a99", "human": "#855020", "command": "#30604d", "external": "#713d73",
+    "artifact":"#764519", "context":"#42589e", "completed":"#316148", "waiting":"#665420", "rework":"#8a441f", "error":"#8e2638","version":"#423b85","run":"#31574e","attempt":"#674e31",
+    "titleFace": "Inter", "heading": 78, "radius": 17, "ease": "back.out(1.05)", "entry": [0,34], "duration": 0.48
+  },
+  "d": {
+    "name": "Product Native", "bg": "#eaf0f5", "panel": "#ffffff", "ink": "#202e40", "muted": "#44596c", "rule": "#a7b7c5", "active": "#24599c", "soft": "#d9e7f6", "ai": "#285197", "human": "#7f4b24", "command": "#28614f", "external": "#62478c",
+    "artifact":"#765020", "context":"#285197", "completed":"#256049", "waiting":"#725821", "rework":"#8d461e", "error":"#922b3c","version":"#38558c","run":"#27645b","attempt":"#605432",
+    "titleFace": "Inter", "heading": 72, "radius": 8, "ease": "sine.inOut", "entry": [-14,0], "duration": 0.36
+  }
+}
