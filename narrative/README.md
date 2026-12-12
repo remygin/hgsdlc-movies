@@ -13,4 +13,16 @@
 | Как разобрать неудачную фразу | [18 правок с объяснениями](references/narration-before-after.md) · [Антипаттерны повествования](references/storytelling-antipatterns.md) |
 | Как предъявить несколько сценариев на выбор | [Рубрика рецензирования](script-quality-rubric.md) · [Итоги Phase 5](narrative-voice-design-report.md) |
 
-Тексты рабочих кандидатов, их карты битов, звуковые пробы и рецензии находятся в локальном пакете E02 у владельца проекта. Для производственного эпизода канон, свидетельства и решения ведутся по [обычному процессу Academy](../docs/production-workflow.md).
+## Сценарии E02 «Как работает HGSDLC»
+
+[Прочитать все пять дикторских текстов](pilot/E02/all-candidates.md). В картах сцен указаны хронометраж, реплики и замысел кадра для каждого бита. Из каждой карты можно открыть исходный `beats.json`.
+
+| Кандидат | Карта сцен |
+| --- | --- |
+| A | [Product Story](pilot/E02/candidate-a/beat-map.md) |
+| B | [How It Works](pilot/E02/candidate-b/beat-map.md) |
+| C | [One Engineering Task](pilot/E02/candidate-c/beat-map.md) |
+| D | [Managed Autonomy](pilot/E02/candidate-d/beat-map.md) |
+| H | [Hybrid · Передача задачи между коллегами](pilot/E02/candidate-hybrid/beat-map.md) |
+
+Все пять редакций имеют статус **proposed**. Звуковые пробы и внутренние рецензии хранятся в локальном пакете у владельца проекта. Для производственного эпизода действует [обычный процесс Academy](../docs/production-workflow.md).
