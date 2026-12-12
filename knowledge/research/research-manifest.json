@@ -1,0 +1,205 @@
+{
+  "research_date": "2026-12-12",
+  "timezone": "Europe/Moscow",
+  "upstream": "https://gitverse.ru/sber/hgsdlc",
+  "ref": "refs/heads/master",
+  "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "reported_version": "2.4.0",
+  "release_tag_v2_4_0": "8c63d0349703325a1c5160e1beeb89ec57939f0c",
+  "verified_remote_master_before_close": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "academy_base_commit": "b918ad96ef034a25b321cd743cbaa2eb43290a8e",
+  "jar_sha256": "a6fadfcdb263c6ee771e5665e7615a3c0489da2454503f341f2c7e66467e823a",
+  "configuration": {
+    "base": "pinned prod, synthetic academy-team, localhost:18843",
+    "experiments": "same packaged JAR, e2e, new H2 in memory, localhost:18847, local Git, external services emulated, stock StubAcpRuntimeAdapter",
+    "experiments_disposable_instance_stopped": true,
+    "ui_locale": "ru-RU",
+    "upstream_test_ui": "en and explicit ru; selected suite",
+    "browser_viewport": [
+      1600,
+      1000
+    ]
+  },
+  "source_contract": "contracts/sources.schema.json",
+  "primary_source_checkouts": {
+    "HG-MASTER": ".local/platform/source",
+    "release_notes": "docs/releases/release-notes-2.4.0.md",
+    "public_issues": "https://gitverse.ru/sber/hgsdlc/issues",
+    "published_releases": "https://gitverse.ru/sber/hgsdlc/releases"
+  },
+  "claim_registers": {
+    "knowledge/platform/sources.json": 27,
+    "knowledge/features/sources.json": 63,
+    "knowledge/architecture/sources.json": 40,
+    "knowledge/research/sources.json": 100
+  },
+  "index_files": {
+    "knowledge": "knowledge/INDEX.md",
+    "feature": "knowledge/features/index.json",
+    "screen": "knowledge/ui/screen-index.json",
+    "journey": "knowledge/user-journeys/index.json",
+    "use_case": "knowledge/use-cases/use-case-index.json",
+    "learning": "knowledge/learning/learning-opportunities.json",
+    "narrative": "knowledge/storytelling/narrative-opportunities.md",
+    "terms": "knowledge/terminology/glossary.json",
+    "constraints": "knowledge/research/open-questions.md"
+  },
+  "counts": {
+    "domains": 11,
+    "features": 63,
+    "feature_status": {
+      "VERIFIED_RUNTIME": 42,
+      "IMPLEMENTED_NOT_EXECUTED": 9,
+      "VERIFIED_UI": 11,
+      "PLANNED": 1
+    },
+    "route_surface": {
+      "path_declarations": 48,
+      "index_declarations": 1,
+      "observed_templates": 35,
+      "prod_addresses": 31,
+      "e2e_detail_states": 11,
+      "e2e_gate_captures": 2
+    },
+    "http_method_path_pairs": 259,
+    "rest_controllers_with_api_paths": 39,
+    "journeys": 21,
+    "journey_status": {
+      "verified": 18,
+      "component": 1,
+      "partial": 2
+    },
+    "journey_readiness": {
+      "Live-ready": 2,
+      "Fixture-required": 18,
+      "Integration-required": 1
+    },
+    "unique_playwright_cases_passed": 42,
+    "playwright_waves": [
+      {
+        "passed": 18,
+        "failed": 1
+      },
+      {
+        "passed": 18
+      },
+      {
+        "failed": 3,
+        "passed": 2
+      },
+      {
+        "passed": 2,
+        "timedOut": 1,
+        "failed": 1
+      },
+      {
+        "passed": 4
+      },
+      {
+        "passed": 1
+      }
+    ],
+    "junit_cases_passed": 13,
+    "use_cases": 15,
+    "learning_opportunities": 12,
+    "narrative_models": 7,
+    "terms": 30
+  },
+  "scope_limits": "Фикстуры, роль и граница вывода заданы отдельно для каждой операции. Полный Judge, live Coding Agent, remote Git и OIDC открыты.",
+  "review": "knowledge/research/independent-review.md",
+  "publication_check": {
+    "candidate": "Отдельный временный Git-индекс из HEAD со всеми текущими публичными файлами knowledge/; штатный public:check staged.",
+    "baseline": "Фактические staged и HEAD проверены отдельно.",
+    "provenance": "Кандидат содержит только публично пригодную текстовую редакцию. Секреты, данные экспериментов, снимки и производные устного источника остаются локально.",
+    "result": "passed",
+    "commit_or_push": false,
+    "head_objects_checked": 129,
+    "actual_index_objects_checked": 129,
+    "candidate_index_objects_checked": 203,
+    "findings": 0,
+    "actual_index_changed_by_research": false
+  },
+  "changed_public_files": [
+    "knowledge/README.md",
+    "knowledge/sources/register.md"
+  ],
+  "created_public_files": [
+    "knowledge/INDEX.md",
+    "knowledge/architecture/context-management.md",
+    "knowledge/architecture/domain-model.md",
+    "knowledge/architecture/execution-engine.md",
+    "knowledge/architecture/integrations.md",
+    "knowledge/architecture/lifecycle-models.md",
+    "knowledge/architecture/overview.md",
+    "knowledge/architecture/sources.json",
+    "knowledge/demonstrations/demonstration-readiness.md",
+    "knowledge/features/administration.md",
+    "knowledge/features/analytics.md",
+    "knowledge/features/api-surface.md",
+    "knowledge/features/assistant.md",
+    "knowledge/features/automation.md",
+    "knowledge/features/benchmarking.md",
+    "knowledge/features/context.md",
+    "knowledge/features/execution.md",
+    "knowledge/features/feature-catalog.md",
+    "knowledge/features/feature-verification-matrix.md",
+    "knowledge/features/human-gates.md",
+    "knowledge/features/index.json",
+    "knowledge/features/integrations.md",
+    "knowledge/features/projects.md",
+    "knowledge/features/sources.json",
+    "knowledge/features/workflows.md",
+    "knowledge/learning/knowledge-map.md",
+    "knowledge/learning/learning-opportunities.json",
+    "knowledge/learning/learning-opportunities.md",
+    "knowledge/learning/skill-map.md",
+    "knowledge/limitations/limitations.md",
+    "knowledge/platform/product-overview.md",
+    "knowledge/platform/product-value-proposition.md",
+    "knowledge/platform/sources.json",
+    "knowledge/platform/target-audiences.md",
+    "knowledge/research/coverage-matrix.md",
+    "knowledge/research/independent-review.md",
+    "knowledge/research/open-questions.md",
+    "knowledge/research/platform-lock.json",
+    "knowledge/research/product-deep-research-report.md",
+    "knowledge/research/research-log.md",
+    "knowledge/research/research-manifest.json",
+    "knowledge/research/sources.json",
+    "knowledge/storytelling/narrative-opportunities.md",
+    "knowledge/terminology/glossary.json",
+    "knowledge/terminology/glossary.md",
+    "knowledge/terminology/pronunciation.md",
+    "knowledge/ui/navigation-map.md",
+    "knowledge/ui/screen-catalog.md",
+    "knowledge/ui/screen-index.json",
+    "knowledge/use-cases/use-case-catalog.md",
+    "knowledge/use-cases/use-case-index.json",
+    "knowledge/user-journeys/index.json",
+    "knowledge/user-journeys/index.md",
+    "knowledge/user-journeys/journeys/J-01.md",
+    "knowledge/user-journeys/journeys/J-02.md",
+    "knowledge/user-journeys/journeys/J-03.md",
+    "knowledge/user-journeys/journeys/J-04.md",
+    "knowledge/user-journeys/journeys/J-05.md",
+    "knowledge/user-journeys/journeys/J-06.md",
+    "knowledge/user-journeys/journeys/J-07.md",
+    "knowledge/user-journeys/journeys/J-08.md",
+    "knowledge/user-journeys/journeys/J-09.md",
+    "knowledge/user-journeys/journeys/J-10.md",
+    "knowledge/user-journeys/journeys/J-11.md",
+    "knowledge/user-journeys/journeys/J-12.md",
+    "knowledge/user-journeys/journeys/J-13.md",
+    "knowledge/user-journeys/journeys/J-14.md",
+    "knowledge/user-journeys/journeys/J-15.md",
+    "knowledge/user-journeys/journeys/J-16.md",
+    "knowledge/user-journeys/journeys/J-17.md",
+    "knowledge/user-journeys/journeys/J-18.md",
+    "knowledge/user-journeys/journeys/J-19.md",
+    "knowledge/user-journeys/journeys/J-20.md",
+    "knowledge/user-journeys/journeys/J-21.md"
+  ],
+  "unchanged_reference_files": [
+    "knowledge/research/source-card.md"
+  ]
+}

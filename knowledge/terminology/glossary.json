@@ -1,0 +1,732 @@
+{
+  "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "terms": [
+    {
+      "term": "HGSDLC",
+      "english": "Human Guided SDLC",
+      "preferred_ru": "HG SDLC",
+      "variants": "платформа HG SDLC",
+      "avoid": "название фреймворка OpenSpec",
+      "definition": "Оркестратор работы по графу с участием человека.",
+      "beginner": "Связывает задачу, исполнителя и проверку.",
+      "usage": "Название платформы",
+      "pronunciation": "хьюман гай́дид эс-ди-эл-си",
+      "related": [
+        "Flow",
+        "Run"
+      ],
+      "claim_id": "E-PRODUCT",
+      "ui": null
+    },
+    {
+      "term": "SDLC",
+      "english": "Software Development Life Cycle",
+      "preferred_ru": "жизненный цикл разработки ПО",
+      "variants": "цикл разработки",
+      "avoid": "название одного запуска",
+      "definition": "Процесс от постановки инженерной задачи до изменений и проверки результата.",
+      "beginner": "Как команда разрабатывает и проверяет продукт.",
+      "usage": "Введение в домен",
+      "pronunciation": "эс-ди-эл-си",
+      "related": [
+        "HGSDLC",
+        "SDD"
+      ],
+      "claim_id": "E-PRODUCT",
+      "ui": null
+    },
+    {
+      "term": "SDD",
+      "english": "Spec-driven development",
+      "preferred_ru": "разработка по спецификации",
+      "variants": "разработка на основе спецификаций",
+      "avoid": "обязательный режим HG SDLC",
+      "definition": "Подход, в котором изменение ведут от спецификации и проверяют по ней.",
+      "beginner": "Сначала договариваются, что должно измениться.",
+      "usage": "Пример OpenSpec",
+      "pronunciation": "эс-ди-ди",
+      "related": [
+        "Flow",
+        "Artifact"
+      ],
+      "claim_id": "E-SDD",
+      "ui": null
+    },
+    {
+      "term": "Agentic workflow",
+      "english": "Agentic workflow",
+      "preferred_ru": "сценарий с участием агента",
+      "variants": "агентный процесс",
+      "avoid": "автономная система без людей",
+      "definition": "Процесс, отдельные действия в котором делегируются агенту.",
+      "beginner": "Часть задания выполняет агент, порядок задаёт автор.",
+      "usage": "Описание процесса",
+      "pronunciation": "предпочтительно по-русски",
+      "related": [
+        "Flow",
+        "AI Node"
+      ],
+      "claim_id": "E-PRODUCT",
+      "ui": null
+    },
+    {
+      "term": "Workflow",
+      "english": "Workflow",
+      "preferred_ru": "сценарий",
+      "variants": "рабочий процесс",
+      "avoid": "отдельный Run",
+      "definition": "Общее название описанного процесса. В каталоге продукта используется Flow.",
+      "beginner": "Порядок работы, который можно использовать повторно.",
+      "usage": "Объяснение и переход к UI",
+      "pronunciation": "воркфлоу; в речи «сценарий»",
+      "related": [
+        "Flow",
+        "Run"
+      ],
+      "claim_id": "E-FLOW",
+      "ui": {
+        "key": "nav.flows",
+        "ru": "Сценарии",
+        "en": "Flows",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Flow",
+      "english": "Flow",
+      "preferred_ru": "сценарий",
+      "variants": "граф сценария",
+      "avoid": "название задачи",
+      "definition": "Версионируемое определение графа узлов и переходов.",
+      "beginner": "Один маршрут работы для многих задач.",
+      "usage": "Каталог, YAML",
+      "pronunciation": "флоу",
+      "related": [
+        "Workflow",
+        "Run"
+      ],
+      "claim_id": "E-FLOW",
+      "ui": {
+        "key": "nav.flows",
+        "ru": "Сценарии",
+        "en": "Flows",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Run",
+      "english": "Run / execution",
+      "preferred_ru": "запуск",
+      "variants": "исполнение сценария",
+      "avoid": "сохранённый Flow",
+      "definition": "Экземпляр работы сценария с входными параметрами и собственной историей.",
+      "beginner": "Что произошло с этой конкретной задачей.",
+      "usage": "Консоль и история",
+      "pronunciation": "ран; в речи «запуск»",
+      "related": [
+        "Flow",
+        "Artifact"
+      ],
+      "claim_id": "E-RUN",
+      "ui": {
+        "key": "nav.runs",
+        "ru": "Консоль запусков",
+        "en": "Runs",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Execution",
+      "english": "Execution",
+      "preferred_ru": "исполнение",
+      "variants": "выполнение",
+      "avoid": "любая запись в истории как целый Run",
+      "definition": "Зависит от масштаба. В консоли временная шкала показывает исполнение и шаги, а Run обозначает целый запуск.",
+      "beginner": "Смотрите, о чём речь: о задаче целиком или попытке шага.",
+      "usage": "Отладка, консоль",
+      "pronunciation": "предпочтительно «исполнение»",
+      "related": [
+        "Run",
+        "Runtime"
+      ],
+      "claim_id": "E-RUN",
+      "ui": {
+        "key": "runConsole.executionTimeline",
+        "ru": "Хронология выполнения",
+        "en": "Execution Timeline",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Runtime",
+      "english": "Runtime",
+      "preferred_ru": "среда исполнения",
+      "variants": "рантайм",
+      "avoid": "модель",
+      "definition": "Компоненты и настройки среды, где платформа запускает шаги и взаимодействует с агентом.",
+      "beginner": "Место и условия фактической работы.",
+      "usage": "Настройки исполнителя",
+      "pronunciation": "ранта́йм",
+      "related": [
+        "Run",
+        "Coding Agent"
+      ],
+      "claim_id": "E-AGENT",
+      "ui": {
+        "key": "settingsPage.sectionRuntime",
+        "ru": "Настройки рантайма",
+        "en": "Runtime Settings",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Coding Agent",
+      "english": "Coding agent",
+      "preferred_ru": "кодинг-агент",
+      "variants": "агент разработки",
+      "avoid": "модель как синоним CLI",
+      "definition": "Исполнитель с CLI или адаптером на хосте, использующий модель и инструменты.",
+      "beginner": "Получает задание и работает с проектом.",
+      "usage": "AI-узел и настройки",
+      "pronunciation": "ко́динг-а́гент",
+      "related": [
+        "ACP",
+        "AI Node"
+      ],
+      "claim_id": "E-AGENT",
+      "ui": {
+        "key": "settingsPage.codingAgent",
+        "ru": "Кодинг-агент",
+        "en": "Coding agent",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "AI Node",
+      "english": "AI node",
+      "preferred_ru": "AI-узел",
+      "variants": "AI-нода",
+      "avoid": "субагент",
+      "definition": "Узел типа ai с инструкцией, контекстом и обработчиками переходов.",
+      "beginner": "Один шаг, порученный агенту.",
+      "usage": "Конструктор и Flow YAML",
+      "pronunciation": "эй-а́й или «узел агента» — согласовать",
+      "related": [
+        "Coding Agent",
+        "Skill"
+      ],
+      "claim_id": "E-ROUTE",
+      "ui": {
+        "key": "flowEditor.tipAiInstruction",
+        "ru": "Инструкция для AI-узла.",
+        "en": "Instruction for the AI node.",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Human Gate",
+      "english": "Human Gate",
+      "preferred_ru": "точка участия человека",
+      "variants": "гейт",
+      "avoid": "любой сбой",
+      "definition": "Узел с предусмотренным человеческим вводом или решением.",
+      "beginner": "Место, где процессу нужно действие участника.",
+      "usage": "Граф и консоль",
+      "pronunciation": "хью́ман гейт; в речи русское название",
+      "related": [
+        "Approval Gate",
+        "Input Gate"
+      ],
+      "claim_id": "E-REVIEW",
+      "ui": {
+        "key": "route.humanGate",
+        "ru": "Ручной гейт",
+        "en": "Human Gate",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Approval Gate",
+      "english": "Human approval gate",
+      "preferred_ru": "гейт согласования",
+      "variants": "согласование",
+      "avoid": "ввод ответа как синоним одобрения",
+      "definition": "Узел human_approval с разрешёнными действиями и маршрутом по решению.",
+      "beginner": "Человек принимает результат или возвращает его по правилам графа.",
+      "usage": "Приёмка",
+      "pronunciation": "апру́вал гейт",
+      "related": [
+        "Rework",
+        "Multi-review"
+      ],
+      "claim_id": "E-REVIEW",
+      "ui": {
+        "key": "route.humanApprovalGate",
+        "ru": "Гейт согласования",
+        "en": "Human Approval Gate",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Input Gate",
+      "english": "Human input gate",
+      "preferred_ru": "гейт ввода данных",
+      "variants": "шаг ввода",
+      "avoid": "автоматический вопрос любого агента",
+      "definition": "Узел human_input для предусмотренного сценарием ввода.",
+      "beginner": "На заранее известном шаге нужны данные человека.",
+      "usage": "Форма и артефакт",
+      "pronunciation": "и́нпут гейт",
+      "related": [
+        "Artifact",
+        "Human Gate"
+      ],
+      "claim_id": "E-FORM",
+      "ui": {
+        "key": "route.humanInputGate",
+        "ru": "Гейт ввода данных",
+        "en": "Human Input Gate",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "External Gate",
+      "english": "External gate",
+      "preferred_ru": "внешний гейт",
+      "variants": "внешняя проверка",
+      "avoid": "согласование человеком",
+      "definition": "Узел ожидает результат настроенной внешней системы.",
+      "beginner": "Дальше можно идти после получения результата внешней работы.",
+      "usage": "Интеграция CI",
+      "pronunciation": "экстёрнал гейт",
+      "related": [
+        "Flow",
+        "Run"
+      ],
+      "claim_id": "E-EXT",
+      "ui": {
+        "key": "runDetail.externalGateTitle",
+        "ru": "Внешний гейт",
+        "en": "External gate",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Rework",
+      "english": "Rework",
+      "preferred_ru": "возврат на доработку",
+      "variants": "доработка",
+      "avoid": "перехват",
+      "definition": "Решение запускает соответствующий обработчик и передаёт информацию для новой попытки по настройкам.",
+      "beginner": "Рецензент объясняет исполнителю, что исправить.",
+      "usage": "Согласование",
+      "pronunciation": "ри́ворк",
+      "related": [
+        "Takeover",
+        "Approval Gate"
+      ],
+      "claim_id": "E-REWORK",
+      "ui": {
+        "key": "gate.requestReworkBtn",
+        "ru": "Запросить доработку",
+        "en": "Request rework",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Takeover",
+      "english": "Human takeover",
+      "preferred_ru": "перехват управления",
+      "variants": "ручная правка",
+      "avoid": "повторное задание агенту",
+      "definition": "Человек принимает управление workspace и впоследствии завершает перехват.",
+      "beginner": "Человек сам вносит исправление.",
+      "usage": "Гейт и редактор",
+      "pronunciation": "те́йковер",
+      "related": [
+        "Rework",
+        "Approval Gate"
+      ],
+      "claim_id": "E-TAKE",
+      "ui": {
+        "key": "gate.humanTakeover",
+        "ru": "Редактировать самостоятельно",
+        "en": "Human Takeover",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Multi-review",
+      "english": "Multiple approval review",
+      "preferred_ru": "множественное ревью",
+      "variants": "ролевое ревью",
+      "avoid": "решение простым большинством",
+      "definition": "Режим обработки approval с решением assignee и reviewer-слотами.",
+      "beginner": "Дополнительные участники подают вердикты в своих ролях.",
+      "usage": "Граф, ревью",
+      "pronunciation": "ма́лти-ревью или «множественное ревью»",
+      "related": [
+        "Approval Gate",
+        "Rework"
+      ],
+      "claim_id": "E-REVIEW",
+      "ui": null
+    },
+    {
+      "term": "Dynamic Routing",
+      "english": "Dynamic routing",
+      "preferred_ru": "динамическая маршрутизация",
+      "variants": "динамический выбор перехода",
+      "avoid": "свободная перестройка графа",
+      "definition": "AI возвращает имя объявленного обработчика в результате шага.",
+      "beginner": "Можно выбрать одну из заранее заданных дорог.",
+      "usage": "Редактор переходов",
+      "pronunciation": "лучше русское название",
+      "related": [
+        "AI Node",
+        "Flow"
+      ],
+      "claim_id": "E-ROUTE",
+      "ui": {
+        "key": "flowEditor.labelDynamicHandlers",
+        "ru": "Динамические обработчики",
+        "en": "Dynamic handlers",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "MCP",
+      "english": "Model Context Protocol",
+      "preferred_ru": "протокол MCP",
+      "variants": "MCP-сервер для компонента",
+      "avoid": "ACP",
+      "definition": "Способ подключения инструментов и источников. В узле задаются ссылки mcp_refs.",
+      "beginner": "Через настроенный сервер агент получает инструмент.",
+      "usage": "Контекст шага",
+      "pronunciation": "эм-си-пи",
+      "related": [
+        "ACP",
+        "Context Management"
+      ],
+      "claim_id": "E-MCP",
+      "ui": {
+        "key": "settingsPage.sectionMcp",
+        "ru": "MCP-серверы",
+        "en": "MCP Servers",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "ACP",
+      "english": "Agent Client Protocol",
+      "preferred_ru": "протокол ACP",
+      "variants": "ACP-адаптер для компонента",
+      "avoid": "MCP",
+      "definition": "Протокол обмена между платформой и поддерживаемым кодинг-агентом.",
+      "beginner": "Среда и агент обмениваются заданиями и событиями.",
+      "usage": "Интеграция агента",
+      "pronunciation": "эй-си-пи",
+      "related": [
+        "MCP",
+        "Coding Agent"
+      ],
+      "claim_id": "E-AGENT",
+      "ui": null
+    },
+    {
+      "term": "Skill",
+      "english": "Skill",
+      "preferred_ru": "навык",
+      "variants": "скилл",
+      "avoid": "отдельный исполнитель",
+      "definition": "Версионируемый пакет инструкций, который может быть указан в skill_refs.",
+      "beginner": "Подсказывает исполнителю способ работы.",
+      "usage": "Каталог и AI-узел",
+      "pronunciation": "скил; в речи «навык»",
+      "related": [
+        "Subagent",
+        "AI Node"
+      ],
+      "claim_id": "E-SKILL",
+      "ui": {
+        "key": "nav.skills",
+        "ru": "Навыки",
+        "en": "Skills",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Subagent",
+      "english": "Subagent",
+      "preferred_ru": "субагент",
+      "variants": "специализированный исполнитель",
+      "avoid": "отдельный обязательный узел",
+      "definition": "Роль с инструкцией для делегирования основным агентом внутри AI-ноды.",
+      "beginner": "Дополнительный специалист, которого может привлечь агент.",
+      "usage": "Каталог и запись исполнения",
+      "pronunciation": "субаге́нт",
+      "related": [
+        "Skill",
+        "Coding Agent"
+      ],
+      "claim_id": "E-SUB",
+      "ui": {
+        "key": "nav.subagents",
+        "ru": "Субагенты",
+        "en": "Subagents",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Artifact",
+      "english": "Artifact",
+      "preferred_ru": "артефакт",
+      "variants": "выходной файл для файлового результата",
+      "avoid": "любой текст ответа",
+      "definition": "Объявленный результат шага либо источник данных другого шага с указанным путём и областью.",
+      "beginner": "Файл, который нужно предъявить или передать дальше.",
+      "usage": "Контракт шага",
+      "pronunciation": "артефа́кт",
+      "related": [
+        "Run",
+        "Context Management"
+      ],
+      "claim_id": "E-ART",
+      "ui": {
+        "key": "route.artifacts",
+        "ru": "Артефакты",
+        "en": "Artifacts",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Benchmark",
+      "english": "Benchmark",
+      "preferred_ru": "бенчмарк",
+      "variants": "сравнительное испытание",
+      "avoid": "единичный балл",
+      "definition": "Определение сравнения с корзиной кейсов и конфигурацией. Отдельно запускается прогон.",
+      "beginner": "Способ проверить новую версию на выбранных прошлых задачах.",
+      "usage": "Сравнение версий",
+      "pronunciation": "бе́нчмарк",
+      "related": [
+        "Baseline",
+        "Candidate"
+      ],
+      "claim_id": "E-BENCH",
+      "ui": {
+        "key": "nav.benchmark",
+        "ru": "Бенчмарки",
+        "en": "Benchmarks",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Baseline",
+      "english": "Baseline / Reference",
+      "preferred_ru": "эталон",
+      "variants": "эталонный запуск для Run",
+      "avoid": "кандидат",
+      "definition": "Сторона сравнения, опирающаяся на отобранные завершённые Reference Runs.",
+      "beginner": "Уже полученный результат, с которым сравнивают новый.",
+      "usage": "Бенчмарк",
+      "pronunciation": "бе́йслайн или «эталон»",
+      "related": [
+        "Candidate",
+        "Benchmark"
+      ],
+      "claim_id": "E-BENCH",
+      "ui": {
+        "key": "benchRebuild.reference",
+        "ru": "Эталон",
+        "en": "Reference",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Candidate",
+      "english": "Candidate / Challenger",
+      "preferred_ru": "кандидат",
+      "variants": "сценарий-кандидат",
+      "avoid": "одобренная замена",
+      "definition": "Выбранный Challenger Flow, запускаемый для кейсов сравнения.",
+      "beginner": "Новая версия, которую команда проверяет.",
+      "usage": "Бенчмарк",
+      "pronunciation": "кандидат; че́лленджер при чтении английского UI",
+      "related": [
+        "Baseline",
+        "AI Judge"
+      ],
+      "claim_id": "E-JUDGE",
+      "ui": {
+        "key": "benchRebuild.challenger",
+        "ru": "Кандидат",
+        "en": "Challenger",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "AI Judge",
+      "english": "Final Judge",
+      "preferred_ru": "итоговый судья",
+      "variants": "AI-судья",
+      "avoid": "автоматическое утверждение версии",
+      "definition": "Модель с конфигурацией оценки, сопоставляющая результаты кейса.",
+      "beginner": "Помогает оценить кандидата по оговорённым критериям.",
+      "usage": "Кейс и отчёт",
+      "pronunciation": "предпочтительно «судья»",
+      "related": [
+        "Baseline",
+        "Candidate"
+      ],
+      "claim_id": "E-JUDGE",
+      "ui": {
+        "key": "benchRebuild.finalJudge",
+        "ru": "Судья",
+        "en": "Judge",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Scheduler",
+      "english": "Run scheduler",
+      "preferred_ru": "планировщик запусков",
+      "variants": "расписание для настройки",
+      "avoid": "трекер задач",
+      "definition": "Механизм запуска Flow по сохранённому расписанию и политике пересечений.",
+      "beginner": "Назначает время выполнения подготовленной задачи.",
+      "usage": "Автоматизация",
+      "pronunciation": "плани́ровщик",
+      "related": [
+        "Run",
+        "Flow"
+      ],
+      "claim_id": "E-SCHEDULE",
+      "ui": {
+        "key": "nav.scheduleRun",
+        "ru": "Запуск по расписанию",
+        "en": "Schedule Run",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    },
+    {
+      "term": "Context Management",
+      "english": "Context management",
+      "preferred_ru": "управление контекстом",
+      "variants": "контекст шага для конкретной записи",
+      "avoid": "встроенный RAG",
+      "definition": "Выбор данных и инструментов для шага. Контракт execution_context описывает входные значения и ссылки.",
+      "beginner": "Автор указывает, что шагу разрешено и нужно прочитать.",
+      "usage": "Конструктор и runtime",
+      "pronunciation": "предпочтительно русское название",
+      "related": [
+        "Artifact",
+        "MCP",
+        "Skill"
+      ],
+      "claim_id": "E-CONTEXT",
+      "ui": {
+        "key": "flowEditor.titleExecutionContext",
+        "ru": "Контекст выполнения",
+        "en": "Execution context",
+        "method": "SOURCE_CODE",
+        "source_files": [
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+          "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+        ]
+      }
+    }
+  ]
+}

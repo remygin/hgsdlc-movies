@@ -1,0 +1,474 @@
+{
+  "journeys": [
+    {
+      "id": "J-01",
+      "title": "Первый вход и поиск своего гейта",
+      "role": "Участник",
+      "status": "verified",
+      "readiness": "Live-ready",
+      "fixture": "academy-team",
+      "feature_ids": [
+        "F-ADMIN-LOGIN",
+        "F-GATE-INBOX",
+        "F-ANALYTICS-OVERVIEW"
+      ],
+      "screen_ids": [
+        "S-LOGIN",
+        "S-OVERVIEW",
+        "S-GATES-INBOX"
+      ],
+      "claim_ids": [
+        "T-LOGIN",
+        "R-INBOX-NAV",
+        "T-GATE-RBAC-INBOX-5"
+      ],
+      "card": "journeys/J-01.md"
+    },
+    {
+      "id": "J-02",
+      "title": "Поднять учебную платформу",
+      "role": "Администратор",
+      "status": "verified",
+      "readiness": "Live-ready",
+      "fixture": "academy-team",
+      "feature_ids": [
+        "F-ADMIN-HEALTH",
+        "F-ADMIN-CLI",
+        "F-ADMIN-SETTINGS"
+      ],
+      "screen_ids": [
+        "S-LOGIN",
+        "S-SETTINGS"
+      ],
+      "claim_ids": [
+        "R-VERSION"
+      ],
+      "card": "journeys/J-02.md"
+    },
+    {
+      "id": "J-03",
+      "title": "Создать команду и проект для разработки",
+      "role": "Администратор, DEV",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "local-git",
+      "feature_ids": [
+        "F-ADMIN-TEAMS",
+        "F-ADMIN-USERS",
+        "F-PROJECT-CREATE",
+        "F-PROJECT-REPOS",
+        "F-CONTEXT-MCP"
+      ],
+      "screen_ids": [
+        "S-USERS",
+        "S-PROJECTS",
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "claim_ids": [
+        "T-ADMIN-TEAM-AND-USERS-6",
+        "T-ADMIN-PROJECT-FROM-KEY-5",
+        "T-DEVELOPER-TEAM-JOURNEY-12",
+        "T-PROJECT-REPOSITORIES-PATCH-4"
+      ],
+      "card": "journeys/J-03.md"
+    },
+    {
+      "id": "J-04",
+      "title": "Импортировать версионный каталог и найти Skill",
+      "role": "Конфигуратор",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "catalog",
+      "feature_ids": [
+        "F-FLOW-CATALOG",
+        "F-CONTEXT-SKILL",
+        "F-CONTEXT-SUBAGENT",
+        "F-CONTEXT-NODE"
+      ],
+      "screen_ids": [
+        "S-FLOWS",
+        "S-SKILLS",
+        "S-SUBAGENTS"
+      ],
+      "claim_ids": [
+        "T-CATALOG-LOCAL-SNAPSHOT-30",
+        "T-SKILL-CREATE-6"
+      ],
+      "card": "journeys/J-04.md"
+    },
+    {
+      "id": "J-05",
+      "title": "Построить и опубликовать Flow",
+      "role": "FLOW_CONFIGURATOR",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "author",
+      "feature_ids": [
+        "F-FLOW-CREATE",
+        "F-FLOW-PUBLISH",
+        "F-FLOW-NODES"
+      ],
+      "screen_ids": [
+        "S-FLOWS",
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "claim_ids": [
+        "T-FLOW-AUTHORING-UI-6",
+        "T-FLOW-AUTHORING-UI-84"
+      ],
+      "card": "journeys/J-05.md"
+    },
+    {
+      "id": "J-06",
+      "title": "От задачи до результата запуска",
+      "role": "DEV, оператор",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-RUN-LAUNCH",
+        "F-RUN-CONSOLE",
+        "F-RUN-COMMAND",
+        "F-RUN-ARTIFACT"
+      ],
+      "screen_ids": [
+        "S-RUN-LAUNCH",
+        "S-RUN-CONSOLE",
+        "S-ARTIFACTS"
+      ],
+      "claim_ids": [
+        "T-DEVELOPER-ENV-LAUNCH-6",
+        "T-FLOW-HAPPY-JOURNEY-7"
+      ],
+      "card": "journeys/J-06.md"
+    },
+    {
+      "id": "J-07",
+      "title": "Согласовать результат шага",
+      "role": "Назначенный участник",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-GATE-INBOX",
+        "F-GATE-APPROVE",
+        "F-RUN-CODE"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7",
+        "T-DEVELOPER-TEAM-JOURNEY-12"
+      ],
+      "card": "journeys/J-07.md"
+    },
+    {
+      "id": "J-08",
+      "title": "Вернуть работу и повторно согласовать",
+      "role": "Ответственный за согласование",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-GATE-REWORK",
+        "F-GATE-APPROVE",
+        "F-RUN-AUDIT"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL",
+        "S-RUN-CONSOLE",
+        "S-AUDIT-RUNTIME"
+      ],
+      "claim_ids": [
+        "T-GATE-REWORK-4",
+        "T-FLOW-DEBUG-JOURNEY-43"
+      ],
+      "card": "journeys/J-08.md"
+    },
+    {
+      "id": "J-09",
+      "title": "Перехватить управление и поправить файл",
+      "role": "Ответственный за гейт",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-GATE-TAKEOVER",
+        "F-RUN-CODE",
+        "F-RUN-AUDIT"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-GATE-TAKEOVER-7",
+        "T-RUN-CODE-EDITOR-4",
+        "T-EDIT"
+      ],
+      "card": "journeys/J-09.md"
+    },
+    {
+      "id": "J-10",
+      "title": "Провести Multi-review с разными вердиктами",
+      "role": "DEV, QA, SA",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "reviewers",
+      "feature_ids": [
+        "F-GATE-MULTI",
+        "F-GATE-APPROVE",
+        "F-GATE-INBOX"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-GATE-MULTIREVIEW-81",
+        "T-GATE-MULTIREVIEW-86"
+      ],
+      "card": "journeys/J-10.md"
+    },
+    {
+      "id": "J-11",
+      "title": "Передать ввод и ответить на уточнение",
+      "role": "PRODUCT_OWNER, оператор",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-GATE-INPUT",
+        "F-GATE-CLARIFY",
+        "F-RUN-ARTIFACT"
+      ],
+      "screen_ids": [
+        "S-GATE-INPUT",
+        "S-GATE-CLARIFICATION",
+        "S-GATES-INBOX",
+        "S-ARTIFACTS"
+      ],
+      "claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7",
+        "T-AI-NODE-CLARIFICATION-31"
+      ],
+      "card": "journeys/J-11.md"
+    },
+    {
+      "id": "J-12",
+      "title": "Проверить динамический выбор перехода",
+      "role": "Автор Flow",
+      "status": "component",
+      "readiness": "Fixture-required",
+      "fixture": "route",
+      "feature_ids": [
+        "F-FLOW-ROUTE",
+        "F-FLOW-RETRY",
+        "F-RUN-AUDIT"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOW-DEBUG"
+      ],
+      "claim_ids": [
+        "T-ROUTE-RETURN",
+        "T-ROUTE-LIMIT"
+      ],
+      "card": "journeys/J-12.md"
+    },
+    {
+      "id": "J-13",
+      "title": "Разобрать артефакт и ошибку шага",
+      "role": "Автор Flow, QA",
+      "status": "partial",
+      "readiness": "Fixture-required",
+      "fixture": "route",
+      "feature_ids": [
+        "F-RUN-ARTIFACT",
+        "F-FLOW-RETRY",
+        "F-RUN-AUDIT"
+      ],
+      "screen_ids": [
+        "S-ARTIFACTS",
+        "S-RUN-CONSOLE",
+        "S-AUDIT-RUNTIME"
+      ],
+      "claim_ids": [
+        "T-RUN-ARTIFACTS-5",
+        "T-NODE-RETRY"
+      ],
+      "card": "journeys/J-13.md"
+    },
+    {
+      "id": "J-14",
+      "title": "Сравнить кандидат с историческим эталоном",
+      "role": "Администратор, FLOW_CONFIGURATOR",
+      "status": "partial",
+      "readiness": "Integration-required",
+      "fixture": "benchmark",
+      "feature_ids": [
+        "F-BENCH-BASKET",
+        "F-BENCH-RUN",
+        "F-BENCH-JUDGE"
+      ],
+      "screen_ids": [
+        "S-BENCHMARK",
+        "S-BENCHMARK-NEW"
+      ],
+      "claim_ids": [
+        "T-BASKET",
+        "UIO-BENCHMARK-NEW"
+      ],
+      "card": "journeys/J-14.md"
+    },
+    {
+      "id": "J-15",
+      "title": "Открыть аналитику своего проекта",
+      "role": "Руководитель команды, DEV",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "local-git",
+      "feature_ids": [
+        "F-ANALYTICS-TEAM",
+        "F-ANALYTICS-PROJECT"
+      ],
+      "screen_ids": [
+        "S-ANALYTICS"
+      ],
+      "claim_ids": [
+        "T-RUN-WEBHOOK-ANALYTICS-7",
+        "UIO-ANALYTICS"
+      ],
+      "card": "journeys/J-15.md"
+    },
+    {
+      "id": "J-16",
+      "title": "Запустить Flow автоматически по расписанию",
+      "role": "Оператор проекта",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "schedule",
+      "feature_ids": [
+        "F-AUTO-SCHEDULE",
+        "F-RUN-LAUNCH",
+        "F-INTEGRATION-EXTERNAL"
+      ],
+      "screen_ids": [
+        "S-SCHEDULE",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-CLOCK",
+        "T-EXTERNAL-GATE-SCHEDULE-6"
+      ],
+      "card": "journeys/J-16.md"
+    },
+    {
+      "id": "J-17",
+      "title": "Дождаться результата внешнего гейта",
+      "role": "DEV, оператор интеграции",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "ci",
+      "feature_ids": [
+        "F-INTEGRATION-EXTERNAL",
+        "F-INTEGRATION-WEBHOOK"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-EXTERNAL-GATE-CALLBACK-6",
+        "T-EXTERNAL-GATE-JENKINS-17"
+      ],
+      "card": "journeys/J-17.md"
+    },
+    {
+      "id": "J-18",
+      "title": "Диагностировать запуск и продолжить из контрольной точки",
+      "role": "Конфигуратор",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "gate-run",
+      "feature_ids": [
+        "F-FLOW-DEBUG",
+        "F-RUN-CONTROL",
+        "F-RUN-AUDIT"
+      ],
+      "screen_ids": [
+        "S-FLOW-DEBUG",
+        "S-RUN-CONSOLE",
+        "S-GATE-APPROVAL"
+      ],
+      "claim_ids": [
+        "T-FLOW-DEBUG-CONTINUATION-29"
+      ],
+      "card": "journeys/J-18.md"
+    },
+    {
+      "id": "J-19",
+      "title": "Дать Product Owner готовый профиль запуска",
+      "role": "DEV, PRODUCT_OWNER",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "reviewers",
+      "feature_ids": [
+        "F-PROJECT-PROFILE",
+        "F-RUN-LAUNCH"
+      ],
+      "screen_ids": [
+        "S-PRODUCT-PIPELINE",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-PRODUCT-OWNER-PROFILE-JOURNEY-13"
+      ],
+      "card": "journeys/J-19.md"
+    },
+    {
+      "id": "J-20",
+      "title": "Запустить через внешний API в рамках проекта",
+      "role": "Владелец интеграции",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "local-git",
+      "feature_ids": [
+        "F-AUTO-API",
+        "F-GATE-INBOX"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-GATES-INBOX"
+      ],
+      "claim_ids": [
+        "T-EXTERNAL-API-KEY-LAUNCH-5"
+      ],
+      "card": "journeys/J-20.md"
+    },
+    {
+      "id": "J-21",
+      "title": "Прочитать изменение в многорепозиторном Run",
+      "role": "DEV",
+      "status": "verified",
+      "readiness": "Fixture-required",
+      "fixture": "local-git",
+      "feature_ids": [
+        "F-PROJECT-REPOS",
+        "F-RUN-CODE"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "T-MULTI-REPO-CHECKOUT-4",
+        "T-MULTI-REPO-CHANGES-VIEW-7"
+      ],
+      "card": "journeys/J-21.md"
+    }
+  ]
+}

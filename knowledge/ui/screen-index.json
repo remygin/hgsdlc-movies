@@ -1,0 +1,2328 @@
+{
+  "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "locale_files": [
+    "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/ru.json",
+    "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/i18n/locales/en.json"
+  ],
+  "route_guards": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/shared/rbac/guards.tsx#L11",
+  "counts": {
+    "path_declarations": 48,
+    "index_declarations": 1,
+    "observed_templates": 35,
+    "prod_addresses": 31,
+    "e2e_detail_states": 11,
+    "e2e_gate_captures": 2
+  },
+  "screens": [
+    {
+      "id": "S-LOGIN",
+      "path": "/login",
+      "route_kind": "screen",
+      "component": "LoginPage",
+      "ru_name": "Вход",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Ввести локальные учётные данные",
+      "audience": "Участник без сессии",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L99",
+      "access": {
+        "route_guard": "public",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [],
+      "feature_ids": [
+        "F-ADMIN-LOGIN",
+        "F-ADMIN-OIDC"
+      ],
+      "form": {
+        "observed_controls": [
+          "Имя пользователя",
+          "Пароль",
+          "Войти"
+        ],
+        "visible_labels_or_placeholders": [
+          "Имя пользователя",
+          "Пароль"
+        ],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Форма локального входа видна до аутентификации. 401 от /api/auth/me в этой сессии ожидаем."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-LOGIN",
+          "state": "form",
+          "result": "Форма локального входа видна до аутентификации. 401 от /api/auth/me в этой сессии ожидаем."
+        }
+      ],
+      "recording_focus": "Форма входа, поля и результат авторизации"
+    },
+    {
+      "id": "S-LOGIN-CALLBACK",
+      "path": "/login/callback",
+      "route_kind": "screen",
+      "component": "OidcCallbackPage",
+      "ru_name": "Возврат OIDC",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Завершить переход от IdP",
+      "audience": "Пользователь SSO",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L101",
+      "access": {
+        "route_guard": "public",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [],
+      "feature_ids": [
+        "F-ADMIN-OIDC"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Callback требует разрешённого провайдера и свежего запроса"
+    },
+    {
+      "id": "S-ROOT",
+      "path": "/",
+      "route_kind": "shell",
+      "component": "AppShell",
+      "ru_name": "Оболочка авторизованной сессии",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Разместить дочерний маршрут",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L102",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе"
+    },
+    {
+      "id": "S-INDEX",
+      "path": "(index)",
+      "route_kind": "redirect",
+      "component": "Navigate",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L111",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "overview"
+    },
+    {
+      "id": "S-OVERVIEW",
+      "path": "/overview",
+      "route_kind": "screen",
+      "component": "OverviewPage",
+      "ru_name": "Обзор",
+      "en_label_from_source": "Overview",
+      "localization_key": "route.overview",
+      "purpose": "Увидеть открытые задачи и точки ожидания",
+      "audience": "Участник команды",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L112",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-ANALYTICS-OVERVIEW",
+        "F-ASSISTANT-CHAT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Счётчики, отсутствие открытых гейтов и недавних запусков.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-OVERVIEW",
+          "state": "empty",
+          "result": "Счётчики, отсутствие открытых гейтов и недавних запусков."
+        }
+      ],
+      "recording_focus": "Счётчики и ссылка во входящие"
+    },
+    {
+      "id": "S-ANALYTICS",
+      "path": "/analytics",
+      "route_kind": "screen",
+      "component": "AnalyticsPage",
+      "ru_name": "Аналитика",
+      "en_label_from_source": "Analytics",
+      "localization_key": "route.analytics",
+      "purpose": "Сопоставить результаты и участие человека в выбранном периоде",
+      "audience": "Лидер команды",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L113",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-ANALYTICS-TEAM",
+        "F-ANALYTICS-PROJECT"
+      ],
+      "form": {
+        "observed_controls": [
+          "Результаты команд",
+          "Автономность",
+          "Свернуть строку"
+        ],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Две вкладки. Для выбранных команд показаны нулевые значения и пропуски метрик.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-ANALYTICS",
+          "state": "empty",
+          "result": "Две вкладки. Для выбранных команд показаны нулевые значения и пропуски метрик."
+        }
+      ],
+      "recording_focus": "Фильтры и знаменатель таблицы, отдельно показать вкладки"
+    },
+    {
+      "id": "S-PROJECTS",
+      "path": "/projects",
+      "route_kind": "screen",
+      "component": "ProjectsPage",
+      "ru_name": "Проекты",
+      "en_label_from_source": "Projects",
+      "localization_key": "route.projects",
+      "purpose": "Найти проект и перейти к его настройкам",
+      "audience": "Автор проекта",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L114",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "feature_ids": [
+        "F-PROJECT-CREATE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Список проектов пуст. Интерфейс предлагает создать проект.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-PROJECTS",
+          "state": "empty",
+          "result": "Список проектов пуст. Интерфейс предлагает создать проект."
+        }
+      ],
+      "recording_focus": "Пустой список или строка выбранного проекта"
+    },
+    {
+      "id": "S-PROJECTS-PROJECTID-RULES",
+      "path": "/projects/:projectId/rules",
+      "route_kind": "redirect",
+      "component": "LegacyProjectRulesRedirect",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L115",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "feature_ids": [
+        "F-PROJECT-RULES"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "projects/:projectId/settings"
+    },
+    {
+      "id": "S-PROJECTS-PROJECTID-SETTINGS",
+      "path": "/projects/:projectId/settings",
+      "route_kind": "screen",
+      "component": "ProjectSettingsPage",
+      "ru_name": "Настройки проекта",
+      "en_label_from_source": "Project Settings",
+      "localization_key": "route.projectSettings",
+      "purpose": "Проверить настройки выбранного проекта",
+      "audience": "Владелец настройки проекта",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L116",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-PROJECTS"
+      ],
+      "feature_ids": [
+        "F-PROJECT-REPOS",
+        "F-PROJECT-RULES",
+        "F-PROJECT-COMMIT",
+        "F-PROJECT-PROFILE",
+        "F-CONTEXT-MCP",
+        "F-INTEGRATION-SCM",
+        "F-INTEGRATION-EXTERNAL",
+        "F-INTEGRATION-WEBHOOK",
+        "F-INTEGRATION-NOTIFY",
+        "F-INTEGRATION-TICKET"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Вкладки настроек существующего проекта и шаблоны коммитов."
+      },
+      "observations": [
+        {
+          "claim_id": "UID-PROJECTS-PROJECTID-SETTINGS",
+          "state": "populated",
+          "result": "Вкладки настроек существующего проекта и шаблоны коммитов."
+        }
+      ],
+      "recording_focus": "Сначала целая вкладка, затем один alias, правило или шаблон"
+    },
+    {
+      "id": "S-FLOWS",
+      "path": "/flows",
+      "route_kind": "screen",
+      "component": "FlowsPage",
+      "ru_name": "Сценарии",
+      "en_label_from_source": "Flows",
+      "localization_key": "route.flows",
+      "purpose": "Найти версию сценария",
+      "audience": "Автор Flow",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L117",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "feature_ids": [
+        "F-FLOW-CATALOG"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Строк сценариев нет, показана подсказка о создании.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-FLOWS",
+          "state": "empty",
+          "result": "Строк сценариев нет, показана подсказка о создании."
+        }
+      ],
+      "recording_focus": "Список и действие создания"
+    },
+    {
+      "id": "S-FLOWS-CREATE",
+      "path": "/flows/create",
+      "route_kind": "screen",
+      "component": "FlowEditorPage",
+      "ru_name": "Редактор сценария",
+      "en_label_from_source": "Flow Editor",
+      "localization_key": "route.flowEditor",
+      "purpose": "Разобрать граф и свойства текущего узла",
+      "audience": "Автор Flow",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L125",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-FLOWS",
+        "S-FLOW-DEBUG"
+      ],
+      "feature_ids": [
+        "F-FLOW-CREATE",
+        "F-FLOW-NODES",
+        "F-FLOW-ROUTE",
+        "F-FLOW-RETRY",
+        "F-FLOW-YAML"
+      ],
+      "form": {
+        "observed_controls": [
+          "Свернуть панель «Сценарий»",
+          "Настройки сценария",
+          "Остановить сценарий, если отсутствует ожидаемый результат",
+          "Остановить сценарий, если отсутствует ожидаемое изменение",
+          "Мультирепозиторный сценарий",
+          "Настройки версии",
+          "Структура",
+          "Библиотека узлов",
+          "LR",
+          "TB",
+          "Полный экран панели сценария",
+          "Граф"
+        ],
+        "visible_labels_or_placeholders": [
+          "Flow ID"
+        ],
+        "required_fields": [],
+        "validation": "На новом графе индикатор «Ошибок: 5», доступен инспектор и переключение Граф / YAML."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "На новом графе индикатор «Ошибок: 5», доступен инспектор и переключение Граф / YAML.",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-FLOWS-CREATE",
+          "state": "validation",
+          "result": "На новом графе индикатор «Ошибок: 5», доступен инспектор и переключение Граф / YAML."
+        }
+      ],
+      "recording_focus": "Граф целиком, затем инспектор, ID и диагностика",
+      "related_e2e_claim_ids": [
+        "T-FLOW-AUTHORING-UI-6"
+      ]
+    },
+    {
+      "id": "S-FLOWS-FLOWID",
+      "path": "/flows/:flowId",
+      "route_kind": "screen",
+      "component": "FlowEditorPage",
+      "ru_name": "Редактор сценария",
+      "en_label_from_source": "Flow Editor",
+      "localization_key": "route.flowEditor",
+      "purpose": "Разобрать граф и свойства текущего узла",
+      "audience": "Автор Flow",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L133",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-FLOWS",
+        "S-FLOW-DEBUG"
+      ],
+      "feature_ids": [
+        "F-FLOW-CREATE",
+        "F-FLOW-PUBLISH",
+        "F-FLOW-NODES",
+        "F-FLOW-ROUTE",
+        "F-FLOW-RETRY",
+        "F-CONTEXT-NODE",
+        "F-CONTEXT-RUNTIME",
+        "F-INTEGRATION-TICKET",
+        "F-ASSISTANT-PROPOSAL",
+        "F-FLOW-YAML"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Граф и настройки версии действительного Flow."
+      },
+      "observations": [
+        {
+          "claim_id": "UID-FLOWS-FLOWID",
+          "state": "populated",
+          "result": "Граф и настройки версии действительного Flow."
+        }
+      ],
+      "recording_focus": "Граф целиком, затем инспектор, ID и диагностика",
+      "related_e2e_claim_ids": [
+        "T-FLOW-AUTHORING-UI-6"
+      ]
+    },
+    {
+      "id": "S-FLOW-EDITOR",
+      "path": "/flow-editor",
+      "route_kind": "editor-alias",
+      "component": "FlowEditorPage",
+      "ru_name": "Редактор сценария",
+      "en_label_from_source": "Flow Editor",
+      "localization_key": "route.flowEditor",
+      "purpose": "Разобрать граф и свойства текущего узла",
+      "audience": "Автор Flow",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L141",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-FLOWS",
+        "S-FLOW-DEBUG"
+      ],
+      "feature_ids": [
+        "F-FLOW-CREATE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Граф целиком, затем инспектор, ID и диагностика"
+    },
+    {
+      "id": "S-RULES-WILDCARD",
+      "path": "/rules/*",
+      "route_kind": "redirect",
+      "component": "Navigate",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L149",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "overview"
+    },
+    {
+      "id": "S-RULE-EDITOR",
+      "path": "/rule-editor",
+      "route_kind": "redirect",
+      "component": "Navigate",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L150",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "overview"
+    },
+    {
+      "id": "S-SKILLS",
+      "path": "/skills",
+      "route_kind": "screen",
+      "component": "SkillsPage",
+      "ru_name": "Навыки",
+      "en_label_from_source": "Skills",
+      "localization_key": "route.skills",
+      "purpose": "Выбрать переиспользуемый навык",
+      "audience": "Автор AI-шага",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L151",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SKILLS-CREATE",
+        "S-SKILLS-SKILLID"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SKILL"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Список навыков пуст.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SKILLS",
+          "state": "empty",
+          "result": "Список навыков пуст."
+        }
+      ],
+      "recording_focus": "Каталог и выбор версии"
+    },
+    {
+      "id": "S-SKILLS-CREATE",
+      "path": "/skills/create",
+      "route_kind": "screen",
+      "component": "SkillEditorPage",
+      "ru_name": "Редактор навыка",
+      "en_label_from_source": "Skill Editor",
+      "localization_key": "route.skillEditor",
+      "purpose": "Проверить пакет и метаданные навыка",
+      "audience": "Автор навыка",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L159",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SKILLS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SKILL"
+      ],
+      "form": {
+        "observed_controls": [
+          "Создать папку",
+          "Создать файл",
+          "Удалить выбранный файл или папку"
+        ],
+        "visible_labels_or_placeholders": [
+          "Update requirements",
+          "update-requirements",
+          "Краткое описание назначения навыка",
+          "platform-team"
+        ],
+        "required_fields": [
+          "Кодинг-агент",
+          "Название",
+          "ID навыка",
+          "Описание",
+          "Код команды",
+          "Область",
+          "Платформа",
+          "Тип навыка"
+        ],
+        "validation": "Перечислены надписи со звёздочкой. Серверный отказ при очистке каждого поля отдельно не воспроизводился."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Редактор файлов и метаданные, обязательные поля помечены звёздочкой."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SKILLS-CREATE",
+          "state": "form",
+          "result": "Редактор файлов и метаданные, обязательные поля помечены звёздочкой."
+        }
+      ],
+      "recording_focus": "Дерево файлов и форма метаданных"
+    },
+    {
+      "id": "S-SKILLS-SKILLID",
+      "path": "/skills/:skillId",
+      "route_kind": "screen",
+      "component": "SkillEditorPage",
+      "ru_name": "Редактор навыка",
+      "en_label_from_source": "Skill Editor",
+      "localization_key": "route.skillEditor",
+      "purpose": "Проверить пакет и метаданные навыка",
+      "audience": "Автор навыка",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L167",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-SKILLS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SKILL"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Предпросмотр конкретного SKILL.md и его метаданные."
+      },
+      "observations": [
+        {
+          "claim_id": "UID-SKILLS-SKILLID",
+          "state": "populated",
+          "result": "Предпросмотр конкретного SKILL.md и его метаданные."
+        }
+      ],
+      "recording_focus": "Дерево файлов и форма метаданных"
+    },
+    {
+      "id": "S-SKILL-EDITOR",
+      "path": "/skill-editor",
+      "route_kind": "editor-alias",
+      "component": "SkillEditorPage",
+      "ru_name": "Редактор навыка",
+      "en_label_from_source": "Skill Editor",
+      "localization_key": "route.skillEditor",
+      "purpose": "Проверить пакет и метаданные навыка",
+      "audience": "Автор навыка",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L175",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SKILLS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SKILL"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Дерево файлов и форма метаданных"
+    },
+    {
+      "id": "S-SUBAGENTS",
+      "path": "/subagents",
+      "route_kind": "screen",
+      "component": "SubagentsPage",
+      "ru_name": "Субагенты",
+      "en_label_from_source": "Subagents",
+      "localization_key": "route.subagents",
+      "purpose": "Найти описание дополнительного исполнителя",
+      "audience": "Автор AI-шага",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L183",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SUBAGENTS-CREATE",
+        "S-SUBAGENTS-SUBAGENTID"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SUBAGENT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Список субагентов пуст.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SUBAGENTS",
+          "state": "empty",
+          "result": "Список субагентов пуст."
+        }
+      ],
+      "recording_focus": "Каталог и выбор версии"
+    },
+    {
+      "id": "S-SUBAGENTS-CREATE",
+      "path": "/subagents/create",
+      "route_kind": "screen",
+      "component": "SubagentEditorPage",
+      "ru_name": "Редактор субагента",
+      "en_label_from_source": "Subagent Editor",
+      "localization_key": "route.subagentEditor",
+      "purpose": "Проверить инструкции роли и метаданные",
+      "audience": "Автор субагента",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L191",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SUBAGENTS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SUBAGENT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [
+          "Reviewer",
+          "reviewer",
+          "Краткое описание назначения субагента",
+          "platform-team"
+        ],
+        "required_fields": [
+          "Кодинг-агент",
+          "Название",
+          "ID субагента",
+          "Описание",
+          "Код команды",
+          "Область"
+        ],
+        "validation": "Перечислены надписи со звёздочкой. Серверный отказ при очистке каждого поля отдельно не воспроизводился."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Инструкции и обязательные метаданные нового субагента."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SUBAGENTS-CREATE",
+          "state": "form",
+          "result": "Инструкции и обязательные метаданные нового субагента."
+        }
+      ],
+      "recording_focus": "Файл роли и поле coding agent"
+    },
+    {
+      "id": "S-SUBAGENTS-SUBAGENTID",
+      "path": "/subagents/:subagentId",
+      "route_kind": "screen",
+      "component": "SubagentEditorPage",
+      "ru_name": "Редактор субагента",
+      "en_label_from_source": "Subagent Editor",
+      "localization_key": "route.subagentEditor",
+      "purpose": "Проверить инструкции роли и метаданные",
+      "audience": "Автор субагента",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L199",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-SUBAGENTS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SUBAGENT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Инструкция существующего субагента и его метаданные."
+      },
+      "observations": [
+        {
+          "claim_id": "UID-SUBAGENTS-SUBAGENTID",
+          "state": "populated",
+          "result": "Инструкция существующего субагента и его метаданные."
+        }
+      ],
+      "recording_focus": "Файл роли и поле coding agent"
+    },
+    {
+      "id": "S-SUBAGENT-EDITOR",
+      "path": "/subagent-editor",
+      "route_kind": "editor-alias",
+      "component": "SubagentEditorPage",
+      "ru_name": "Редактор субагента",
+      "en_label_from_source": "Subagent Editor",
+      "localization_key": "route.subagentEditor",
+      "purpose": "Проверить инструкции роли и метаданные",
+      "audience": "Автор субагента",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L207",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "catalog_edit",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-SUBAGENTS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SUBAGENT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Файл роли и поле coding agent"
+    },
+    {
+      "id": "S-REQUESTS",
+      "path": "/requests",
+      "route_kind": "screen",
+      "component": "RequestsPage",
+      "ru_name": "Заявки на публикацию",
+      "en_label_from_source": "Catalog Requests",
+      "localization_key": "route.requests",
+      "purpose": "Понять состояние заявки каталога",
+      "audience": "Автор и согласующий",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L215",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "publication_view",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-FLOWS"
+      ],
+      "feature_ids": [
+        "F-FLOW-PUBLISH"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Заголовки таблицы заявок и нулевые счётчики.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-REQUESTS",
+          "state": "empty",
+          "result": "Заголовки таблицы заявок и нулевые счётчики."
+        }
+      ],
+      "recording_focus": "Ряд статусов и строка заявки"
+    },
+    {
+      "id": "S-RUN-LAUNCH",
+      "path": "/run-launch",
+      "route_kind": "screen",
+      "component": "RunLaunchPage",
+      "ru_name": "Запуск",
+      "en_label_from_source": "Run Launch",
+      "localization_key": "route.runLaunch",
+      "purpose": "Подготовить задачу и параметры исполнения",
+      "audience": "Инициатор запуска",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L223",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "run_console",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-FLOWS"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-MCP",
+        "F-RUN-LAUNCH",
+        "F-INTEGRATION-AGENT"
+      ],
+      "form": {
+        "observed_controls": [
+          "Задача",
+          "Добавить вложение",
+          "Проект",
+          "Сценарий",
+          "Режим публикации",
+          "Режим гейта",
+          "Рабочая ветка",
+          "О рабочей ветке"
+        ],
+        "visible_labels_or_placeholders": [
+          "Задача / Опишите запрошенное изменение",
+          "Поиск конфигурации по имени, проекту или сценарию",
+          "Проект",
+          "Сценарий",
+          "Режим публикации",
+          "Режим гейта",
+          "Рабочая ветка / run/<runId> (по умолчанию)"
+        ],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Форма запуска ожидает выбора сценария. Значения режима видны, задача ещё не запущена."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-RUN-LAUNCH",
+          "state": "form",
+          "result": "Форма запуска ожидает выбора сценария. Значения режима видны, задача ещё не запущена."
+        }
+      ],
+      "recording_focus": "Текст задания и выбор проекта/сценария. Снимать раздельно."
+    },
+    {
+      "id": "S-RUN-CONSOLE",
+      "path": "/run-console",
+      "route_kind": "screen",
+      "component": "RunConsolePage",
+      "ru_name": "Консоль запусков",
+      "en_label_from_source": "Run Console",
+      "localization_key": "route.runConsoleBreadcrumb",
+      "purpose": "Найти Run и исследовать выбранную попытку",
+      "audience": "Инженер и рецензент",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L231",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "run_list",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-AUDIT-RUNTIME",
+        "S-ARTIFACTS"
+      ],
+      "feature_ids": [
+        "F-RUN-CONSOLE",
+        "F-RUN-CONTROL",
+        "F-RUN-COMMAND",
+        "F-RUN-ARTIFACT",
+        "F-RUN-CODE",
+        "F-RUN-PUBLISH",
+        "F-RUN-SNAPSHOT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Счётчики списка запусков равны нулю.",
+        "error": "не наблюдалось",
+        "success": "Для Run видны Completed, debug и terminal-done."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-RUN-CONSOLE",
+          "state": "empty",
+          "result": "Счётчики списка запусков равны нулю."
+        },
+        {
+          "claim_id": "UID-RUN-CONSOLE",
+          "state": "populated",
+          "result": "Для Run видны Completed, debug и terminal-done."
+        }
+      ],
+      "recording_focus": "Разнести список и просмотр запуска, крупно показать статус"
+    },
+    {
+      "id": "S-SCHEDULE",
+      "path": "/schedule",
+      "route_kind": "screen",
+      "component": "SchedulePage",
+      "ru_name": "Запуск по расписанию",
+      "en_label_from_source": "Schedule Run",
+      "localization_key": "route.schedule",
+      "purpose": "Проверить расписания и их состояние",
+      "audience": "Оператор автоматизации",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L239",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "run_console",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-LAUNCH",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-AUTO-SCHEDULE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Пустая таблица с колонками Cron, перекрытия и времени следующего срабатывания.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SCHEDULE",
+          "state": "empty",
+          "result": "Пустая таблица с колонками Cron, перекрытия и времени следующего срабатывания."
+        }
+      ],
+      "recording_focus": "Выбранная строка, cron, пересечение и следующий срок"
+    },
+    {
+      "id": "S-SETTINGS",
+      "path": "/settings",
+      "route_kind": "screen",
+      "component": "SettingsPage",
+      "ru_name": "Настройки",
+      "en_label_from_source": "Settings",
+      "localization_key": "route.settings",
+      "purpose": "Проверить конфигурацию среды и компоненты",
+      "audience": "Администратор платформы",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L247",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [
+        "F-ADMIN-SETTINGS",
+        "F-ADMIN-MONITOR",
+        "F-CONTEXT-MCP",
+        "F-INTEGRATION-AGENT",
+        "F-INTEGRATION-SCM",
+        "F-INTEGRATION-EXTERNAL",
+        "F-AUTO-API",
+        "F-ADMIN-CLEANUP"
+      ],
+      "form": {
+        "observed_controls": [
+          "Increase Value",
+          "Decrease Value",
+          "Вкл\nВыкл",
+          "Загрузить по умолчанию"
+        ],
+        "visible_labels_or_placeholders": [
+          "Корень рабочего пространства",
+          "Кодинг-агент"
+        ],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Открылась вкладка рантайма. Запрос каталога моделей вернул 503.",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-SETTINGS",
+          "state": "partial-error",
+          "result": "Открылась вкладка рантайма. Запрос каталога моделей вернул 503."
+        }
+      ],
+      "recording_focus": "Снять один раздел. Скрыть значения подключений, моделей и секретные поля."
+    },
+    {
+      "id": "S-GATES-INBOX",
+      "path": "/gates-inbox",
+      "route_kind": "screen",
+      "component": "GatesInboxPage",
+      "ru_name": "Очередь гейтов",
+      "en_label_from_source": "Gates Inbox",
+      "localization_key": "route.gatesInbox",
+      "purpose": "Найти требуемое решение",
+      "audience": "Назначенный участник",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L248",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Проверен переход с Обзора по ссылке «Открыть входящие».",
+      "related_screen_ids": [
+        "S-GATE-INPUT",
+        "S-GATE-APPROVAL"
+      ],
+      "feature_ids": [
+        "F-GATE-INBOX"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Текущим фильтрам не соответствует ни один гейт.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-GATES-INBOX",
+          "state": "empty",
+          "result": "Текущим фильтрам не соответствует ни один гейт."
+        }
+      ],
+      "recording_focus": "Статус и ответственная роль, затем переход к записи",
+      "related_e2e_claim_ids": [
+        "T-GATE-RBAC-INBOX-5"
+      ]
+    },
+    {
+      "id": "S-GATE-INPUT",
+      "path": "/gate-input",
+      "route_kind": "workbench-variant",
+      "component": "HumanGatePage",
+      "ru_name": "Гейт ввода данных",
+      "en_label_from_source": "Human Input Gate",
+      "localization_key": "route.gateInput",
+      "purpose": "Открыть решение или ввод по конкретному gate",
+      "audience": "Назначенный участник или оператор",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L249",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-GATE-INPUT",
+        "F-GATE-REWORK"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой.",
+        "success": "Открыта форма ввода конкретного gate, виден Change summary."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-GATE-INPUT",
+          "state": "missing-resource",
+          "result": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой."
+        },
+        {
+          "claim_id": "T-EDIT",
+          "state": "populated",
+          "result": "Открыта форма ввода конкретного gate, виден Change summary.",
+          "local_frame": "knowledge/sources/private/runtime/D-input.png",
+          "local_receipt": "knowledge/sources/private/runtime/gate-screens.json#S-GATE-INPUT",
+          "sha256": "36ff3a16f3ea787c8c7b2e1ad86d796a69736340364608dce66e67e81f05c2cd"
+        }
+      ],
+      "recording_focus": "Для рабочего действия нужны runId, gateId и состояние объекта"
+    },
+    {
+      "id": "S-GATE-APPROVAL",
+      "path": "/gate-approval",
+      "route_kind": "workbench-variant",
+      "component": "HumanGatePage",
+      "ru_name": "Гейт согласования",
+      "en_label_from_source": "Human Approval Gate",
+      "localization_key": "route.gateApproval",
+      "purpose": "Открыть решение или ввод по конкретному gate",
+      "audience": "Назначенный участник или оператор",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L250",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-GATE-APPROVE",
+        "F-GATE-REWORK",
+        "F-GATE-TAKEOVER",
+        "F-GATE-MULTI",
+        "F-GATE-CHAT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой.",
+        "success": "Открыт рабочий гейт согласования текущей попытки."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-GATE-APPROVAL",
+          "state": "missing-resource",
+          "result": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой."
+        },
+        {
+          "claim_id": "T-EDIT",
+          "state": "populated",
+          "result": "Открыт рабочий гейт согласования текущей попытки.",
+          "local_frame": "knowledge/sources/private/runtime/D-approval.png",
+          "local_receipt": "knowledge/sources/private/runtime/gate-screens.json#S-GATE-APPROVAL",
+          "sha256": "b65be996705c1cbda1d486fba0c3a05804d0270543966de34942e45ffa198f1e"
+        }
+      ],
+      "recording_focus": "Для рабочего действия нужны runId, gateId и состояние объекта",
+      "related_e2e_claim_ids": [
+        "T-EDIT",
+        "T-GATE-MULTIREVIEW-81",
+        "T-GATE-MULTIREVIEW-86"
+      ]
+    },
+    {
+      "id": "S-GATE-CLARIFICATION",
+      "path": "/gate-clarification",
+      "route_kind": "workbench-variant",
+      "component": "HumanGatePage",
+      "ru_name": "Ручной гейт",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Открыть решение или ввод по конкретному gate",
+      "audience": "Назначенный участник или оператор",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L251",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-GATE-CLARIFY"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Показано «Выбранный gate не найден».",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-GATE-CLARIFICATION",
+          "state": "missing-resource",
+          "result": "Показано «Выбранный gate не найден»."
+        }
+      ],
+      "recording_focus": "Для рабочего действия нужны runId, gateId и состояние объекта",
+      "related_e2e_claim_ids": [
+        "T-AI-NODE-CLARIFICATION-31"
+      ]
+    },
+    {
+      "id": "S-HUMAN-GATE",
+      "path": "/human-gate",
+      "route_kind": "workbench-variant",
+      "component": "HumanGatePage",
+      "ru_name": "Ручной гейт",
+      "en_label_from_source": "Human Gate",
+      "localization_key": "route.humanGate",
+      "purpose": "Открыть решение или ввод по конкретному gate",
+      "audience": "Назначенный участник или оператор",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L252",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-GATES-INBOX",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-GATE-TAKEOVER",
+        "F-GATE-CHAT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой.",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-HUMAN-GATE",
+          "state": "missing-resource",
+          "result": "Без идентификаторов видна оболочка ручного гейта с нулевой статистикой."
+        }
+      ],
+      "recording_focus": "Для рабочего действия нужны runId, gateId и состояние объекта"
+    },
+    {
+      "id": "S-AUDIT-RUNTIME",
+      "path": "/audit-runtime",
+      "route_kind": "screen",
+      "component": "AuditRuntimePage",
+      "ru_name": "Аудит рантайма",
+      "en_label_from_source": "Runtime Audit",
+      "localization_key": "route.auditRuntime",
+      "purpose": "Проследить системные события запуска",
+      "audience": "Инженер",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L253",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-RUN-CONSOLE",
+        "F-RUN-AUDIT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Страница запрашивает runId и показывает формат адреса.",
+        "success": "События с разными actor и завершение запуска."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-AUDIT-RUNTIME",
+          "state": "missing-resource",
+          "result": "Страница запрашивает runId и показывает формат адреса."
+        },
+        {
+          "claim_id": "UID-AUDIT-RUNTIME",
+          "state": "populated",
+          "result": "События с разными actor и завершение запуска."
+        }
+      ],
+      "recording_focus": "Один actor, событие и идентификатор попытки"
+    },
+    {
+      "id": "S-AUDIT-AGENT",
+      "path": "/audit-agent",
+      "route_kind": "screen",
+      "component": "AuditAgentPage",
+      "ru_name": "Аудит агента",
+      "en_label_from_source": "Agent Audit",
+      "localization_key": "route.auditAgent",
+      "purpose": "Искать события агента выбранного запуска",
+      "audience": "Инженер",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L254",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-RUN-CONSOLE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Для выбранного Run показано «Нет данных».",
+        "error": "Страница запрашивает runId и показывает формат адреса.",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-AUDIT-AGENT",
+          "state": "missing-resource",
+          "result": "Страница запрашивает runId и показывает формат адреса."
+        },
+        {
+          "claim_id": "UID-AUDIT-AGENT",
+          "state": "empty",
+          "result": "Для выбранного Run показано «Нет данных»."
+        }
+      ],
+      "recording_focus": "При пустом списке нужен Run с фактическим агентным событием"
+    },
+    {
+      "id": "S-AUDIT-REVIEW",
+      "path": "/audit-review",
+      "route_kind": "screen",
+      "component": "AuditReviewPage",
+      "ru_name": "Аудит ревью",
+      "en_label_from_source": "Review Audit",
+      "localization_key": "route.auditReview",
+      "purpose": "Проверить след решения человека",
+      "audience": "Рецензент",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L255",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-GATE-APPROVAL"
+      ],
+      "feature_ids": [
+        "F-RUN-AUDIT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Страница запрашивает runId и показывает формат адреса.",
+        "success": "Есть зафиксированное gate_approved."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-AUDIT-REVIEW",
+          "state": "missing-resource",
+          "result": "Страница запрашивает runId и показывает формат адреса."
+        },
+        {
+          "claim_id": "UID-AUDIT-REVIEW",
+          "state": "populated",
+          "result": "Есть зафиксированное gate_approved."
+        }
+      ],
+      "recording_focus": "Тип события и связанное решение"
+    },
+    {
+      "id": "S-PROMPT-PACKAGE",
+      "path": "/prompt-package",
+      "route_kind": "screen",
+      "component": "PromptPackagePage",
+      "ru_name": "Пакет промптов",
+      "en_label_from_source": "Prompt Package",
+      "localization_key": "route.promptPackage",
+      "purpose": "Изучить демонстрационное представление",
+      "audience": "Автор AI-шага",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L256",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-CONTEXT-SAMPLE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Статичный SYSTEM_HEADER и пример текста. Привязка к попытке отсутствует."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-PROMPT-PACKAGE",
+          "state": "static-example",
+          "result": "Статичный SYSTEM_HEADER и пример текста. Привязка к попытке отсутствует."
+        }
+      ],
+      "recording_focus": "Статичный пример, сопоставить с независимым событием попытки"
+    },
+    {
+      "id": "S-ARTIFACTS",
+      "path": "/artifacts",
+      "route_kind": "screen",
+      "component": "ArtifactsPage",
+      "ru_name": "Артефакты",
+      "en_label_from_source": "Artifacts",
+      "localization_key": "route.artifacts",
+      "purpose": "Найти файл и сведения о версии",
+      "audience": "Автор или проверяющий",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L257",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-RUN-ARTIFACT"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Страница запрашивает runId и показывает формат адреса.",
+        "success": "Файлы нескольких шагов и сведения о версии."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-ARTIFACTS",
+          "state": "missing-resource",
+          "result": "Страница запрашивает runId и показывает формат адреса."
+        },
+        {
+          "claim_id": "UID-ARTIFACTS",
+          "state": "populated",
+          "result": "Файлы нескольких шагов и сведения о версии."
+        }
+      ],
+      "recording_focus": "Выбранный артефакт, его производитель и версия"
+    },
+    {
+      "id": "S-DELTA-SUMMARY",
+      "path": "/delta-summary",
+      "route_kind": "screen",
+      "component": "DeltaSummaryPage",
+      "ru_name": "Сводка изменений",
+      "en_label_from_source": "Delta Summary",
+      "localization_key": "route.deltaSummary",
+      "purpose": "Посмотреть сводку результатов работы",
+      "audience": "Разработчик",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L258",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-ARTIFACTS",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-RUN-DELTA"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Страница запрашивает runId и показывает формат адреса.",
+        "success": "Показаны агрегаты: 8 версий и 4 исполнения узлов в этом примере."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-DELTA-SUMMARY",
+          "state": "missing-resource",
+          "result": "Страница запрашивает runId и показывает формат адреса."
+        },
+        {
+          "claim_id": "UID-DELTA-SUMMARY",
+          "state": "populated",
+          "result": "Показаны агрегаты: 8 версий и 4 исполнения узлов в этом примере."
+        }
+      ],
+      "recording_focus": "Версии, изменения и состояние запуска"
+    },
+    {
+      "id": "S-PRODUCT-PIPELINE",
+      "path": "/product-pipeline",
+      "route_kind": "screen",
+      "component": "ProductPipelinePage",
+      "ru_name": "Идея → Разработка",
+      "en_label_from_source": "Idea to Dev",
+      "localization_key": "route.productPipeline",
+      "purpose": "Сформулировать продуктовый запрос",
+      "audience": "Владелец продукта",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L259",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "product_launch",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-PROJECT-PROFILE"
+      ],
+      "form": {
+        "observed_controls": [
+          "Запуск"
+        ],
+        "visible_labels_or_placeholders": [
+          "Спросите что угодно"
+        ],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Форма продуктового запроса ожидает проект и конфигурацию запуска."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-PRODUCT-PIPELINE",
+          "state": "form",
+          "result": "Форма продуктового запроса ожидает проект и конфигурацию запуска."
+        }
+      ],
+      "recording_focus": "Поле задачи и выбранная конфигурация"
+    },
+    {
+      "id": "S-FLOW-DEBUG",
+      "path": "/flow-debug",
+      "route_kind": "screen",
+      "component": "FlowDebuggerPage",
+      "ru_name": "Отладка",
+      "en_label_from_source": "Debug",
+      "localization_key": "route.flowDebug",
+      "purpose": "Проверить ход отладочного запуска",
+      "audience": "Автор Flow",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L267",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "flow_debug",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-FLOWS-FLOWID",
+        "S-RUN-CONSOLE"
+      ],
+      "feature_ids": [
+        "F-FLOW-DEBUG"
+      ],
+      "form": {
+        "observed_controls": [
+          "Повторить"
+        ],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "Без flowId — сообщение об обязательном query-параметре и действие повтора.",
+        "success": "Консоль отладки с Run, узлами и переходами."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-FLOW-DEBUG",
+          "state": "missing-resource",
+          "result": "Без flowId — сообщение об обязательном query-параметре и действие повтора."
+        },
+        {
+          "claim_id": "UID-FLOW-DEBUG",
+          "state": "populated",
+          "result": "Консоль отладки с Run, узлами и переходами."
+        }
+      ],
+      "recording_focus": "Шкала и граф, увеличение выбранного узла"
+    },
+    {
+      "id": "S-USERS",
+      "path": "/users",
+      "route_kind": "screen",
+      "component": "UsersPage",
+      "ru_name": "Пользователи",
+      "en_label_from_source": "Users",
+      "localization_key": "route.users",
+      "purpose": "Разобрать состав команды и привязанные проекты",
+      "audience": "Администратор",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L275",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "users_manage",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-PROJECTS"
+      ],
+      "feature_ids": [
+        "F-ADMIN-USERS",
+        "F-ADMIN-TEAMS"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Видны две учебные команды и карточка выбранной команды."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-USERS",
+          "state": "populated",
+          "result": "Видны две учебные команды и карточка выбранной команды."
+        }
+      ],
+      "recording_focus": "Сначала выбранная команда, затем счётчики и список",
+      "related_e2e_claim_ids": [
+        "T-ADMIN-TEAM-AND-USERS-6"
+      ]
+    },
+    {
+      "id": "S-BENCHMARK",
+      "path": "/benchmark",
+      "route_kind": "screen",
+      "component": "BenchmarkRegistryPage",
+      "ru_name": "Бенчмарки",
+      "en_label_from_source": "Benchmarks",
+      "localization_key": "route.benchmark",
+      "purpose": "Найти определение сравнения",
+      "audience": "Оператор Benchmark",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L283",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "benchmark",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-BENCHMARK-NEW",
+        "S-BENCHMARK-BENCHMARKID"
+      ],
+      "feature_ids": [
+        "F-BENCH-RUN"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "Пока нет бенчмарков.",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-BENCHMARK",
+          "state": "empty",
+          "result": "Пока нет бенчмарков."
+        }
+      ],
+      "recording_focus": "Реестр и число кейсов"
+    },
+    {
+      "id": "S-BENCHMARK-NEW",
+      "path": "/benchmark/new",
+      "route_kind": "screen",
+      "component": "BenchmarkWizardPage",
+      "ru_name": "Запуск бенчмарка",
+      "en_label_from_source": "Launch benchmark",
+      "localization_key": "route.benchmarkWizard",
+      "purpose": "Составить конфигурацию и корзину",
+      "audience": "Оператор Benchmark",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L291",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "benchmark",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-BENCHMARK"
+      ],
+      "feature_ids": [
+        "F-BENCH-BASKET",
+        "F-BENCH-RUN"
+      ],
+      "form": {
+        "observed_controls": [
+          "1\nСценарий 1 и сценарий 2",
+          "2\nКорзина и кейсы",
+          "3\nСогласования",
+          "4\nСудья",
+          "5\nПроверка",
+          "6\nРезультаты",
+          "Проект",
+          "Репозитории",
+          "Сценарий 1 · эталон",
+          "Сценарий 2 · кандидат"
+        ],
+        "visible_labels_or_placeholders": [
+          "Проект",
+          "Репозитории",
+          "Сценарий 1 · эталон",
+          "Сценарий 2 · кандидат"
+        ],
+        "required_fields": [],
+        "validation": "Одинаковый набор псевдонимов репозиториев обозначен текстом формы. Отказ пустой формы не проверялся в этом кадре."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "Первый из шести этапов. Видны проект, репозитории и обе стороны сравнения."
+      },
+      "observations": [
+        {
+          "claim_id": "UIO-BENCHMARK-NEW",
+          "state": "form",
+          "result": "Первый из шести этапов. Видны проект, репозитории и обе стороны сравнения."
+        }
+      ],
+      "recording_focus": "Проект, эталон, кандидат, затем отдельный кадр корзины"
+    },
+    {
+      "id": "S-BENCHMARK-BENCHMARKID",
+      "path": "/benchmark/:benchmarkId",
+      "route_kind": "screen",
+      "component": "BenchmarkDefinitionPage",
+      "ru_name": "Определение бенчмарка",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Проверить конфигурацию и историю прогонов",
+      "audience": "Оператор Benchmark",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L299",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "benchmark",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-BENCHMARK",
+        "S-BENCHMARK-RUNS-RUNID"
+      ],
+      "feature_ids": [
+        "F-BENCH-RUN"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Конфигурация и история требуют существующего определения"
+    },
+    {
+      "id": "S-BENCHMARK-RUNS-RUNID",
+      "path": "/benchmark/runs/:runId",
+      "route_kind": "screen",
+      "component": "BenchmarkRunPage",
+      "ru_name": "Прогон бенчмарка",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Увидеть результаты набора кейсов",
+      "audience": "Оператор Benchmark",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L307",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "benchmark",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-BENCHMARK-RUNS-RUNID-CASES-CASEID"
+      ],
+      "feature_ids": [
+        "F-BENCH-RUN",
+        "F-BENCH-JUDGE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Требуется завершённый или активный прогон"
+    },
+    {
+      "id": "S-BENCHMARK-RUNS-RUNID-CASES-CASEID",
+      "path": "/benchmark/runs/:runId/cases/:caseId",
+      "route_kind": "screen",
+      "component": "BenchmarkCasePage",
+      "ru_name": "Кейс бенчмарка",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Разобрать одну пару результатов и оценку",
+      "audience": "Оператор Benchmark",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L315",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": "benchmark",
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Прямой локальный hash-адрес. Параметр пути требует существующий объект.",
+      "related_screen_ids": [
+        "S-BENCHMARK-RUNS-RUNID"
+      ],
+      "feature_ids": [
+        "F-BENCH-JUDGE"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Кейс и соответствующий ему прогон"
+    },
+    {
+      "id": "S-PUBLICATION-QUEUE",
+      "path": "/publication-queue",
+      "route_kind": "redirect",
+      "component": "Navigate",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L323",
+      "access": {
+        "route_guard": "require_auth",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-REQUESTS"
+      ],
+      "feature_ids": [
+        "F-FLOW-PUBLISH"
+      ],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "requests"
+    },
+    {
+      "id": "S-FALLBACK",
+      "path": "*",
+      "route_kind": "redirect",
+      "component": "Navigate",
+      "ru_name": "Перенаправление",
+      "en_label_from_source": null,
+      "localization_key": null,
+      "purpose": "Перенаправить по правилам маршрутизатора",
+      "audience": "Пользователь",
+      "route_locator": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx#L325",
+      "access": {
+        "route_guard": "public",
+        "permission": null,
+        "scope": "Проверить права API и объект действия отдельно от guard маршрута."
+      },
+      "navigation": "Локальный hash-адрес или доступный пользователю раздел.",
+      "related_screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "feature_ids": [],
+      "form": {
+        "observed_controls": [],
+        "visible_labels_or_placeholders": [],
+        "required_fields": [],
+        "validation": "Обязательность и ошибки ввода на этом адресе не проверены."
+      },
+      "states": {
+        "loading": "не наблюдалось",
+        "empty": "не наблюдалось",
+        "error": "не наблюдалось",
+        "success": "не наблюдалось"
+      },
+      "observations": [],
+      "recording_focus": "Служебное объявление в маршрутизаторе",
+      "redirect_to": "overview"
+    }
+  ],
+  "claim_registry": "../research/sources.json"
+}

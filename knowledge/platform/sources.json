@@ -1,0 +1,529 @@
+{
+  "claims": [
+    {
+      "id": "E-PRODUCT",
+      "kind": "concept",
+      "statement": "HG SDLC организует последовательность работы над задачей, хранит ход запуска и запрашивает решения в заданных точках.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/README.md",
+          "locator": "docs/product/product-ru/README.md:15 — ## Для чего нужен HG SDLC",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Продуктовое определение. Качество результата и экономический эффект оценивает команда.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-FLOW",
+      "kind": "confirmed",
+      "statement": "Flow задаёт шаги и переходы. Для изменения опубликованной версии команда готовит новую редакцию.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/publishing.md",
+          "locator": "docs/user-guide/flow-authoring/publishing.md:29 — ## Изменение опубликованной сущности",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Для обычного запуска требуется доступная версия. Отладка черновика — отдельный режим.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-RUN",
+      "kind": "confirmed",
+      "statement": "Инструкция по запуску связывает выбранные проект и сценарий с задачей, параметрами и режимом согласований.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/execution/run-launch.md",
+          "locator": "docs/product/product-ru/capabilities/execution/run-launch.md:35 — ## Как это работает",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Возможные режимы зависят от точки входа, роли и конфигурации.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ACCESS",
+      "kind": "confirmed",
+      "statement": "В справочнике права разделены между платформенными и командными ролями с областью доступа к объекту.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/roles.md",
+          "locator": "docs/product/product-ru/roles.md:38 — ## Матрица ключевых возможностей",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Профессия зрителя сама по себе права не выдаёт.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-PROJ",
+      "kind": "confirmed",
+      "statement": "Конфигурация проекта связывает репозитории и правила публикации с конкретным рабочим контекстом.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/projects/project-configuration.md",
+          "locator": "docs/product/product-ru/capabilities/projects/project-configuration.md:29 — ## Как это работает",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Операции с удалённым Git зависят от SCM и его прав.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-SDD",
+      "kind": "demo",
+      "statement": "В репозитории есть граф openspec-full-cycle@1.1 с подготовкой изменения, реализацией, проверкой и архивированием.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/openspec-full-cycle/1.1/FLOW.yaml",
+          "locator": "docs/aidlc/flows/openspec-full-cycle/1.1/FLOW.yaml:8 — start_node_id:",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/openspec-full-cycle/1.1/metadata.yaml",
+          "locator": "docs/aidlc/flows/openspec-full-cycle/1.1/metadata.yaml:20 — approval_status: draft",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Файл примера. Его metadata указывает draft, наличие в каталоге конкретного стенда и запуск требуют проверки.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-C4",
+      "kind": "demo",
+      "statement": "В restore-architecture@1.0 шаг формирует docs/architecture.md, следующий human_approval возвращает результат на доработку либо завершает путь.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/restore-architecture/1.0/FLOW.yaml",
+          "locator": "docs/aidlc/flows/restore-architecture/1.0/FLOW.yaml:46 — - id: approve-architecture",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Пример исследован как YAML. Точность восстановленной архитектуры требует проверки человеком.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-FORM",
+      "kind": "demo",
+      "statement": "visual-form@1.1 объявляет создаваемую форму questions.form.json в области запуска.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/visual-form/1.1/FLOW.yaml",
+          "locator": "docs/aidlc/flows/visual-form/1.1/FLOW.yaml:43 — path: questions.form.json",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Показ фактического заполнения требует отдельного Run.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-TRACK",
+      "kind": "demo",
+      "statement": "В ticket-over-mcp показано чтение тестового тикета через MCP и передача результата человеку.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/ticket-over-mcp/1.0/metadata.yaml",
+          "locator": "docs/aidlc/flows/ticket-over-mcp/1.0/metadata.yaml:6 — description:",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Учебный MCP не подтверждает поставку соединения с конкретным рабочим трекером.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-CONTEXT",
+      "kind": "confirmed",
+      "statement": "Запись artifact_ref задаёт источник, область, обязательность и способ передачи файла в шаг.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/execution-context.md",
+          "locator": "docs/user-guide/flow-authoring/execution-context.md:5 — ## Artifact reference",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/StepContextResolver.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/StepContextResolver.java:20 — class StepContextResolver",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Передача by_value поддерживается для AI-ноды. У human_input собственные ограничения для изменяемых ссылок.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-SKILL",
+      "kind": "confirmed",
+      "statement": "Автор может привязать версию навыка к AI-ноде. Навык задаёт инструкции исполнителю.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/skills.md",
+          "locator": "docs/user-guide/flow-authoring/skills.md:37 — skill_refs:",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Наличие ссылки фиксирует конфигурацию. Использование в конкретном ответе проверяют по исполнению.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-SUB",
+      "kind": "confirmed",
+      "statement": "Ссылка subagent_refs задаёт роль дополнительного исполнителя в AI-ноде.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/subagents.md",
+          "locator": "docs/user-guide/flow-authoring/subagents.md:11 — ## Подключение",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Совместимость провайдера и опубликованная версия обязательны. Сам вызов исследуется в конкретном запуске.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-MCP",
+      "kind": "confirmed",
+      "statement": "При разрешении имени MCP HG SDLC учитывает настройки проекта и глобального уровня.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/mcp.md",
+          "locator": "docs/user-guide/flow-authoring/mcp.md:19 — ## Подключение к ноде",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/McpFlowReferenceValidator.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/McpFlowReferenceValidator.java:12 — class McpFlowReferenceValidator",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Выключенное определение в проекте блокирует глобальное с тем же именем. У внешней системы собственные права.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-AGENT",
+      "kind": "confirmed",
+      "statement": "Справочник перечисляет пять вариантов кодинг-агента с ACP-командами и условиями совместимости.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/getting-started/coding-agents.md",
+          "locator": "docs/user-guide/getting-started/coding-agents.md:5 — ## Поддерживаемые агенты",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpRuntimeAdapter.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpRuntimeAdapter.java:31 — class AcpRuntimeAdapter",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Для работы нужны подходящая версия CLI/адаптера на хосте, авторизация и доступная модель.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-REVIEW",
+      "kind": "confirmed",
+      "statement": "При отправке решения на множественное ревью сервер ожидает вердикты ролей. Расхождение требует финального решения.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/multiple-approval-review.md",
+          "locator": "docs/user-guide/flow-authoring/multiple-approval-review.md:30 — ## Как проходит ревью",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewFinalizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewFinalizationService.java:23 — class GateReviewFinalizationService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Assignee может решить напрямую до отправки на ревью. Действия зависят от режима запуска и роли.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-REWORK",
+      "kind": "confirmed",
+      "statement": "На пути on_rework следующий шаг может прочитать сформированную инструкцию по возврату.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/multiple-approval-review.md",
+          "locator": "docs/user-guide/flow-authoring/multiple-approval-review.md:41 — платформа собирает инструкцию",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReworkInstructionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReworkInstructionService.java:25 — class GateReworkInstructionService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Для передачи текста в следующее задание требуется явная подстановка в шаблон соответствующего узла.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-TAKE",
+      "kind": "confirmed",
+      "statement": "Ручная правка доступна во встроенном редакторе и через рабочую ветку во внешней IDE при выполнении условий перехвата.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/human-gates/human-takeover.md",
+          "locator": "docs/product/product-ru/capabilities/human-gates/human-takeover.md:26 — ## Как выполнить",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java:58 — class HumanTakeoverService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Для IDE нужны Git и доступ к ветке. Учитывать действие, выбранное при завершении перехвата.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-CLAR",
+      "kind": "confirmed",
+      "statement": "В runtime есть сервис постановки уточнений AI на ожидание ответа человека.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiClarificationGateService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiClarificationGateService.java:49 — class AiClarificationGateService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Отдельное условие шага. Доступность вопроса в данном Run проверяется по соответствующему событию.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ART",
+      "kind": "confirmed",
+      "statement": "Результат шага можно описать через produced_artifacts или ожидаемые изменения через expected_mutations.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/artifacts.md",
+          "locator": "docs/user-guide/flow-authoring/artifacts.md:5 — ## Produced artifacts",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Наличие файла подтверждает контракт пути. Содержание проверяется отдельным критерием.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ROUTE",
+      "kind": "confirmed",
+      "statement": "При динамическом переходе AI возвращает имя объявленного обработчика. Неизвестный маршрут считается ошибкой.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/flow-authoring/routing.md",
+          "locator": "docs/user-guide/flow-authoring/routing.md:30 — ## Dynamic routing",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Выбор ограничен обработчиками графа.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-BENCH",
+      "kind": "confirmed",
+      "statement": "Корзина сравнения использует завершённые подходящие Reference Runs. Первый этап включает проверку исходного workspace.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/benchmarks/benchmark-runs.md",
+          "locator": "docs/user-guide/benchmarks/benchmark-runs.md:7 — ## Подготовка",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java:43 — class BenchmarkBasketService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Нужны совпадающие snapshot и aliases. При очищенном workspace эталон может стать недоступным.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-JUDGE",
+      "kind": "confirmed",
+      "statement": "Судья оценивает результаты кейса по конфигурации. Отчёт учитывает покрытие оценок, а решение пользователя сохраняется отдельно.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/benchmarks/benchmarking.md",
+          "locator": "docs/product/product-ru/capabilities/benchmarks/benchmarking.md:32 — ## Оценка и управление",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportService.java:30 — class BenchmarkReportService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Ограниченная корзина и качество судьи влияют на вывод. Для воспроизводимости предпочтительна опубликованная версия.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ANALYTICS",
+      "kind": "confirmed",
+      "statement": "Командная аналитика предлагает интервалы 7, 30 и 90 дней, сводки ожидания, запусков и участия человека.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/observability/analytics.md",
+          "locator": "docs/product/product-ru/capabilities/observability/analytics.md:20 — ## Как это работает",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/analytics/TeamAnalyticsService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/analytics/TeamAnalyticsService.java:39 — class TeamAnalyticsService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Покрытие данных о времени и токенах может быть неполным. Снижение числа возвратов само по себе не доказывает качества.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-SCHEDULE",
+      "kind": "confirmed",
+      "statement": "Расписание хранит параметры запуска и политику пересечения исполнений.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/execution/run-schedule.md",
+          "locator": "docs/product/product-ru/capabilities/execution/run-schedule.md:30 — ## Стратегии пересечения",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java:50 — class RunScheduleService",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Получение задачи из внешнего трекера требует отдельно подключённого инструмента.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-EXT",
+      "kind": "demo",
+      "statement": "Публичный пример external-gate связывает результат с проверкой внешним Jenkins и маршрутом доработки.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/aidlc/flows/external-gate/1.0/metadata.yaml",
+          "locator": "docs/aidlc/flows/external-gate/1.0/metadata.yaml:6 — description:",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Нужны действующий адаптер и тестовый внешний сервис. Доступность Jenkins не установлена.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ASSIST",
+      "kind": "confirmed",
+      "statement": "Помощник использует доступный контекст страницы. Документация задаёт пределы данных, доступных в отдельных беседах.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/capabilities/assistant/contextual-assistant.md",
+          "locator": "docs/product/product-ru/capabilities/assistant/contextual-assistant.md:29 — ## Контекст бесед",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Ответ зависит от выбранного контекста и настроенного агента.",
+      "confidence": "high",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    },
+    {
+      "id": "E-ROAD",
+      "kind": "planned",
+      "statement": "Структурированное обслуживание контекста, цифровой сотрудник и улучшение процессов по истории перечислены как направления развития.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/product/product-ru/limitations.md",
+          "locator": "docs/product/product-ru/limitations.md:52 — ## Направления развития",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "conditions": "Открыть файл по указанному SHA и проверить приведённый раздел, контракт или условие.",
+      "limitations": "Датировка исходного направления приводится в разделе. Отдельные существующие компоненты исследуются независимо.",
+      "confidence": "high-as-dated-statement",
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "https://gitverse.ru/sber/hgsdlc.git",
+  "ref": "refs/heads/master",
+  "commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "version": "2.4.0",
+  "history": [
+    {
+      "commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "version": "2.4.0",
+      "at": "2026-12-12T09:31:28.539488+00:00"
+    }
+  ]
+}

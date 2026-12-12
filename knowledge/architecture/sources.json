@@ -1,0 +1,1374 @@
+{
+  "claims": [
+    {
+      "id": "A-STACK",
+      "kind": "confirmed",
+      "statement": "Продукт собирает React/Vite frontend и Spring Boot backend на Java 21. Gradle включает собранный frontend в JAR, а production Compose описывает отдельные frontend, backend и PostgreSQL.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/package.json",
+          "locator": "frontend/package.json:26 (\"react\")",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/build.gradle.kts",
+          "locator": "backend/build.gradle.kts:16 (JavaLanguageVersion.of(21))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/build.gradle.kts",
+          "locator": "backend/build.gradle.kts:124 (val generatedFrontendStaticDir)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/deploy/compose.prod.yml",
+          "locator": "deploy/compose.prod.yml:68 (  frontend:)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сравнить frontend/package.json, конфигурацию сборки и compose.prod.yml.",
+      "limitations": "Архитектурные варианты. Производственное развёртывание не исследовалось.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-STORE",
+      "kind": "confirmed",
+      "statement": "Состояние хранится в реляционной БД, определения Flow включают YAML, запуск хранит снимки и путь к workspace, версия артефакта хранит путь, размер и checksum.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/build.gradle.kts",
+          "locator": "backend/build.gradle.kts:46 (liquibase-core)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/catalog/workflow/FlowVersion.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/catalog/workflow/FlowVersion.java:49 (private String flowYaml;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/RunEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/RunEntity.java:31 (private String flowSnapshotJson;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/ArtifactVersionEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/ArtifactVersionEntity.java:49 (private String checksum;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Читать записи модели и зависимости JPA/JDBC, H2 и PostgreSQL.",
+      "limitations": "База и рабочие файлы участвуют в воспроизведении совместно.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-IDENTITY",
+      "kind": "confirmed",
+      "statement": "User содержит teamId и роли. Project принадлежит команде. Административные права и доступ участников к проектам проверяются отдельно.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/auth/User.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/auth/User.java:37 (private UUID teamId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/auth/TeamRole.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/auth/TeamRole.java:4 (PRODUCT_OWNER)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/auth/GlobalRole.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/auth/GlobalRole.java:5 (FLOW_CONFIGURATOR)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/project/Project.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/project/Project.java:33 (private UUID teamId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java:198 (public Project requireProjectEdit)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверять вид операции, teamId и policy метода.",
+      "limitations": "Профессиональная аудитория обучения не эквивалентна роли доступа.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-REPO",
+      "kind": "confirmed",
+      "statement": "Проект настраивает репозитории по alias; при запуске формируются записи RunRepositoryEntity с рабочими ветками и состояниями публикации.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/project/ProjectRepositoryEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/project/ProjectRepositoryEntity.java:33 (private String alias;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:212 (runRepositorySelectionService.resolveSelectedRepositories)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:343 (RunRepositoryEntity.builder())",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Активный проект с выбранными репозиториями и целевыми ветками.",
+      "limitations": "Git-доступ определяется внешним провайдером и режимом публикации.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-GRAPH",
+      "kind": "confirmed",
+      "statement": "Версии объединяются по flowId, canonicalName адресует конкретную версию. Начальный узел, обработчики и их цели представлены в моделях графа.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/catalog/workflow/FlowVersion.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/catalog/workflow/FlowVersion.java:30 (private String canonicalName;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/FlowModel.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/FlowModel.java:18 (class FlowModel)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/NodeModel.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/NodeModel.java:163 (getHandlerTransition()",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/HandlerConfig.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/result/HandlerConfig.java:14 (private String transition;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Открыть YAML опубликованной версии и сопоставить узлы по id.",
+      "limitations": "Логический переход хранится в конфигурации обработчика.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-DRAFT",
+      "kind": "confirmed",
+      "statement": "Save проверяет идентичность id, обязательные поля, YAML и resource_version, выбирает версию и сохраняет черновик.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/catalog/workflow/FlowController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/catalog/workflow/FlowController.java:129 (@PostMapping(\"/{flowId}/save\"))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java:265 (private FlowVersion doSave()",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java:346 (resource_version mismatch for draft)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны полномочия редактирования каталога и согласованная версия ресурса.",
+      "limitations": "Успешный разбор YAML ещё не означает публикацию.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-PUBLISH",
+      "kind": "confirmed",
+      "statement": "Запрос публикации проверяет граф и ссылки. При привилегированном team scope создаётся прямая задача, в другой ветке создаётся заявка. Результат с ожиданием merge отличается от опубликованной версии.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java:314 (boolean isPrivilegedTeamPublish)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowService.java:431 (publicationService.upsertFlowRequest)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationService.java:76 (public FlowVersion directPublishFlow)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationTxService.java:374 (persistedFlow.setStatus(FlowStatus.PUBLISHED))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Различать scope, пользователя, настройки SCM и очередь согласования.",
+      "limitations": "Отправка запроса и финализация версии происходят на разных этапах.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-CREATE",
+      "kind": "confirmed",
+      "statement": "Создание Run связывает активный Project, версию Flow, параметры и выбранные репозитории. Обычный запуск проверяет PUBLISHED, разрешены исключения для debug и benchmark draft.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RunCreationFacade.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RunCreationFacade.java:23 (public RunCreateResponse create)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:125 (public PreparedRunCreation prepareRun)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:153 (boolean draftLaunchOk)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:363 (runStateTxService.createRun)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Учитывать lifecycle версии, права, ветку, настройки параллелизма и доступность модели при наличии AI.",
+      "limitations": "Запись Run и успешное выполнение первого шага различны.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-STEP",
+      "kind": "confirmed",
+      "statement": "Работник разбирает снимок, находит currentNodeId, при необходимости ждёт ACP capacity, создаёт попытку и передаёт тип узла зарегистрированному исполнителю.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:542 (private boolean prepareStartLocked)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java:186 (private boolean executeCurrentNode)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionRouter.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionRouter.java:27 (public boolean execute)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Запуск в состоянии исполнения, подготовленный workspace.",
+      "limitations": "Запись попытки сама по себе не подтверждает завершение.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-CONTEXT",
+      "kind": "confirmed",
+      "statement": "execution_context поддерживает user_request и artifact_ref. Отсутствие обязательного файла даёт MISSING_EXECUTION_CONTEXT. Для by_value действует суммарный бюджет inline, превышение ведёт к передаче ссылкой.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java:177 (public List<Map<String, Object>> resolveExecutionContext)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java:220 (long totalInlineBytes)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/AgentPromptBuilder.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/AgentPromptBuilder.java:71 (public AgentPromptPackage build)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:237 (\"prompt_package_built\")",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сопоставить конфигурацию ноды, файлы конкретного запуска и итоговый prompt package.",
+      "limitations": "Бюджет inline ограничивает эту часть промпта. Полный токен-бюджет модели определяется провайдером.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-CATALOG",
+      "kind": "confirmed",
+      "statement": "SkillVersion и SubagentVersion задают версионированное содержимое. Resolver получает его из записи либо зеркала. Список ссылок входит в prompt package узла.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/catalog/skill/SkillVersion.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/catalog/skill/SkillVersion.java:18 (class SkillVersion)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/catalog/subagent/SubagentVersion.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/catalog/subagent/SubagentVersion.java:18 (class SubagentVersion)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/CatalogContentResolver.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/CatalogContentResolver.java:61 (public String resolveSubagentDefinition)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/AgentPromptBuilder.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/AgentPromptBuilder.java:134 (buildFooterSection(a.skills(), a.subagents())",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Подобрать совместимые агент, опубликованные ссылки и package.",
+      "limitations": "Указание subagent_ref не доказывает вызов или завершение дочерней задачи.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-MCP",
+      "kind": "confirmed",
+      "statement": "Глобальные и проектные настройки MCP разрешаются для запуска. Снимок привязывает ссылки к узлам, адаптер готовит конфигурацию выбранного агента для хода.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/settings/mcp/McpServerSettingEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/settings/mcp/McpServerSettingEntity.java:32 (private UUID projectId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/settings/mcp/McpTransport.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/settings/mcp/McpTransport.java:4 (STDIO)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/mcp/McpRunSnapshotService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/mcp/McpRunSnapshotService.java:42 (public McpRunSnapshot createSnapshot(UUID projectId)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:992 (private RenderedMcpConfig materializeMcpConfig)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверить effective registry, enabled, required env и совместимость выбранного агента.",
+      "limitations": "Конфигурация и фактический вызов инструмента дают разное доказательство.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-AGENT",
+      "kind": "confirmed",
+      "statement": "Ход AI узла передаёт prompt, модель, режим сессии, файлы логов и MCP-конфигурацию через AcpRuntimePort. Адаптер выполняет протокольный ход.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:616 (agentResult = acpRuntimePort.executeNodeTurn)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpRuntimeAdapter.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpRuntimeAdapter.java:60 (public AcpTurnResult executeNodeTurn)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpProcessLauncher.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpProcessLauncher.java:94 (configureProcessEnvironment(ProcessBuilder)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны установленный bridge/CLI и доступная ему модель.",
+      "limitations": "Этот источник не свидетельствует о запуске конкретного агента на учебном стенде.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-PROVIDERS",
+      "kind": "confirmed",
+      "statement": "Реализация содержит стратегии Claude, Codex, GigaCode, OpenCode, Qwen.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/ClaudeCodingAgentStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/ClaudeCodingAgentStrategy.java:9 (class ClaudeCodingAgentStrategy)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/CodexCodingAgentStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/CodexCodingAgentStrategy.java:9 (class CodexCodingAgentStrategy)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/GigacodeCodingAgentStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/GigacodeCodingAgentStrategy.java:9 (class GigacodeCodingAgentStrategy)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/OpenCodeCodingAgentStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/OpenCodeCodingAgentStrategy.java:9 (class OpenCodeCodingAgentStrategy)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/QwenCodingAgentStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/QwenCodingAgentStrategy.java:9 (class QwenCodingAgentStrategy)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сверять версию конкретного bridge и настройки runtime.",
+      "limitations": "Перечень реализаций не гарантирует установку или авторизацию.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-ARTIFACT",
+      "kind": "confirmed",
+      "statement": "Выходы узла проверяются по объявленным путям/маскам, ожидаемым изменениям, политике попытки и флагам Flow. Версия сохраняет scope, ключ, путь и checksum.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/NodeExecutionSupportService.java:93 (public void validateNodeOutputs()",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/support/ArtifactMaterializer.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/support/ArtifactMaterializer.java:98 (void validateNodeOutputs()",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/ArtifactVersionEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/ArtifactVersionEntity.java:42 (private ArtifactScope scope;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сопоставить требования узла, состояние файлов до/после и политику попытки.",
+      "limitations": "Проверка наличия или изменения файла не оценивает содержательную правильность решения.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-ROUTE",
+      "kind": "confirmed",
+      "statement": "AI узел с static использует on_success. При dynamic имя route в step summary должно соответствовать объявленному handler. Перед переходом проверяется целевая нода.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:750 (private String resolveRoute)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:832 (maxLoopCount = handler.getMaxLoopCount)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java:431 (void applyTransition()",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:506 (run.setCurrentNodeId(targetNodeId))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Для разных исходов указать допустимые маршруты в графе.",
+      "limitations": "Отсутствие/неизвестное имя приводит к ошибке маршрута; произвольная цель от модели не принимается.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-OPEN",
+      "kind": "confirmed",
+      "statement": "Human approval использует assignee из контракта, human input формирует поля ввода. Политика gate_mode может пропустить узел; открытие создаёт GateInstance и переводит Run в WAITING_GATE.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunGateOrchestrationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunGateOrchestrationService.java:85 (public boolean skipOrOpenGate)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/GateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/GateTxService.java:71 (public GateInstanceEntity openGate)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/RunGateMode.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/RunGateMode.java:6 (REQUIRE_PO_GATES_ONLY)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Для показа остановки запустить с require_all_gates.",
+      "limitations": "Для автопропуска наблюдаемое событие и результат отличаются.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-DECISION",
+      "kind": "confirmed",
+      "statement": "У human_input отправка валидирует данные, отмечает SUBMITTED и использует on_submit. Human_approval принимает решение с проверкой состояния и версии.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java:146 (private GateActionResult submitInputLocked)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:447 (gate.setStatus(GateStatus.SUBMITTED))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java:177 (public GateActionResult approveGate)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:377 (gate.setStatus(GateStatus.APPROVED))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Требуется открытый gate, доступ к проекту, разрешённая роль и ожидаемая версия.",
+      "limitations": "Финальное подтверждение артефакта предполагает соответствующий approval узел в графе.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-REWORK",
+      "kind": "confirmed",
+      "statement": "Rework выбирает повторную работу по разрешённому переходу, сохраняет состояние gate и историю предыдущих попыток; удержание изменений зависит от политики.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateDecisionService.java:263 (public GateActionResult requestRework)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:748 (gate.setStatus(GateStatus.REWORK_REQUESTED))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/test/java/ru/hgd/sdlc/runtime/PerAttemptReworkTransitionIntegrationTest.java",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/runtime/PerAttemptReworkTransitionIntegrationTest.java:199 (void repeatedReworkKeepsHistoricalCheckpointsAndRejectsDuplicateTransition)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны подходящий исходный шаг и объявленный переход, при применимости checkpoint.",
+      "limitations": "Прочитан код теста; этот тест отдельным процессом не выполнялся.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-TAKEOVER",
+      "kind": "confirmed",
+      "statement": "Takeover переводит Run в HUMAN_TAKEOVER. При завершении доступны approve_and_continue и return_to_gate. Для IDE путь проверяет состояние репозиториев.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java:136 (public GateActionResult startTakeover)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/HumanTakeoverService.java:281 (if (isIdeMode(metadata.takeoverMode())))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/command/TakeoverCompletionMode.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/command/TakeoverCompletionMode.java:8 (RETURN_TO_GATE)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:1150 (run.setStatus(RunStatus.HUMAN_TAKEOVER))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Открытый подходящий gate, права пользователя, версии и рабочие репозитории.",
+      "limitations": "При return_to_gate решение остаётся открытым. Возможность IDE зависит от доступной рабочей ветки.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-REVIEW",
+      "kind": "confirmed",
+      "statement": "Multi-review создаёт цикл и слоты ролевых ревьюеров. Если все их решения совпадают с исходным, цикл допускает финализацию; расхождение возвращает решение ответственному.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewService.java:143 (gate.setStatus(GateStatus.REVIEW_IN_PROGRESS))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewService.java:210 (boolean unanimous)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewFinalizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/GateReviewFinalizationService.java:32 (public GateActionResult finalizeIfReady)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewVerdict.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewVerdict.java:5 (REWORK)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны human_approval с контрактом снимка, ответственный и аудитория рецензентов с подходящими ролями.",
+      "limitations": "Вердикты ревью в этой модели — approve и rework; отдельный Reject относится, например, к публикации.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-RESULT",
+      "kind": "confirmed",
+      "statement": "Успешный маршрут через Terminal передаётся публикации. Конечный status зависит от политики, SCM и результата каждого репозитория. При PR возможен AWAITING_MERGE.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunGateOrchestrationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunGateOrchestrationService.java:139 (public boolean completeTerminalNode)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/RunPublishMode.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/RunPublishMode.java:8 (DIRECT_PUSH)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java:199 (run.setStatus(RunStatus.AWAITING_MERGE))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java:340 (run.setStatus(RunStatus.COMPLETED))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверять итог активного запуска и per-repo результаты.",
+      "limitations": "Достижение Terminal, отправка ветки, создание PR и merge имеют отдельные признаки.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-BENCH",
+      "kind": "confirmed",
+      "statement": "Определение Benchmark хранит конфигурацию и корзину. Перед стартом проверяются source Runs, опубликованный reference Flow, совместимость challenger и настройки Final Judge.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDefinitionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDefinitionService.java:40 (public View create)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java:103 (public Basket addCase)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java:94 (public void validateDraft)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java:118 (public RunView launch)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны корзина с исходным выполнением, доступные репозитории, модель судьи и ресурсы оценки.",
+      "limitations": "Сравниваются выбранные исторические примеры. Качество на других задачах из этого не следует.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-JUDGE",
+      "kind": "confirmed",
+      "statement": "Диспетчер обрабатывает кандидата и собирает evidence. Judge выполняет отдельный ACP-ход и проверяет JSON результата по схеме. Отчёт сопоставляет результаты с решением пользователя.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDispatcher.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDispatcher.java:69 (public void tick)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java:194 (AcpTurnResult turn = acp.executeNodeTurn)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java:200 (List<String> errors = validate)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportService.java:156 (public void compareIfChanged)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDefinitionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkDefinitionService.java:34 (public record RunVerdict)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Нужны завершённый кандидат, доступ к evidence, настроенный Judge и допустимая schema.",
+      "limitations": "COMPLETED у benchmark run означает окончание обработки кейсов; валидность и рекомендации смотрят отдельно.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SCHEDULE",
+      "kind": "confirmed",
+      "statement": "Периодический dispatcher выбирает due schedules, рассчитывает окно, учитывает пересечение и создаёт Run; worker ставится после commit.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleDispatchJob.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleDispatchJob.java:43 (public synchronized void dispatchDueSchedules)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java:258 (public RunScheduleEntity dispatchDueSchedule)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunScheduleService.java:355 (dispatchRunAfterCommit(run.getId()))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/RunScheduleOverlapStrategy.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/RunScheduleOverlapStrategy.java:7 (QUEUE_ONE)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/test/java/ru/hgd/sdlc/runtime/RunScheduleRuntimeIntegrationTest.java",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/runtime/RunScheduleRuntimeIntegrationTest.java:58 (void startAnywayCanOverlapWhenGlobalPolicyAllowsIt)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "ACTIVE, cron/timezone, опубликованный Flow и заданные параметры проекта.",
+      "limitations": "Политика START_ANYWAY не отменяет глобальное ограничение параллелизма. Прочитан код теста.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SCM",
+      "kind": "confirmed",
+      "statement": "SCM router выбирает адаптер по provider, publication pipeline выполняет операции каталога. Для external gate существуют адаптеры Jenkins/GitLab. Внешний ответ разрешает ожидающий узел.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/ScmApiClientRouter.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/ScmApiClientRouter.java:78 (public PrResult createOrFindPullRequest)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationPipeline.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/PublicationPipeline.java:23 (class PublicationPipeline)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/externalgate/gitlab/GitLabExternalGateProvider.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/externalgate/gitlab/GitLabExternalGateProvider.java:32 (class GitLabExternalGateProvider)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/externalgate/jenkins/JenkinsExternalGateProvider.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/externalgate/jenkins/JenkinsExternalGateProvider.java:31 (class JenkinsExternalGateProvider)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/externalgate/service/ExternalGateResolutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/externalgate/service/ExternalGateResolutionService.java:54 (class ExternalGateResolutionService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Требуются настроенные адреса, полномочия и параметры интеграции.",
+      "limitations": "Успех внешней сборки, доставки или слияния сверяется в конкретной внешней системе.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-API",
+      "kind": "confirmed",
+      "statement": "Периметр различает local session, OIDC и external API key. Дополнительные policy проверяют команду и операцию. Доставка outbound hook и приём external gate callback реализованы отдельно.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/bootstrap/SecurityConfig.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/bootstrap/SecurityConfig.java:51 (public SecurityFilterChain securityFilterChain)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java:275 (public GateInstanceEntity requireGateRespond)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/external/ExternalRuntimeController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/external/ExternalRuntimeController.java:33 (class ExternalRuntimeController)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/webhook/service/HookDispatchService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/webhook/service/HookDispatchService.java:30 (class HookDispatchService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/externalgate/ExternalGateCallbackController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/externalgate/ExternalGateCallbackController.java:21 (class ExternalGateCallbackController)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Учитывать выбранный auth mode, назначение credential и контекст проекта.",
+      "limitations": "Проверка кода не является аудитом безопасности среды установки.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SIGNALS",
+      "kind": "confirmed",
+      "statement": "API предоставляет audit, node logs, diff, файлы и системные метрики. Run/NodeExecution хранят tokenUsageJson; сбор зависит от полученных runtime сигналов.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java:880 (public RunFileDiffResponse runCodeDiff)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java:774 (public List<AuditEventResponse> listAudit)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/rest/runtime/RuntimeController.java:813 (public NodeLogResponse getNodeLog)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/TokenUsageCaptureService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/TokenUsageCaptureService.java:22 (class TokenUsageCaptureService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/analytics/TeamAnalyticsService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/analytics/TeamAnalyticsService.java:39 (class TeamAnalyticsService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Найти связанные runId/nodeExecutionId и временной интервал.",
+      "limitations": "Не выводить экономический эффект из счётчиков или одной попытки.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SINGLE",
+      "kind": "confirmed",
+      "statement": "Критические операции над Run используют ReentrantLock в памяти одной JVM. Upstream фиксирует ограничение общего workspace для нескольких backend-процессов.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkflowLockService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkflowLockService.java:22 (class RunWorkflowLockService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/problems/run-workflow-lock-single-jvm.md",
+          "locator": "docs/problems/run-workflow-lock-single-jvm.md:5 (## Условие)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Различать параллельность разных запусков и распределённое владение одним Run.",
+      "limitations": "Кластерная корректность не доказывается работой одного учебного экземпляра.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-ISOLATION",
+      "kind": "concept",
+      "statement": "Запуск процесса Command и запуск ACP bridge реализованы через ProcessBuilder. Workspace выделяется на Run. Из этих механизмов нельзя заключить наличие отдельной OS-песочницы для каждого запуска.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/shared/DefaultProcessExecutionAdapter.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/shared/DefaultProcessExecutionAdapter.java:42 (new ProcessBuilder)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpProcessLauncher.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/adapters/plugin/agent/acp/AcpProcessLauncher.java:72 (new ProcessBuilder)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkspaceBootstrap.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkspaceBootstrap.java:80 (public void ensureWorkspacePrepared)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверка границы процесса на уровне кода инициирования и подготовки workspace.",
+      "limitations": "Для заявлений об изоляции сети и файлов требуется конфигурация развертывания и провайдера.",
+      "confidence": "средняя"
+    },
+    {
+      "id": "A-LIMITS",
+      "kind": "confirmed",
+      "statement": "В технических проблемах upstream указаны риск потери ссылки ACP-сессии при аварии и проблема подтверждения завершения фонового сабагента.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/problems/acp-session-id-after-process-crash.md",
+          "locator": "docs/problems/acp-session-id-after-process-crash.md:3 (**Состояние)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/problems/acp-subagent-completion.md",
+          "locator": "docs/problems/acp-subagent-completion.md:3 (**Состояние)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/AiNodeExecutionService.java:608 (if (sharedBudget))",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Относить сообщение к версии bridge и к конкретной ветке сохранения session ID.",
+      "limitations": "Это документированные риски. В исследовании авария и фоновый субагент не воспроизводились.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-LOCAL",
+      "kind": "confirmed",
+      "statement": "Справочник называет local legacy-режимом старых запусков; новый Debug Run в prepareRun принудительно получает LOCAL.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/reference/run-lifecycle.md",
+          "locator": "docs/user-guide/reference/run-lifecycle.md:61 (legacy-режим старых Run)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:214 (RunPublishMode publishMode = debugMode)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сравнивать контекст запуска debugger с обычной формой запуска.",
+      "limitations": "Это расхождение в широте формулировки; список режимов обычного UI требует отдельной проверки.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SCREENS",
+      "kind": "confirmed",
+      "statement": "App routes задаёт адреса проектов, каталога, гейтов, консоли, расписания и Benchmark, включая часть устаревших redirect.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx",
+          "locator": "frontend/src/app/routes.tsx:114 (path=\"projects\")",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx",
+          "locator": "frontend/src/app/routes.tsx:249 (path=\"gate-input\")",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/frontend/src/app/routes.tsx",
+          "locator": "frontend/src/app/routes.tsx:316 (path=\"benchmark/runs/:runId/cases/:caseId\")",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Маршруты являются локаторами реализации; для надписи требуется наблюдение UI.",
+      "limitations": "Доступность зависит от роли, данных, маршрутизации и состояния.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-RUNSTATES",
+      "kind": "confirmed",
+      "statement": "RunStatus отделяет ожидание гейта, внешней системы, очереди и публикации от терминальных состояний. Код фиксирует переходы и восстановление внутри конкретных состояний.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/RunStatus.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/RunStatus.java:35 (TERMINAL_STATUSES)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:226 (public boolean markRunResumed)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/RunStateTxService.java:1369 (public RunEntity markRunStartCrashed)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/externalgate/service/ExternalGateTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/externalgate/service/ExternalGateTxService.java:110 (RunStatus.WAITING_EXTERNAL_GATE)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/PublishPipelineTxService.java:221 (RunStatus.PUBLISH_FAILED)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "При чтении схемы Run брать фактическое состояние и причину из аудита этого запуска.",
+      "limitations": "Схема выделяет подтверждённые пути и не претендует на любой возможный переход enum.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-RETRY",
+      "kind": "confirmed",
+      "statement": "Обработка исключения шага учитывает retryable error и политику попыток; при проблеме запуска workspace допускает start-crashed. Для отдельных Debug Run существует продолжение с checkpoint.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunStepService.java:291 (private boolean scheduleAutoRetryIfEligible)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/RunLifecycleService.java:779 (public RunEntity recoverCrashedRun)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/service/DebugContinuationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/service/DebugContinuationService.java:27 (class DebugContinuationService)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/docs/user-guide/reference/run-lifecycle.md",
+          "locator": "docs/user-guide/reference/run-lifecycle.md:46 (## Условия продолжения Debug run)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "DOCUMENTATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверять режим, исходный статус, checkpoint и доступность workspace.",
+      "limitations": "Внешние эффекты после Git-restore могут сохраниться.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-ENTITY",
+      "kind": "confirmed",
+      "statement": "Gate соотносится с Run и попыткой. Ревью хранит цикл, слот, комментарий и ответ. В benchmark сервисы обращаются к отдельным SQL-таблицам для корзины, кейсов, прогонов и evaluation.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateInstanceEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateInstanceEntity.java:25 (private UUID nodeExecutionId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/NodeExecutionEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/NodeExecutionEntity.java:22 (private UUID runId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewSlotEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewSlotEntity.java:23 (private UUID reviewCycleId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewCycleEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewCycleEntity.java:22 (private UUID gateId;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewCommentEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewCommentEntity.java:16 (class GateReviewCommentEntity)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewReplyEntity.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/execution/GateReviewReplyEntity.java:15 (class GateReviewReplyEntity)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeService.java:152 (INSERT INTO benchmark_evaluations)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkBasketService.java:59 (public record BasketCase)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunService.java:88 (public record CaseView)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сопоставить id между сущностями, в runtime отдельно учитывать номер попытки.",
+      "limitations": "Связи на концептуальной схеме не обозначают автоматически SQL foreign key.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-RULES",
+      "kind": "confirmed",
+      "statement": "Project хранит rulesBootstrapMarkdown, RunWorkspaceBootstrap подготавливает правила в workspace.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/domain/project/Project.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/domain/project/Project.java:30 (private String rulesBootstrapMarkdown;)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkspaceBootstrap.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/support/RunWorkspaceBootstrap.java:237 (private void materializeBootstrapRules)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверить настройки проекта и подготовленное рабочее дерево.",
+      "limitations": "Текст правил не доказывает их исполнения.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-SCMCLIENTS",
+      "kind": "confirmed",
+      "statement": "В реализации существуют SCM-клиенты GitVerse, GitHub, GitLab, Bitbucket и Bitbucket Cloud.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/GitVerseScmApiClient.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/GitVerseScmApiClient.java:30 (class GitVerseScmApiClient)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/GithubScmApiClient.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/GithubScmApiClient.java:30 (class GithubScmApiClient)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/GitlabScmApiClient.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/GitlabScmApiClient.java:30 (class GitlabScmApiClient)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/BitbucketScmApiClient.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/BitbucketScmApiClient.java:29 (class BitbucketScmApiClient)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/publication/BitbucketCloudScmApiClient.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/publication/BitbucketCloudScmApiClient.java:31 (class BitbucketCloudScmApiClient)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сопоставить provider и поддерживаемую операцию с настройкой проекта.",
+      "limitations": "Набор классов не доказывает подключение удалённого аккаунта.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-ROLEPOLICY",
+      "kind": "confirmed",
+      "statement": "Users manage и глобальное редактирование MCP требуют ADMIN, редактирование каталога разрешено операторам платформы. Кандидатов для review находят по активным участникам команды проекта и роли.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java:48 (public void requireUsersManage)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java:67 (public void requireMcpSettingsEdit)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/authz/AuthorizationService.java:76 (public void requireCatalogEdit)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        },
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/execution/support/GateReviewRoleCandidates.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/execution/support/GateReviewRoleCandidates.java:27 (findByTeamIdAndEnabledTrueOrderByCreatedAtAsc)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Сопоставить globalRole, teamRole, teamId, разрешение на действие и состояние gate.",
+      "limitations": "Название роли ревьюера в снимке само по себе не доказывает действия от имени пользователя.",
+      "confidence": "высокая в пределах указанного метода"
+    },
+    {
+      "id": "A-GROUP",
+      "kind": "confirmed",
+      "statement": "Валидатор групп Flow запрещает ветку или границу внутри определённых групп и проверяет порядок связанных узлов.",
+      "evidence": [
+        {
+          "source": "https://gitverse.ru/sber/hgsdlc/content/5cd4e4b71352e9130b787f0d4223e5751fa189e1/backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowGroupValidator.java",
+          "locator": "backend/src/main/java/ru/hgd/sdlc/application/catalog/workflow/FlowGroupValidator.java:80 (branch or boundary in the middle of the group)",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "conditions": "Проверять состав groups в контексте фактических переходов нод.",
+      "limitations": "Группа в редакторе сама по себе не устанавливает отдельный дочерний workflow.",
+      "confidence": "высокая в пределах указанного метода"
+    }
+  ]
+}

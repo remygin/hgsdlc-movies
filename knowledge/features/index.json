@@ -1,0 +1,2040 @@
+{
+  "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+  "version": "2.4.0",
+  "evidence": "sources.json",
+  "features": [
+    {
+      "id": "F-ADMIN-LOGIN",
+      "title": "Вход и текущий профиль",
+      "domain": "administration",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ADMIN-LOGIN"
+      ],
+      "routes": [
+        "/login"
+      ],
+      "api": [
+        "POST /api/auth/login",
+        "GET /api/auth/me",
+        "POST /api/auth/logout"
+      ],
+      "card": "administration.md#f-admin-login",
+      "verification_scope": "Вход локального учебного администратора и открытие авторизованного обзора. Выход и истечение сессии отдельно не проверялись.",
+      "verification_claim_ids": [
+        "T-LOGIN"
+      ],
+      "screen_ids": [
+        "S-LOGIN"
+      ],
+      "journey_ids": [
+        "J-01"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-OIDC",
+      "title": "Вход с внешним провайдером",
+      "domain": "administration",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-ADMIN-OIDC"
+      ],
+      "routes": [
+        "/login",
+        "/login/callback"
+      ],
+      "api": [
+        "GET /api/auth/config"
+      ],
+      "card": "administration.md#f-admin-oidc",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-LOGIN",
+        "S-LOGIN-CALLBACK"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-USERS",
+      "title": "Учебные пользователи и права",
+      "domain": "administration",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ADMIN-USERS"
+      ],
+      "routes": [
+        "/users"
+      ],
+      "api": [
+        "POST /api/admin/users",
+        "GET /api/admin/users",
+        "GET /api/auth/role-catalog"
+      ],
+      "card": "administration.md#f-admin-users",
+      "verification_scope": "Созданы учебные пользователи с командными ролями и проверена видимость проекта для двух команд. Смена пароля и удаление не входили в опыт.",
+      "verification_claim_ids": [
+        "T-ADMIN-TEAM-AND-USERS-6",
+        "T-DEVELOPER-TEAM-JOURNEY-12"
+      ],
+      "screen_ids": [
+        "S-USERS"
+      ],
+      "journey_ids": [
+        "J-03"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-TEAMS",
+      "title": "Команды",
+      "domain": "administration",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ADMIN-TEAMS"
+      ],
+      "routes": [
+        "/users"
+      ],
+      "api": [
+        "POST /api/admin/teams",
+        "PATCH /api/admin/teams/{teamId}",
+        "GET /api/admin/teams",
+        "GET /api/teams"
+      ],
+      "card": "administration.md#f-admin-teams",
+      "verification_scope": "На изолированной базе администратор создал команды и привязал пользователей. Проекты и запуски проверены из разных команд.",
+      "verification_claim_ids": [
+        "T-ADMIN-TEAM-AND-USERS-6",
+        "T-DEVELOPER-TEAM-JOURNEY-12"
+      ],
+      "screen_ids": [
+        "S-USERS"
+      ],
+      "journey_ids": [
+        "J-03"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-PROJECT"
+      ]
+    },
+    {
+      "id": "F-ADMIN-HEALTH",
+      "title": "Состояние и версия сервера",
+      "domain": "administration",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ADMIN-HEALTH"
+      ],
+      "routes": [],
+      "api": [
+        "GET /api/health",
+        "GET /api/system/version"
+      ],
+      "card": "administration.md#f-admin-health",
+      "verification_scope": "Штатная проверка health и защищённой версии работающего JAR на SHA из lock.",
+      "verification_claim_ids": [
+        "R-VERSION"
+      ],
+      "screen_ids": [],
+      "journey_ids": [
+        "J-02"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-SETTINGS",
+      "title": "Параметры исполнения и каталога",
+      "domain": "administration",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ADMIN-SETTINGS"
+      ],
+      "routes": [
+        "/settings"
+      ],
+      "api": [
+        "GET /api/settings/runtime",
+        "PUT /api/settings/runtime",
+        "PUT /api/settings/catalog",
+        "PUT /api/settings/catalog/repair"
+      ],
+      "card": "administration.md#f-admin-settings",
+      "verification_scope": "Настроен изолированный локальный Git-каталог. Два запуска repair импортировали по одному экземпляру Flow, Skill и Subagent, со статусом published. Операции с удалённым SCM не проверялись.",
+      "verification_claim_ids": [
+        "T-CATALOG-LOCAL-SNAPSHOT-30"
+      ],
+      "screen_ids": [
+        "S-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-02"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-MONITOR",
+      "title": "Диагностика сервера",
+      "domain": "administration",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-ADMIN-MONITOR"
+      ],
+      "routes": [
+        "/settings"
+      ],
+      "api": [
+        "GET /api/runtime/server-state/metrics",
+        "GET /api/runtime/acp/processes",
+        "GET /api/runtime/workspace-cleanup",
+        "GET /api/app-logs/stream"
+      ],
+      "card": "administration.md#f-admin-monitor",
+      "verification_scope": "На экране настроек видны лимит живых ACP-процессов и текущий счётчик. Нагрузочный тест и проверка потока app-логов не проводились.",
+      "verification_claim_ids": [
+        "UIO-SETTINGS"
+      ],
+      "screen_ids": [
+        "S-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-CLI",
+      "title": "Установка и управление процессом",
+      "domain": "administration",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-ADMIN-CLI"
+      ],
+      "routes": [],
+      "api": [],
+      "card": "administration.md#f-admin-cli",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [],
+      "journey_ids": [
+        "J-02"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-PROJECT-CREATE",
+      "title": "Создание и жизненный цикл проекта",
+      "domain": "projects",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-PROJECT-CREATE"
+      ],
+      "routes": [
+        "/projects"
+      ],
+      "api": [
+        "POST /api/projects",
+        "GET /api/projects/{projectId}",
+        "POST /api/projects/{projectId}/archive",
+        "POST /api/projects/{projectId}/restore"
+      ],
+      "card": "projects.md#f-project-create",
+      "verification_scope": "Проект создан из адреса учебного репозитория, повторно найден в каталоге и API. Тестовый Run дошёл до первого гейта. Архивирование, восстановление и удаление не проверены.",
+      "verification_claim_ids": [
+        "T-ADMIN-PROJECT-FROM-KEY-5"
+      ],
+      "screen_ids": [
+        "S-PROJECTS"
+      ],
+      "journey_ids": [
+        "J-03"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-PROJECT"
+      ]
+    },
+    {
+      "id": "F-PROJECT-REPOS",
+      "title": "Несколько репозиториев и псевдонимы",
+      "domain": "projects",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-PROJECT-REPOS"
+      ],
+      "routes": [
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "PATCH /api/projects/{projectId}",
+        "GET /api/projects/{projectId}"
+      ],
+      "card": "projects.md#f-project-repos",
+      "verification_scope": "Проект получил вторую привязку через PATCH. Учебный Run клонировал два локальных репозитория с отдельными алиасами и base HEAD.",
+      "verification_claim_ids": [
+        "T-PROJECT-REPOSITORIES-PATCH-4",
+        "T-MULTI-REPO-CHECKOUT-4"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-03",
+        "J-21"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-PROJECT"
+      ]
+    },
+    {
+      "id": "F-PROJECT-RULES",
+      "title": "Инструкции проекта",
+      "domain": "projects",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-PROJECT-RULES"
+      ],
+      "routes": [
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "GET /api/projects/{projectId}/rules",
+        "GET /api/projects/{projectId}/rules/templates/{provider}",
+        "PATCH /api/projects/{projectId}/rules"
+      ],
+      "card": "projects.md#f-project-rules",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-RULES",
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-PROJECT-COMMIT",
+      "title": "Авторство коммита и шаблоны публикации",
+      "domain": "projects",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-PROJECT-COMMIT"
+      ],
+      "routes": [
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "GET /api/projects/{projectId}/commit-settings",
+        "PATCH /api/projects/{projectId}/commit-settings",
+        "GET /api/projects/{projectId}/publication-templates",
+        "PUT /api/projects/{projectId}/publication-templates"
+      ],
+      "card": "projects.md#f-project-commit",
+      "verification_scope": "У учебного проекта открыты «Коммиты и авторство». Видны вкладки шаблонов и авторства, поля сообщения коммита, заголовка и описания PR. Их изменение и публикация в SCM не проверялись.",
+      "verification_claim_ids": [
+        "UID-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-PROJECT-PROFILE",
+      "title": "Профили запуска и интерфейс владельца продукта",
+      "domain": "projects",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-PROJECT-PROFILE"
+      ],
+      "routes": [
+        "/projects/:projectId/settings",
+        "/product-pipeline"
+      ],
+      "api": [
+        "PUT /api/projects/{projectId}/launch-profiles",
+        "PUT /api/projects/{projectId}/launch-profiles/{profileId}/product-owner-access",
+        "POST /api/projects/{projectId}/launch-profiles/{profileId}/runs",
+        "GET /api/launch-profiles/search",
+        "GET /api/product-pipeline/flows"
+      ],
+      "card": "projects.md#f-project-profile",
+      "verification_scope": "Владелец продукта запустил задачу через общий Launch Profile. Проверены скрытый и доступный профили и отказ в недопустимом запуске.",
+      "verification_claim_ids": [
+        "T-PRODUCT-OWNER-PROFILE-JOURNEY-13"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-PRODUCT-PIPELINE"
+      ],
+      "journey_ids": [
+        "J-19"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-FLOW-CREATE",
+      "title": "Конструктор и черновик Flow",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-CREATE"
+      ],
+      "routes": [
+        "/flows/create",
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate",
+        "POST /api/flows/{flowId}/save",
+        "GET /api/flows/{flowId}/versions/{version}"
+      ],
+      "card": "workflows.md#f-flow-create",
+      "verification_scope": "Конфигуратор собрал Flow в графическом редакторе и сохранил черновик. После публикации создал и сохранил следующую черновую версию.",
+      "verification_claim_ids": [
+        "T-FLOW-AUTHORING-UI-6"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID",
+        "S-FLOW-EDITOR"
+      ],
+      "journey_ids": [
+        "J-05"
+      ],
+      "use_case_ids": [
+        "U-BUG",
+        "U-MIG"
+      ],
+      "learning_ids": [
+        "L-FLOW",
+        "L-SDD"
+      ]
+    },
+    {
+      "id": "F-FLOW-PUBLISH",
+      "title": "Согласование и публикация версии",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-PUBLISH"
+      ],
+      "routes": [
+        "/flows/:flowId",
+        "/requests"
+      ],
+      "api": [
+        "POST /api/flows/{flowId}/save",
+        "GET /api/flows/{flowId}/versions",
+        "POST /api/publications/flows/{flowId}/versions/{version}/approve",
+        "GET /api/publications/requests",
+        "GET /api/publications/requests/{requestId}/jobs"
+      ],
+      "card": "workflows.md#f-flow-publish",
+      "verification_scope": "Командная версия опубликована кнопкой в UI. Тест отдельно запросил API версий и нашёл published. Полный цикл внешней публикационной заявки не выполнялся.",
+      "verification_claim_ids": [
+        "T-FLOW-AUTHORING-UI-6"
+      ],
+      "screen_ids": [
+        "S-FLOWS-FLOWID",
+        "S-REQUESTS",
+        "S-PUBLICATION-QUEUE"
+      ],
+      "journey_ids": [
+        "J-05"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-FLOW"
+      ]
+    },
+    {
+      "id": "F-FLOW-CATALOG",
+      "title": "Поиск версий и вывод из использования",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-CATALOG"
+      ],
+      "routes": [
+        "/flows"
+      ],
+      "api": [
+        "GET /api/flows/query",
+        "GET /api/flows/{flowId}/versions",
+        "DELETE /api/flows/{flowId}/versions/{version}/draft",
+        "POST /api/flows/{flowId}/deprecate"
+      ],
+      "card": "workflows.md#f-flow-catalog",
+      "verification_scope": "Запрос по имени после повторной загрузки локального снимка вернул один опубликованный Flow нужного имени. Удаление и deprecate не проверены.",
+      "verification_claim_ids": [
+        "T-CATALOG-LOCAL-SNAPSHOT-30"
+      ],
+      "screen_ids": [
+        "S-FLOWS"
+      ],
+      "journey_ids": [
+        "J-04"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-FLOW-NODES",
+      "title": "Типы шагов и группы графа",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-FLOW-NODES"
+      ],
+      "routes": [
+        "/flows/create",
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate"
+      ],
+      "card": "workflows.md#f-flow-nodes",
+      "verification_scope": "На непустом учебном графе прочитаны типы command, human_input, human_approval, AI и terminal с именами переходов. В форме создания видны библиотека и выбор стартового и аварийного узлов. Все шесть типов и валидация групп одним пользовательским путём не проверены.",
+      "verification_claim_ids": [
+        "UIO-FLOWS-CREATE",
+        "UID-FLOWS-FLOWID"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [
+        "J-05"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-FLOW-ROUTE",
+      "title": "Динамический выбор перехода",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-ROUTE"
+      ],
+      "routes": [
+        "/flows/create",
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate",
+        "GET /api/runs/{runId}/nodes"
+      ],
+      "card": "workflows.md#f-flow-route",
+      "verification_scope": "Исполнена маршрутизация по ответу тестового адаптера с возвратом и достижением лимита цикла. Выбор ветви живой моделью не проверен.",
+      "verification_claim_ids": [
+        "T-ROUTE-RETURN",
+        "T-ROUTE-LIMIT"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [
+        "J-12"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-DIAG"
+      ]
+    },
+    {
+      "id": "F-FLOW-RETRY",
+      "title": "Ошибка узла, повтор и ограничение цикла",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-RETRY"
+      ],
+      "routes": [
+        "/flows/create",
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate",
+        "GET /api/runs/{runId}/nodes",
+        "POST /api/runs/{runId}/retry"
+      ],
+      "card": "workflows.md#f-flow-retry",
+      "verification_scope": "Исполнены тесты политики повторной попытки и граничного числа возвратов. Это случаи изолированного движка на данном SHA.",
+      "verification_claim_ids": [
+        "T-NODE-RETRY",
+        "T-ROUTE-LIMIT"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [
+        "J-12",
+        "J-13"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-FLOW-DEBUG",
+      "title": "Отладка и продолжение из запуска",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-FLOW-DEBUG"
+      ],
+      "routes": [
+        "/flow-debug"
+      ],
+      "api": [
+        "GET /api/runs/debug",
+        "GET /api/runs/{runId}/debug-continuation/options",
+        "POST /api/runs/{runId}/debug-continuations"
+      ],
+      "card": "workflows.md#f-flow-debug",
+      "verification_scope": "Черновик прошёл input и approval. Отладка предложила публикацию. Проверено продолжение из AI checkpoint с изменённой инструкцией на тестовом агенте.",
+      "verification_claim_ids": [
+        "T-FLOW-DEBUG-JOURNEY-9",
+        "T-FLOW-DEBUG-CONTINUATION-29"
+      ],
+      "screen_ids": [
+        "S-FLOW-DEBUG"
+      ],
+      "journey_ids": [
+        "J-18"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-CONTEXT-SKILL",
+      "title": "Версионированный Skill",
+      "domain": "context",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-CONTEXT-SKILL"
+      ],
+      "routes": [
+        "/skills",
+        "/skills/create",
+        "/skills/:skillId"
+      ],
+      "api": [
+        "GET /api/skills/query",
+        "GET /api/skills/{skillId}/versions/{version}",
+        "GET /api/skills/{skillId}/versions/{version}/files",
+        "POST /api/skills/{skillId}/versions/{version}/files/content",
+        "POST /api/skills/{skillId}/save",
+        "GET /api/skill-templates/{provider}"
+      ],
+      "card": "context.md#f-context-skill",
+      "verification_scope": "Командный Skill создан и опубликован через UI. При импорте каталога подтверждены версия и ссылка в аудите запуска тестового агента.",
+      "verification_claim_ids": [
+        "T-SKILL-CREATE-6",
+        "T-CATALOG-LOCAL-SNAPSHOT-30"
+      ],
+      "screen_ids": [
+        "S-SKILLS",
+        "S-SKILLS-CREATE",
+        "S-SKILLS-SKILLID",
+        "S-SKILL-EDITOR"
+      ],
+      "journey_ids": [
+        "J-04"
+      ],
+      "use_case_ids": [
+        "U-REQ"
+      ],
+      "learning_ids": [
+        "L-CONTEXT"
+      ]
+    },
+    {
+      "id": "F-CONTEXT-SUBAGENT",
+      "title": "Версия конфигурации субагента",
+      "domain": "context",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-CONTEXT-SUBAGENT"
+      ],
+      "routes": [
+        "/subagents",
+        "/subagents/create",
+        "/subagents/:subagentId"
+      ],
+      "api": [
+        "GET /api/subagents/query",
+        "GET /api/subagents/{subagentId}/versions/{version}",
+        "POST /api/subagents/{subagentId}/save",
+        "POST /api/subagents/{subagentId}/versions/{version}/approve"
+      ],
+      "card": "context.md#f-context-subagent",
+      "verification_scope": "Черновик создан в редакторе, опубликован и прочитан DEV. Ссылка на версию обнаружена в аудите тестового Run. Реальный вызов субагента не проверен.",
+      "verification_claim_ids": [
+        "T-CATALOG-LIFECYCLE-7",
+        "T-CATALOG-LOCAL-SNAPSHOT-30"
+      ],
+      "screen_ids": [
+        "S-SUBAGENTS",
+        "S-SUBAGENTS-CREATE",
+        "S-SUBAGENTS-SUBAGENTID",
+        "S-SUBAGENT-EDITOR"
+      ],
+      "journey_ids": [
+        "J-04"
+      ],
+      "use_case_ids": [
+        "U-SEC"
+      ],
+      "learning_ids": []
+    },
+    {
+      "id": "F-CONTEXT-NODE",
+      "title": "Контекст отдельного узла",
+      "domain": "context",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-CONTEXT-NODE"
+      ],
+      "routes": [
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate",
+        "POST /api/runs/model-preflight"
+      ],
+      "card": "context.md#f-context-node",
+      "verification_scope": "Flow со skill_refs и subagent_refs запущен через тестовый адаптер. Аудит содержит ссылки на конкретные версии. Отдельно проверена привязка проектного MCP через preflight.",
+      "verification_claim_ids": [
+        "T-CATALOG-LOCAL-SNAPSHOT-30",
+        "T-DEVELOPER-TEAM-JOURNEY-12"
+      ],
+      "screen_ids": [
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [
+        "J-04"
+      ],
+      "use_case_ids": [
+        "U-SA",
+        "U-TEST"
+      ],
+      "learning_ids": [
+        "L-CONTEXT"
+      ]
+    },
+    {
+      "id": "F-CONTEXT-MCP",
+      "title": "Глобальные и проектные серверы MCP",
+      "domain": "context",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-CONTEXT-MCP"
+      ],
+      "routes": [
+        "/settings",
+        "/projects/:projectId/settings",
+        "/run-launch"
+      ],
+      "api": [
+        "GET /api/settings/mcp-servers",
+        "GET /api/projects/{projectId}/mcp-servers",
+        "POST /api/runs/mcp-preflight"
+      ],
+      "card": "context.md#f-context-mcp",
+      "verification_scope": "DEV зарегистрировал проектный MCP-сервер и получил успешный preflight для ноды. При отдельном прогоне проверен preview конфигурации, а из тестового клиента выполнен вызов локального get_ticket. Приоритет одноимённых проектных и глобальных записей в этом опыте не проверялся.",
+      "verification_claim_ids": [
+        "T-DEVELOPER-TEAM-JOURNEY-12",
+        "T-DEVELOPER-INTEGRATIONS-JOURNEY-39"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-RUN-LAUNCH",
+        "S-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-03"
+      ],
+      "use_case_ids": [
+        "U-OPS"
+      ],
+      "learning_ids": [
+        "L-CONTEXT"
+      ]
+    },
+    {
+      "id": "F-CONTEXT-RUNTIME",
+      "title": "Данные предыдущих шагов и окружения",
+      "domain": "context",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-CONTEXT-RUNTIME"
+      ],
+      "routes": [
+        "/flows/:flowId"
+      ],
+      "api": [
+        "GET /api/runs/{runId}/nodes",
+        "GET /api/runs/{runId}/launch-params"
+      ],
+      "card": "context.md#f-context-runtime",
+      "verification_scope": "Значение поля env введено в Run Launch, найдено в сохранённых параметрах и выходном файле команды. Поведение step при пустом summary установлено только по коду.",
+      "verification_claim_ids": [
+        "T-DEVELOPER-ENV-LAUNCH-6"
+      ],
+      "screen_ids": [
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-LAUNCH",
+      "title": "Запуск по сценарию",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-LAUNCH"
+      ],
+      "routes": [
+        "/run-launch"
+      ],
+      "api": [
+        "POST /api/runs",
+        "POST /api/projects/{projectId}/runs",
+        "GET /api/runs/{runId}/launch-params",
+        "POST /api/runs/model-preflight"
+      ],
+      "card": "execution.md#f-run-launch",
+      "verification_scope": "Отправлена задача и выбраны параметры учебного Run. Для пути с человеческими гейтами UI показал Completed. Отдельно сверено переданное env.",
+      "verification_claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7",
+        "T-DEVELOPER-ENV-LAUNCH-6"
+      ],
+      "screen_ids": [
+        "S-RUN-LAUNCH"
+      ],
+      "journey_ids": [
+        "J-06",
+        "J-16",
+        "J-19"
+      ],
+      "use_case_ids": [
+        "U-DEV"
+      ],
+      "learning_ids": [
+        "L-RUN"
+      ]
+    },
+    {
+      "id": "F-RUN-CONSOLE",
+      "title": "Консоль и история исполнения",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-CONSOLE"
+      ],
+      "routes": [
+        "/run-console",
+        "/audit-agent",
+        "/audit-runtime"
+      ],
+      "api": [
+        "GET /api/runs/{runId}",
+        "GET /api/runs/{runId}/nodes",
+        "GET /api/runs/{runId}/audit/query",
+        "GET /api/runs/{runId}/nodes/{nodeExecutionId}/log"
+      ],
+      "card": "execution.md#f-run-console",
+      "verification_scope": "В консоли существующего запуска обработаны гейты и проверен итоговый статус. Работу каждого фильтра лога и аудита этот тест не покрывает.",
+      "verification_claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7",
+        "T-FLOW-DEBUG-JOURNEY-9"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-AUDIT-RUNTIME",
+        "S-AUDIT-AGENT"
+      ],
+      "journey_ids": [
+        "J-06"
+      ],
+      "use_case_ids": [
+        "U-BUG",
+        "U-REF"
+      ],
+      "learning_ids": [
+        "L-RUN",
+        "L-DIAG",
+        "L-METRICS",
+        "L-EXTERNAL"
+      ]
+    },
+    {
+      "id": "F-RUN-CONTROL",
+      "title": "Продолжить, отменить, повторить или восстановить",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-CONTROL"
+      ],
+      "routes": [
+        "/run-console"
+      ],
+      "api": [
+        "POST /api/runs/{runId}/resume",
+        "POST /api/runs/{runId}/cancel",
+        "POST /api/runs/{runId}/retry",
+        "POST /api/runs/{runId}/recover"
+      ],
+      "card": "execution.md#f-run-control",
+      "verification_scope": "Запуск на гейте отменён. Проверены состояние cancelled и событие аудита. Восстановление после аварии отдельно не воспроизводилось.",
+      "verification_claim_ids": [
+        "T-RUN-LIFECYCLE-CANCEL-4"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "journey_ids": [
+        "J-18"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-COMMAND",
+      "title": "Шаг команды",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-COMMAND"
+      ],
+      "routes": [
+        "/run-console"
+      ],
+      "api": [
+        "GET /api/runs/{runId}/nodes",
+        "GET /api/runs/{runId}/nodes/{nodeExecutionId}/log"
+      ],
+      "card": "execution.md#f-run-command",
+      "verification_scope": "Штатная command-нода сохранила введённое через форму значение в учебный файл. Содержимое проверено чтением через API.",
+      "verification_claim_ids": [
+        "T-DEVELOPER-ENV-LAUNCH-6"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "journey_ids": [
+        "J-06"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-ARTIFACT",
+      "title": "Артефакты и контроль выходов узла",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-ARTIFACT"
+      ],
+      "routes": [
+        "/artifacts",
+        "/run-console"
+      ],
+      "api": [
+        "GET /api/runs/{runId}/artifacts",
+        "GET /api/runs/{runId}/artifacts/{artifactVersionId}/content",
+        "POST /api/flows/validate"
+      ],
+      "card": "execution.md#f-run-artifact",
+      "verification_scope": "Выход опросника зарегистрирован в Run, прочитан по ID версии и найден на экране Artifacts. Отрицательный случай отсутствующего required-выхода не проверялся этим опытом.",
+      "verification_claim_ids": [
+        "T-RUN-ARTIFACTS-5"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-ARTIFACTS"
+      ],
+      "journey_ids": [
+        "J-06",
+        "J-11",
+        "J-13"
+      ],
+      "use_case_ids": [
+        "U-SA",
+        "U-ARCH",
+        "U-TEST",
+        "U-DOC"
+      ],
+      "learning_ids": [
+        "L-RUN",
+        "L-DIAG"
+      ]
+    },
+    {
+      "id": "F-RUN-CODE",
+      "title": "Дерево кода, изменения и diff",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-CODE"
+      ],
+      "routes": [
+        "/run-console"
+      ],
+      "api": [
+        "GET /api/runs/{runId}/tree",
+        "GET /api/runs/{runId}/changes",
+        "GET /api/runs/{runId}/diff",
+        "GET /api/runs/{runId}/file",
+        "PUT /api/runs/{runId}/file"
+      ],
+      "card": "execution.md#f-run-code",
+      "verification_scope": "Файл найден через Changes многорепозиторного запуска. Чтение и редактирование с изменившимся content hash проверены на учебной рабочей копии.",
+      "verification_claim_ids": [
+        "T-MULTI-REPO-CHANGES-VIEW-7",
+        "T-RUN-CODE-EDITOR-4"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "journey_ids": [
+        "J-07",
+        "J-09",
+        "J-21"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-PUBLISH",
+      "title": "Итоговая публикация результата",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-PUBLISH"
+      ],
+      "routes": [
+        "/run-console"
+      ],
+      "api": [
+        "POST /api/runs/{runId}/publish/retry",
+        "GET /api/runs/{runId}/pr-states",
+        "GET /api/settings/publish-modes"
+      ],
+      "card": "execution.md#f-run-publish",
+      "verification_scope": "Fixture запускает Run в режиме local и проверяет completed. Создание удалённой ветки, direct push, PR или merge не проверены.",
+      "verification_claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-SNAPSHOT",
+      "title": "Сохранение результата сбоя",
+      "domain": "execution",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-RUN-SNAPSHOT"
+      ],
+      "routes": [
+        "/run-console"
+      ],
+      "api": [
+        "POST /api/runs/{runId}/failure-snapshots",
+        "GET /api/runs/{runId}/failure-snapshots/latest",
+        "POST /api/runs/{runId}/failure-snapshots/{operationId}/retry-push"
+      ],
+      "card": "execution.md#f-run-snapshot",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-RUN-CONSOLE"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-GATE-INBOX",
+      "title": "Очередь гейтов и доступ",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-INBOX"
+      ],
+      "routes": [
+        "/gates-inbox"
+      ],
+      "api": [
+        "GET /api/gates/inbox",
+        "GET /api/runs/{runId}/gates/current",
+        "GET /api/runs/{runId}/gates"
+      ],
+      "card": "human-gates.md#f-gate-inbox",
+      "verification_scope": "PRODUCT_OWNER и администратор видели гейт, а TEAM_MEMBER без требуемой роли его не видел. Это сравнение одной заданной конфигурации.",
+      "verification_claim_ids": [
+        "T-GATE-RBAC-INBOX-5"
+      ],
+      "screen_ids": [
+        "S-GATES-INBOX"
+      ],
+      "journey_ids": [
+        "J-01",
+        "J-07",
+        "J-10",
+        "J-20"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-GATE-APPROVE",
+      "title": "Прямое согласование",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-APPROVE"
+      ],
+      "routes": [
+        "/gate-approval"
+      ],
+      "api": [
+        "POST /api/gates/{gateId}/approve",
+        "POST /api/runtime/gates/{gateId}/approve",
+        "GET /api/runs/{runId}/gates/current"
+      ],
+      "card": "human-gates.md#f-gate-approve",
+      "verification_scope": "Из консоли одобрен результат после human_input. API и UI подтвердили completed этого же запуска.",
+      "verification_claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL"
+      ],
+      "journey_ids": [
+        "J-07",
+        "J-08",
+        "J-10"
+      ],
+      "use_case_ids": [
+        "U-REQ",
+        "U-ARCH",
+        "U-DEV",
+        "U-MIG",
+        "U-REF",
+        "U-SEC"
+      ],
+      "learning_ids": [
+        "L-GATE",
+        "L-SDD"
+      ]
+    },
+    {
+      "id": "F-GATE-INPUT",
+      "title": "Ввод данных человеком",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-INPUT"
+      ],
+      "routes": [
+        "/gate-input"
+      ],
+      "api": [
+        "POST /api/gates/{gateId}/submit-input",
+        "GET /api/runtime/gates/{gateId}/permissions"
+      ],
+      "card": "human-gates.md#f-gate-input",
+      "verification_scope": "Данные учебного опросника отправлены через Submit, затем открыт human_approval. Отдельно сохранён и прочитан артефакт ответа.",
+      "verification_claim_ids": [
+        "T-FLOW-HAPPY-JOURNEY-7",
+        "T-RUN-ARTIFACTS-5"
+      ],
+      "screen_ids": [
+        "S-GATE-INPUT"
+      ],
+      "journey_ids": [
+        "J-11"
+      ],
+      "use_case_ids": [
+        "U-DISC"
+      ],
+      "learning_ids": [
+        "L-INPUT"
+      ]
+    },
+    {
+      "id": "F-GATE-REWORK",
+      "title": "Возврат на доработку",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-REWORK"
+      ],
+      "routes": [
+        "/gate-input",
+        "/gate-approval"
+      ],
+      "api": [
+        "POST /api/gates/{gateId}/request-rework",
+        "POST /api/runtime/gates/{gateId}/request-rework"
+      ],
+      "card": "human-gates.md#f-gate-rework",
+      "verification_scope": "Запрос доработки на approval вернул управление AI-узлу тестового адаптера, а повторный Approve завершил Run.",
+      "verification_claim_ids": [
+        "T-GATE-REWORK-4"
+      ],
+      "screen_ids": [
+        "S-GATE-INPUT",
+        "S-GATE-APPROVAL"
+      ],
+      "journey_ids": [
+        "J-08"
+      ],
+      "use_case_ids": [
+        "U-REVIEW",
+        "U-DOC"
+      ],
+      "learning_ids": [
+        "L-GATE",
+        "L-MULTI"
+      ]
+    },
+    {
+      "id": "F-GATE-TAKEOVER",
+      "title": "Ручная правка в браузере или IDE",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-TAKEOVER"
+      ],
+      "routes": [
+        "/gate-approval",
+        "/human-gate"
+      ],
+      "api": [
+        "POST /api/gates/{gateId}/takeover/start",
+        "POST /api/gates/{gateId}/takeover/continue",
+        "PUT /api/runs/{runId}/file"
+      ],
+      "card": "human-gates.md#f-gate-takeover",
+      "verification_scope": "Открыт браузерный режим takeover. В отдельном Run во время перехвата через API с base hash сохранён и повторно прочитан изменённый файл, после продолжения получен completed. Редактирование нажатием клавиш в браузере и обмен с IDE не проверялись.",
+      "verification_claim_ids": [
+        "T-GATE-TAKEOVER-7",
+        "T-EDIT"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL",
+        "S-HUMAN-GATE"
+      ],
+      "journey_ids": [
+        "J-09"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-GATE"
+      ]
+    },
+    {
+      "id": "F-GATE-MULTI",
+      "title": "Несколько ролевых ревьюеров",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-MULTI"
+      ],
+      "routes": [
+        "/gate-approval"
+      ],
+      "api": [
+        "POST /api/runtime/gates/{gateId}/start-review",
+        "POST /api/runtime/gates/{gateId}/review-decision",
+        "POST /api/runtime/gates/{gateId}/review-comments",
+        "POST /api/runtime/gates/{gateId}/review-comments/{commentId}/replies"
+      ],
+      "card": "human-gates.md#f-gate-multi",
+      "verification_scope": "DEV инициировал ревью с QA и SA. Проверены итог после совпадающих решений и возврат финального решения DEV после расхождения.",
+      "verification_claim_ids": [
+        "T-GATE-MULTIREVIEW-81",
+        "T-GATE-MULTIREVIEW-86"
+      ],
+      "screen_ids": [
+        "S-GATE-APPROVAL"
+      ],
+      "journey_ids": [
+        "J-10"
+      ],
+      "use_case_ids": [
+        "U-REVIEW"
+      ],
+      "learning_ids": [
+        "L-MULTI"
+      ]
+    },
+    {
+      "id": "F-GATE-CLARIFY",
+      "title": "Уточнение внутри AI-попытки",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-CLARIFY"
+      ],
+      "routes": [
+        "/gate-clarification"
+      ],
+      "api": [
+        "GET /api/gates/{gateId}/clarification",
+        "POST /api/gates/{gateId}/answer-clarification"
+      ],
+      "card": "human-gates.md#f-gate-clarify",
+      "verification_scope": "В тестовом AI-адаптере возникли два вопроса. Оба ответа сохранились в результате одной попытки, переход выполнен один раз.",
+      "verification_claim_ids": [
+        "T-AI-NODE-CLARIFICATION-31"
+      ],
+      "screen_ids": [
+        "S-GATE-CLARIFICATION"
+      ],
+      "journey_ids": [
+        "J-11"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-INPUT"
+      ]
+    },
+    {
+      "id": "F-GATE-CHAT",
+      "title": "Обсуждение текущего результата с ассистентом",
+      "domain": "human-gates",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-GATE-CHAT"
+      ],
+      "routes": [
+        "/run-console",
+        "/gate-approval",
+        "/human-gate"
+      ],
+      "api": [
+        "GET /api/gates/{gateId}/chat",
+        "GET /api/gates/{gateId}/chat/models",
+        "POST /api/gates/{gateId}/ask/stream"
+      ],
+      "card": "human-gates.md#f-gate-chat",
+      "verification_scope": "На approval-гейте открыта панель и выбран диалог Run. Тестовый адаптер дал непустой ответ на вопрос по гейту. В истории через API проверены тот же вопрос, ответ и gate ID. Реальная модель не вызывалась.",
+      "verification_claim_ids": [
+        "T-ASSISTANT-CHAT-29"
+      ],
+      "screen_ids": [
+        "S-RUN-CONSOLE",
+        "S-GATE-APPROVAL",
+        "S-HUMAN-GATE"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-INTEGRATION-AGENT",
+      "title": "Адаптеры Coding Agent",
+      "domain": "integrations",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-INTEGRATION-AGENT"
+      ],
+      "routes": [
+        "/settings",
+        "/run-launch"
+      ],
+      "api": [
+        "GET /api/settings/runtime/agent-command",
+        "GET /api/settings/coding-agent/models",
+        "POST /api/runs/model-preflight"
+      ],
+      "card": "integrations.md#f-integration-agent",
+      "verification_scope": "В редакторе есть обязательное поле выбора coding agent. Перечень поддерживаемых имён подтверждён кодом. В исследовании исполнение настоящего CLI или платной модели не проверялось.",
+      "verification_claim_ids": [
+        "UIO-FLOWS-CREATE"
+      ],
+      "screen_ids": [
+        "S-RUN-LAUNCH",
+        "S-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-INTEGRATION-SCM",
+      "title": "Подключения Git-хостинга",
+      "domain": "integrations",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-INTEGRATION-SCM"
+      ],
+      "routes": [
+        "/settings",
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "GET /api/settings/scm-providers",
+        "POST /api/settings/scm-providers",
+        "PATCH /api/projects/{projectId}"
+      ],
+      "card": "integrations.md#f-integration-scm",
+      "verification_scope": "Сконфигурированы учебный локальный SCM и проект с репозиторием. Аутентификация на внешнем хостинге и отправка PR не проверялись.",
+      "verification_claim_ids": [
+        "T-DEVELOPER-TEAM-JOURNEY-12"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-INTEGRATION-EXTERNAL",
+      "title": "External Gate и внешний CI",
+      "domain": "integrations",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-INTEGRATION-EXTERNAL"
+      ],
+      "routes": [
+        "/settings",
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "POST /api/projects/{projectId}/external-gates/adapters",
+        "GET /api/external-gates/providers",
+        "GET /api/runs/external-gate-preflight",
+        "GET /api/external-gates/executions/{executionId}/exchanges",
+        "POST /api/external-gates/callback/{providerType}"
+      ],
+      "card": "integrations.md#f-integration-external",
+      "verification_scope": "Учебный HTTP-эмулятор Jenkins дал зелёный и красный результаты, при красном выполнен on_rework, повтор завершился. Отдельно проверены callback и ротация. Внешний сервер Jenkins и живой GitLab CI не использовались.",
+      "verification_claim_ids": [
+        "T-EXTERNAL-GATE-JENKINS-17",
+        "T-EXTERNAL-GATE-JENKINS-190",
+        "T-EXTERNAL-GATE-CALLBACK-6"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-16",
+        "J-17"
+      ],
+      "use_case_ids": [
+        "U-AUTOTEST"
+      ],
+      "learning_ids": [
+        "L-EXTERNAL"
+      ]
+    },
+    {
+      "id": "F-INTEGRATION-WEBHOOK",
+      "title": "Исходящие уведомления по событиям",
+      "domain": "integrations",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-INTEGRATION-WEBHOOK"
+      ],
+      "routes": [
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "GET /api/projects/{projectId}/webhooks/outbound",
+        "POST /api/projects/{projectId}/webhooks/outbound",
+        "GET /api/runs/{runId}/outbound-records"
+      ],
+      "card": "integrations.md#f-integration-webhook",
+      "verification_scope": "Завершённый DEV Run доставил событие локальному тестовому получателю. Проверены регистрация события и запрос истории, без доставки во внешнюю корпоративную систему.",
+      "verification_claim_ids": [
+        "T-RUN-WEBHOOK-ANALYTICS-7"
+      ],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-17"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-INTEGRATION-NOTIFY",
+      "title": "Пример отдельного получателя уведомлений",
+      "domain": "integrations",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-INTEGRATION-NOTIFY"
+      ],
+      "routes": [
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "GET /api/projects/{projectId}/webhooks/outbound"
+      ],
+      "card": "integrations.md#f-integration-notify",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-INTEGRATION-TICKET",
+      "title": "Получение задачи через MCP",
+      "domain": "integrations",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-INTEGRATION-TICKET"
+      ],
+      "routes": [
+        "/flows/:flowId",
+        "/projects/:projectId/settings"
+      ],
+      "api": [
+        "POST /api/runs/mcp-preflight"
+      ],
+      "card": "integrations.md#f-integration-ticket",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-PROJECTS-PROJECTID-SETTINGS",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ANALYTICS-TEAM",
+      "title": "Аналитика команд и участников",
+      "domain": "analytics",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-ANALYTICS-TEAM"
+      ],
+      "routes": [
+        "/analytics"
+      ],
+      "api": [
+        "GET /api/analytics/teams",
+        "GET /api/analytics/members/runs",
+        "GET /api/analytics/options"
+      ],
+      "card": "analytics.md#f-analytics-team",
+      "verification_scope": "Завершённый синтетический Run связан с командой и проектом, проверены опции фильтров и выбор проекта в UI. Метрики токенов, времени и улучшения процесса в этом опыте не валидировались.",
+      "verification_claim_ids": [
+        "T-RUN-WEBHOOK-ANALYTICS-7",
+        "UIO-ANALYTICS"
+      ],
+      "screen_ids": [
+        "S-ANALYTICS"
+      ],
+      "journey_ids": [
+        "J-15"
+      ],
+      "use_case_ids": [
+        "U-CI"
+      ],
+      "learning_ids": [
+        "L-METRICS"
+      ]
+    },
+    {
+      "id": "F-ANALYTICS-PROJECT",
+      "title": "Автономность проекта",
+      "domain": "analytics",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-ANALYTICS-PROJECT"
+      ],
+      "routes": [
+        "/analytics"
+      ],
+      "api": [
+        "GET /api/analytics/projects/{projectId}/autonomy"
+      ],
+      "card": "analytics.md#f-analytics-project",
+      "verification_scope": "На экране присутствует вкладка «Автономность». Сравнение двух периодов по непустому учебному проекту не воспроизводилось.",
+      "verification_claim_ids": [
+        "UIO-ANALYTICS"
+      ],
+      "screen_ids": [
+        "S-ANALYTICS"
+      ],
+      "journey_ids": [
+        "J-15"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ANALYTICS-OVERVIEW",
+      "title": "Обзор работы",
+      "domain": "analytics",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-ANALYTICS-OVERVIEW"
+      ],
+      "routes": [
+        "/overview"
+      ],
+      "api": [
+        "GET /api/overview"
+      ],
+      "card": "analytics.md#f-analytics-overview",
+      "verification_scope": "На учебном обзоре прочитаны счётчики и пустые списки. По ссылке «Открыть входящие» открыт экран очереди.",
+      "verification_claim_ids": [
+        "UIO-OVERVIEW"
+      ],
+      "screen_ids": [
+        "S-OVERVIEW"
+      ],
+      "journey_ids": [
+        "J-01"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-BENCH-BASKET",
+      "title": "Тестовая корзина и здоровье исходных Run",
+      "domain": "benchmarking",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-BENCH-BASKET"
+      ],
+      "routes": [
+        "/benchmark/new"
+      ],
+      "api": [
+        "GET /api/benchmark/projects/{projectId}/sources",
+        "POST /api/benchmark/baskets",
+        "POST /api/benchmark/baskets/{id}/cases",
+        "GET /api/benchmark/baskets/{id}/cases/{sourceRunId}/health"
+      ],
+      "card": "benchmarking.md#f-bench-basket",
+      "verification_scope": "Завершённый синтетический Run включён в корзину, health вернул HEALTHY. Попытка сохранить конфигурацию без модели судьи отклонена.",
+      "verification_claim_ids": [
+        "T-BASKET"
+      ],
+      "screen_ids": [
+        "S-BENCHMARK-NEW"
+      ],
+      "journey_ids": [
+        "J-14"
+      ],
+      "use_case_ids": [
+        "U-CI"
+      ],
+      "learning_ids": [
+        "L-BENCH"
+      ]
+    },
+    {
+      "id": "F-BENCH-RUN",
+      "title": "Конфигурация сравнения и запуск",
+      "domain": "benchmarking",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-BENCH-RUN"
+      ],
+      "routes": [
+        "/benchmark",
+        "/benchmark/new",
+        "/benchmark/:benchmarkId",
+        "/benchmark/runs/:runId"
+      ],
+      "api": [
+        "POST /api/benchmark/benchmarks",
+        "POST /api/benchmark/benchmarks/{id}/runs",
+        "GET /api/benchmark/runs/{id}",
+        "POST /api/benchmark/runs/{id}/cases/{caseId}/cancel"
+      ],
+      "card": "benchmarking.md#f-bench-run",
+      "verification_scope": "Открыт мастер со стадиями выбора сценариев, корзины, согласований и судьи. Сервисным тестом с подставными зависимостями проверено разделение кейсов повторных запусков. Полный сравнительный прогон на стенде не выполнен.",
+      "verification_claim_ids": [
+        "UIO-BENCHMARK-NEW",
+        "T-BM-REPEATED-LAUNCHES-KEEP-SEPARATE-CASES-AND-THE-SAME-CONFIGURATION-FINGERPRINT"
+      ],
+      "screen_ids": [
+        "S-BENCHMARK",
+        "S-BENCHMARK-NEW",
+        "S-BENCHMARK-BENCHMARKID",
+        "S-BENCHMARK-RUNS-RUNID"
+      ],
+      "journey_ids": [
+        "J-14"
+      ],
+      "use_case_ids": [],
+      "learning_ids": [
+        "L-BENCH"
+      ]
+    },
+    {
+      "id": "F-BENCH-JUDGE",
+      "title": "Судья, evidence и решение участника",
+      "domain": "benchmarking",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-BENCH-JUDGE"
+      ],
+      "routes": [
+        "/benchmark/runs/:runId",
+        "/benchmark/runs/:runId/cases/:caseId"
+      ],
+      "api": [
+        "GET /api/benchmark/judge-defaults",
+        "GET /api/benchmark/runs/{id}/cases/{caseId}",
+        "GET /api/benchmark/runs/{id}/cases/{caseId}/evaluations/{evaluationId}/log",
+        "POST /api/benchmark/runs/{id}/cases/{caseId}/judge/retry",
+        "POST /api/benchmark/runs/{id}/recommendations/{recommendationId}/decisions"
+      ],
+      "card": "benchmarking.md#f-bench-judge",
+      "verification_scope": "Проверены правила валидации вердикта кандидата и агрегирования готовых оценок на тестовых данных. Процесс с моделью судьи, полученный от неё вердикт и человеческое решение по реальному отчёту не воспроизводились.",
+      "verification_claim_ids": [
+        "T-BM-CANDIDATE-REGRESSION-CANNOT-RECEIVE-PASS",
+        "T-BM-NO-VALID-RESULTS-PRODUCE-ZERO-COVERAGE-AND-NO-RECOMMENDATION",
+        "T-BM-LATEST-VALID-ATTEMPT-REPLACES-OLD-SCORES-INSTEAD-OF-DOUBLE-COUNTING"
+      ],
+      "screen_ids": [
+        "S-BENCHMARK-RUNS-RUNID",
+        "S-BENCHMARK-RUNS-RUNID-CASES-CASEID"
+      ],
+      "journey_ids": [
+        "J-14"
+      ],
+      "use_case_ids": [
+        "U-CI"
+      ],
+      "learning_ids": [
+        "L-BENCH"
+      ]
+    },
+    {
+      "id": "F-AUTO-SCHEDULE",
+      "title": "Расписание запусков",
+      "domain": "automation",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-AUTO-SCHEDULE"
+      ],
+      "routes": [
+        "/schedule"
+      ],
+      "api": [
+        "POST /api/run-schedules",
+        "GET /api/run-schedules",
+        "POST /api/run-schedules/{scheduleId}/pause",
+        "POST /api/run-schedules/{scheduleId}/resume",
+        "POST /api/run-schedules/{scheduleId}/trigger"
+      ],
+      "card": "automation.md#f-auto-schedule",
+      "verification_scope": "Cron на отдельном стенде породил завершённый Run без ручного trigger. Отдельный тест подтвердил фиксацию выбранного external adapter в расписании.",
+      "verification_claim_ids": [
+        "T-CLOCK",
+        "T-EXTERNAL-GATE-SCHEDULE-6"
+      ],
+      "screen_ids": [
+        "S-SCHEDULE"
+      ],
+      "journey_ids": [
+        "J-16"
+      ],
+      "use_case_ids": [
+        "U-OPS"
+      ],
+      "learning_ids": []
+    },
+    {
+      "id": "F-AUTO-API",
+      "title": "Внешний запуск с проектным доступом",
+      "domain": "automation",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-AUTO-API"
+      ],
+      "routes": [
+        "/settings"
+      ],
+      "api": [
+        "POST /api/external/v1/runs/launch",
+        "POST /api/settings/api-keys",
+        "PUT /api/settings/api-keys/{id}/projects",
+        "POST /api/settings/api-keys/{id}/revoke"
+      ],
+      "card": "automation.md#f-auto-api",
+      "verification_scope": "Учебный ключ запустил Flow до первого гейта в разрешённом проекте. С тем же ключом в другом проекте получен 403.",
+      "verification_claim_ids": [
+        "T-EXTERNAL-API-KEY-LAUNCH-5"
+      ],
+      "screen_ids": [
+        "S-SETTINGS"
+      ],
+      "journey_ids": [
+        "J-20"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ASSISTANT-CHAT",
+      "title": "Контекстный ассистент",
+      "domain": "assistant",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-ASSISTANT-CHAT"
+      ],
+      "routes": [
+        "/flows/:flowId",
+        "/overview"
+      ],
+      "api": [
+        "POST /api/assistant/conversations",
+        "GET /api/assistant/conversations/{id}/messages",
+        "GET /api/assistant/conversations/{id}/chat/models",
+        "POST /api/assistant/conversations/{id}/chat/stream"
+      ],
+      "card": "assistant.md#f-assistant-chat",
+      "verification_scope": "В обычном редакторе Flow открыта плавающая панель, видны окно, ввод и кнопка Send. Сообщение и ответ проверены в специальном контексте approval-гейта, отдельно от обычного разговора.",
+      "verification_claim_ids": [
+        "T-ASSISTANT-CHAT-29"
+      ],
+      "screen_ids": [
+        "S-OVERVIEW",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ASSISTANT-PROPOSAL",
+      "title": "Решения по предложениям ассистента",
+      "domain": "assistant",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-ASSISTANT-PROPOSAL"
+      ],
+      "routes": [
+        "/flows/:flowId"
+      ],
+      "api": [
+        "GET /api/assistant/proposals/pending",
+        "POST /api/assistant/proposals/{id}/decide",
+        "GET /api/assistant/events"
+      ],
+      "card": "assistant.md#f-assistant-proposal",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-FLOW-YAML",
+      "title": "Редактирование и перенос YAML",
+      "domain": "workflows",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-FLOW-YAML"
+      ],
+      "routes": [
+        "/flows/create",
+        "/flows/:flowId"
+      ],
+      "api": [
+        "POST /api/flows/validate",
+        "POST /api/flows/{flowId}/save"
+      ],
+      "card": "workflows.md#f-flow-yaml",
+      "verification_scope": "На форме разработки найдены представления «Граф» и YAML и список ошибок. Самостоятельный файловый round trip через редактор не проверен.",
+      "verification_claim_ids": [
+        "UIO-FLOWS-CREATE"
+      ],
+      "screen_ids": [
+        "S-FLOWS-CREATE",
+        "S-FLOWS-FLOWID"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-DELTA",
+      "title": "Сводка выходов запуска",
+      "domain": "execution",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-RUN-DELTA"
+      ],
+      "routes": [
+        "/delta-summary"
+      ],
+      "api": [
+        "GET /api/runs/{runId}",
+        "GET /api/runs/{runId}/artifacts",
+        "GET /api/runs/{runId}/nodes"
+      ],
+      "card": "execution.md#f-run-delta",
+      "verification_scope": "На экране завершённого учебного запуска прочитаны 8 версий артефактов, 6 produced, 0 mutations, 4 исполнения узлов и текущий terminal-done. Это данные одной фикстуры.",
+      "verification_claim_ids": [
+        "UID-DELTA-SUMMARY"
+      ],
+      "screen_ids": [
+        "S-DELTA-SUMMARY"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-RUN-AUDIT",
+      "title": "Аудит решений и событий Run",
+      "domain": "execution",
+      "verification_status": "VERIFIED_RUNTIME",
+      "claim_ids": [
+        "C-RUN-AUDIT"
+      ],
+      "routes": [
+        "/audit-review",
+        "/audit-runtime"
+      ],
+      "api": [
+        "GET /api/runs/{runId}/audit",
+        "GET /api/runs/{runId}/audit/{eventId}"
+      ],
+      "card": "execution.md#f-run-audit",
+      "verification_scope": "Проверены событие rework с инструкцией и аудит отмены. На русском экране непустого учебного Run отдельно видны gate_approved с человеком в actor и системные события публикации и завершения. Проверка полного набора фильтров отдельных экранов аудита не проводилась.",
+      "verification_claim_ids": [
+        "T-GATE-REWORK-4",
+        "T-RUN-LIFECYCLE-CANCEL-4",
+        "UID-AUDIT-REVIEW",
+        "UID-AUDIT-RUNTIME"
+      ],
+      "screen_ids": [
+        "S-AUDIT-RUNTIME",
+        "S-AUDIT-REVIEW"
+      ],
+      "journey_ids": [
+        "J-08",
+        "J-09",
+        "J-12",
+        "J-13",
+        "J-18"
+      ],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-CONTEXT-SAMPLE",
+      "title": "Экран образца system_header",
+      "domain": "context",
+      "verification_status": "VERIFIED_UI",
+      "claim_ids": [
+        "C-CONTEXT-SAMPLE"
+      ],
+      "routes": [
+        "/prompt-package"
+      ],
+      "api": [],
+      "card": "context.md#f-context-sample",
+      "verification_scope": "Открыт экран «Пакет промптов» с образцом system_header. Доказательством инструкции реального запуска он служить не может.",
+      "verification_claim_ids": [
+        "UIO-PROMPT-PACKAGE"
+      ],
+      "screen_ids": [
+        "S-PROMPT-PACKAGE"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ADMIN-CLEANUP",
+      "title": "Очистка рабочего каталога и истории",
+      "domain": "administration",
+      "verification_status": "IMPLEMENTED_NOT_EXECUTED",
+      "claim_ids": [
+        "C-ADMIN-CLEANUP"
+      ],
+      "routes": [
+        "/settings"
+      ],
+      "api": [
+        "GET /api/runtime/workspace-cleanup",
+        "POST /api/runs/purge"
+      ],
+      "card": "administration.md#f-admin-cleanup",
+      "verification_scope": "Исследован первичный материал, указанный в карточке. Практическая проверка этой операции отсутствует.",
+      "verification_claim_ids": [],
+      "screen_ids": [
+        "S-SETTINGS"
+      ],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    },
+    {
+      "id": "F-ANALYTICS-OUTCOME",
+      "title": "Проверка бизнес-гипотезы после поставки",
+      "domain": "analytics",
+      "verification_status": "PLANNED",
+      "claim_ids": [
+        "C-ANALYTICS-OUTCOME"
+      ],
+      "routes": [],
+      "api": [],
+      "card": "analytics.md#f-analytics-outcome",
+      "verification_scope": "Датированная формулировка направления развития в документации.",
+      "verification_claim_ids": [],
+      "screen_ids": [],
+      "journey_ids": [],
+      "use_case_ids": [],
+      "learning_ids": []
+    }
+  ],
+  "linked_indexes": {
+    "screen_ids": "../ui/screen-index.json",
+    "journey_ids": "../user-journeys/index.json",
+    "use_case_ids": "../use-cases/use-case-index.json",
+    "learning_ids": "../learning/learning-opportunities.json"
+  }
+}

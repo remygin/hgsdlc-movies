@@ -1,0 +1,326 @@
+{
+  "opportunities": [
+    {
+      "id": "L-PROJECT",
+      "title": "Чья задача и в каком проекте",
+      "audiences": [
+        "Product Owner",
+        "Platform Administrator"
+      ],
+      "objective": "Назначить верный проект и определить доступ участников.",
+      "prerequisites": "Команда, проект, право на объект.",
+      "observable_result": "По двум карточкам ученик определяет владельца, проект и доступную участнику операцию.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Синтетическая команда, проект и два разных профиля доступа.",
+      "complexity": "Низкая",
+      "feature_ids": [
+        "F-ADMIN-TEAMS",
+        "F-PROJECT-CREATE",
+        "F-PROJECT-REPOS"
+      ],
+      "claim_ids": [
+        "E-ACCESS",
+        "E-PROJ"
+      ],
+      "narrative_id": "N-FLOW",
+      "related_ids": [
+        "L-FLOW"
+      ]
+    },
+    {
+      "id": "L-FLOW",
+      "title": "Опубликованная версия из черновика",
+      "audiences": [
+        "Team Lead",
+        "Product Engineer"
+      ],
+      "objective": "Подготовить связный граф с конечным результатом.",
+      "prerequisites": "Шаг, результат, переход и права автора.",
+      "observable_result": "Ученик показывает опубликованный идентификатор версии и объясняет, как проверить, какую версию использовал Run.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Простой граф, права редактирования и публикации, новый Run для связи с версией.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-FLOW-CREATE",
+        "F-FLOW-PUBLISH"
+      ],
+      "claim_ids": [
+        "E-FLOW",
+        "E-RUN"
+      ],
+      "narrative_id": "N-FLOW",
+      "related_ids": [
+        "L-RUN"
+      ]
+    },
+    {
+      "id": "L-RUN",
+      "title": "Из задачи в проверяемый результат",
+      "audiences": [
+        "Product Engineer",
+        "Product Owner"
+      ],
+      "objective": "Связать одно намерение с версией, шагом и результатом.",
+      "prerequisites": "Проект, Flow, режим согласований.",
+      "observable_result": "По одной задаче называет идентификатор запуска, находит попытку и проверяет фактический результат.",
+      "format": "Explainer",
+      "demonstration_conditions": "Учебный проект и завершённый Run с сохранённым артефактом.",
+      "complexity": "Низкая",
+      "feature_ids": [
+        "F-RUN-LAUNCH",
+        "F-RUN-CONSOLE",
+        "F-RUN-ARTIFACT"
+      ],
+      "claim_ids": [
+        "E-RUN",
+        "E-ART"
+      ],
+      "narrative_id": "N-FLOW",
+      "related_ids": [
+        "L-GATE",
+        "L-DIAG"
+      ]
+    },
+    {
+      "id": "L-CONTEXT",
+      "title": "Как шаг узнаёт, какой файл читать",
+      "audiences": [
+        "System Analyst",
+        "AI Engineer"
+      ],
+      "objective": "Выбрать производителя и способ передачи файла и нужный навык.",
+      "prerequisites": "Опубликованный навык, путь, scope.",
+      "observable_result": "Указывает producer и путь в artifact_ref, отличает это от skill_refs. По отдельному событию подтверждает, поступил ли вход.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Граф с двумя шагами и одним артефактом. Для исполнения AI нужен разрешённый агент.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-CONTEXT-NODE",
+        "F-CONTEXT-SKILL",
+        "F-CONTEXT-MCP"
+      ],
+      "claim_ids": [
+        "E-CONTEXT",
+        "E-SKILL",
+        "E-MCP"
+      ],
+      "narrative_id": "N-CONTEXT",
+      "related_ids": [
+        "L-RUN",
+        "L-DIAG"
+      ]
+    },
+    {
+      "id": "L-GATE",
+      "title": "Кто принимает решение и что будет дальше",
+      "audiences": [
+        "Product Owner",
+        "Developer"
+      ],
+      "objective": "Выбрать согласование, возврат или ручную правку для конкретного дефекта.",
+      "prerequisites": "Открытый gate и роль assignee.",
+      "observable_result": "Называет ответственного, обосновывает действие. По истории отличает новую попытку работы агента от ручной правки.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Открытые синтетические gate, сохранённый workspace; для IDE отдельный test Git.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-GATE-APPROVE",
+        "F-GATE-REWORK",
+        "F-GATE-TAKEOVER"
+      ],
+      "claim_ids": [
+        "E-REVIEW",
+        "E-REWORK",
+        "E-TAKE"
+      ],
+      "narrative_id": "N-RETURN",
+      "related_ids": [
+        "L-MULTI"
+      ]
+    },
+    {
+      "id": "L-MULTI",
+      "title": "Что делать с расхождением ревьюеров",
+      "audiences": [
+        "QA Engineer",
+        "Team Lead"
+      ],
+      "objective": "Пройти от предложения assignee до финального решения.",
+      "prerequisites": "Гейт с указанными reviewer-ролями, доступ тестовых участников.",
+      "observable_result": "После двух разных вердиктов показывает, кому осталось принять решение и какие комментарии должны попасть в следующую инструкцию.",
+      "format": "Case Study",
+      "demonstration_conditions": "Участники для assignee и каждого слота, require_all_gates, рабочая ветвь on_rework.",
+      "complexity": "Высокая",
+      "feature_ids": [
+        "F-GATE-MULTI",
+        "F-GATE-REWORK"
+      ],
+      "claim_ids": [
+        "E-REVIEW",
+        "E-REWORK"
+      ],
+      "narrative_id": "N-MULTI",
+      "related_ids": [
+        "L-GATE"
+      ]
+    },
+    {
+      "id": "L-INPUT",
+      "title": "Где ответить на уточнение",
+      "audiences": [
+        "Business Analyst",
+        "System Analyst"
+      ],
+      "objective": "Различить плановый ввод и возникший на AI-шаге вопрос.",
+      "prerequisites": "Задание, контекст, исполнитель.",
+      "observable_result": "В двух примерах определяет источник ожидания, сохраняет ответ и проверяет следующую попытку.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Сгенерированная форма и отдельно зафиксированное ожидание clarification. Проверка AI-ветки требует агента.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-GATE-INPUT",
+        "F-GATE-CLARIFY"
+      ],
+      "claim_ids": [
+        "E-FORM",
+        "E-CLAR"
+      ],
+      "narrative_id": "N-INPUT",
+      "related_ids": [
+        "L-CONTEXT"
+      ]
+    },
+    {
+      "id": "L-DIAG",
+      "title": "Почему путь пошёл в этот узел",
+      "audiences": [
+        "Developer",
+        "AI Engineer"
+      ],
+      "objective": "Найти фактический маршрут и отличить ошибку перехода от отсутствующего артефакта.",
+      "prerequisites": "Имена handlers, обязательный путь, попытка шага.",
+      "observable_result": "Показывает ответ шага и соответствующий обработчик либо локализует узел с отсутствующим выходом.",
+      "format": "Case Study",
+      "demonstration_conditions": "Два сохранённых запуска с диагностикой обязательного выхода и выбора маршрута.",
+      "complexity": "Высокая",
+      "feature_ids": [
+        "F-FLOW-ROUTE",
+        "F-RUN-ARTIFACT",
+        "F-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "E-ROUTE",
+        "E-ART"
+      ],
+      "narrative_id": "N-ROUTE",
+      "related_ids": [
+        "L-CONTEXT",
+        "L-RUN"
+      ]
+    },
+    {
+      "id": "L-BENCH",
+      "title": "Как принять решение о замене Flow",
+      "audiences": [
+        "Engineering Manager",
+        "QA Engineer"
+      ],
+      "objective": "Проверить сопоставимость кандидата и эталона и пределы рекомендации.",
+      "prerequisites": "Завершённый рабочий Run, опубликованные версии, исходный checkout и критерий.",
+      "observable_result": "Указывает эталонный Run и попытку кандидата, проверяет долю валидных кейсов и обосновывает своё решение.",
+      "format": "Case Study",
+      "demonstration_conditions": "Набор завершённых Run с workspace, доступный агент и модель судьи; синтетический отчёт годится только для упражнения.",
+      "complexity": "Высокая",
+      "feature_ids": [
+        "F-BENCH-BASKET",
+        "F-BENCH-RUN",
+        "F-BENCH-JUDGE"
+      ],
+      "claim_ids": [
+        "E-BENCH",
+        "E-JUDGE"
+      ],
+      "narrative_id": "N-BENCH",
+      "related_ids": [
+        "L-METRICS"
+      ]
+    },
+    {
+      "id": "L-METRICS",
+      "title": "Куда уходит время команды",
+      "audiences": [
+        "Engineering Manager",
+        "Team Lead"
+      ],
+      "objective": "Разделить ожидание человека и работу агента на сравнимой выборке.",
+      "prerequisites": "Фильтры периода, команды и проекта, определение метрик.",
+      "observable_result": "Называет объём наблюдений и покрытие. Проверяет объяснение задержки в истории выбранного запуска.",
+      "format": "Explainer",
+      "demonstration_conditions": "История запусков за два сравнимых периода с событиями ожидания, известной неполнотой и контекстом задач.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-ANALYTICS-TEAM",
+        "F-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "E-ANALYTICS"
+      ],
+      "narrative_id": "N-BENCH",
+      "related_ids": [
+        "L-BENCH"
+      ]
+    },
+    {
+      "id": "L-EXTERNAL",
+      "title": "Когда следующий шаг зависит от CI",
+      "audiences": [
+        "DevOps Engineer",
+        "QA Engineer"
+      ],
+      "objective": "Проследить границу между платформой и проверкой во внешнем сервисе.",
+      "prerequisites": "Адаптер, настроенный исходящий вызов, ожидаемый ответ.",
+      "observable_result": "Ученик связывает событие приостановки, внешний результат и фактический переход одного Run.",
+      "format": "Tutorial",
+      "demonstration_conditions": "Учебный адаптер и контролируемый тестовый CI, разрешённая интеграция.",
+      "complexity": "Высокая",
+      "feature_ids": [
+        "F-INTEGRATION-EXTERNAL",
+        "F-RUN-CONSOLE"
+      ],
+      "claim_ids": [
+        "E-EXT"
+      ],
+      "narrative_id": "N-ROUTE",
+      "related_ids": [
+        "L-DIAG"
+      ]
+    },
+    {
+      "id": "L-SDD",
+      "title": "Какую часть работы оформить спецификацией",
+      "audiences": [
+        "Architect",
+        "Product Engineer"
+      ],
+      "objective": "Выбрать подходящий граф для разработки функции или восстановления описания системы.",
+      "prerequisites": "Задача, критерии, читаемый YAML.",
+      "observable_result": "Сопоставляет два файла Flow, называет результаты, точки проверки и объясняет выбор для нового задания.",
+      "format": "Explainer",
+      "demonstration_conditions": "Разбор публичных графов OpenSpec и C4 воспроизводим по двум файлам. Выполнение на агенте — отдельный опыт.",
+      "complexity": "Средняя",
+      "feature_ids": [
+        "F-FLOW-CREATE",
+        "F-GATE-APPROVE"
+      ],
+      "claim_ids": [
+        "E-SDD",
+        "E-C4"
+      ],
+      "narrative_id": "N-FLOW",
+      "related_ids": [
+        "L-FLOW",
+        "L-GATE"
+      ]
+    }
+  ]
+}

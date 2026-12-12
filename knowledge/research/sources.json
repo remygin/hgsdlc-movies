@@ -1,0 +1,2134 @@
+{
+  "claims": [
+    {
+      "id": "T-ADMIN-PROJECT-FROM-KEY-5",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «admin/project-from-key: проект из URL репозитория создаётся и пригоден для запуска».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-ADMIN-PROJECT-FROM-KEY-5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/admin-project-from-key.spec.ts:5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-ADMIN-TEAM-AND-USERS-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «admin/team-and-users: команда и пользователь создаются в админке».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-ADMIN-TEAM-AND-USERS-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/admin-team-and-users.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-AI-NODE-CLARIFICATION-31",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «two AI clarifications continue the same attempt and route once».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-AI-NODE-CLARIFICATION-31",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/ai-node-clarification.spec.ts:31",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-CATALOG-LIFECYCLE-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «catalog-lifecycle: configurator creates a Subagent draft in UI, publishes it and DEV reads it».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-CATALOG-LIFECYCLE-7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/catalog-lifecycle.spec.ts:7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-GATE-SCHEDULE-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «schedule pins its external gate adapter across later adapter additions».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-GATE-SCHEDULE-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-gate-schedule.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-AUTHORING-UI-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «configurator creates and publishes a Flow in graph UI, then starts its next draft version».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-AUTHORING-UI-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-authoring-ui.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-AUTHORING-UI-84",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «flow editor keeps unsaved changes until the author confirms navigation».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-AUTHORING-UI-84",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-authoring-ui.spec.ts:84",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-HAPPY-JOURNEY-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «flow-happy-journey: сквозной путь — опросник(UI) → одобрение(UI) → completed».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-HAPPY-JOURNEY-7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-happy-journey.spec.ts:7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-GATE-MULTIREVIEW-81",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «DEV sends QA and SA a review; the run completes only after both approve».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-GATE-MULTIREVIEW-81",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-multireview.spec.ts:81",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-GATE-MULTIREVIEW-86",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «mixed QA and SA verdicts return the final decision to DEV».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-GATE-MULTIREVIEW-86",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-multireview.spec.ts:86",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-GATE-REWORK-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «gate-rework: rework на human_approval (3 строки + целый файл) перезапускает ai-ноду, повторный approve завершает ран».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-GATE-REWORK-4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-rework.spec.ts:4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-GATE-TAKEOVER-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «gate-takeover: start переводит ран в human_takeover, continue завершает перехват и ран».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-GATE-TAKEOVER-7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-takeover.spec.ts:7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-MULTI-REPO-CHECKOUT-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «multi-repo-checkout: ран мульти-репо проекта клонирует все репозитории с разными алиасами и base-head-sha».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-MULTI-REPO-CHECKOUT-4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/multi-repo-checkout.spec.ts:4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-PROJECT-REPOSITORIES-PATCH-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «project-repositories-patch: PATCH проекта добавляет второй репозиторий, проект становится MULTIREPO».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-PROJECT-REPOSITORIES-PATCH-4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/project-repositories-patch.spec.ts:4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-RUN-ARTIFACTS-5",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «run-artifacts: артефакт опросника сохранён на ране, его контент читается и виден на странице Artifacts».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-RUN-ARTIFACTS-5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/run-artifacts.spec.ts:5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-RUN-LIFECYCLE-CANCEL-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «run-lifecycle-cancel: cancel рана на гейте переводит его в cancelled и фиксируется в аудите».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-RUN-LIFECYCLE-CANCEL-4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/run-lifecycle-cancel.spec.ts:4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-RUN-WEBHOOK-ANALYTICS-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «completed DEV Run delivers its project webhook and is discoverable in Analytics filters».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-RUN-WEBHOOK-ANALYTICS-7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/run-webhook-analytics.spec.ts:7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-SKILL-CREATE-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «skill-create: configurator authors and publishes a team Skill through the real UI».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-SKILL-CREATE-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/skill-create.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-CATALOG-LOCAL-SNAPSHOT-30",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «catalog: imports a pinned local Git snapshot of Flow, Skill and Subagent without network».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-CATALOG-LOCAL-SNAPSHOT-30",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/catalog-local-snapshot.spec.ts:30",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-DEVELOPER-TEAM-JOURNEY-12",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «developer journey: new team creates catalog parts, launches a Flow and completes rework».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-DEVELOPER-TEAM-JOURNEY-12",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/developer-team-journey.spec.ts:12",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-API-KEY-LAUNCH-5",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «external-api-key-launch: внешний запуск по ApiKey создаёт ран на разрешённом проекте и 403 на чужом».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-API-KEY-LAUNCH-5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-api-key-launch.spec.ts:5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-GATE-CALLBACK-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «project adapter callback token authorizes both callback routes and rotates».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-GATE-CALLBACK-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-gate-callback.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-GATE-JENKINS-17",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «green build: ран проходит гейт по on_success и завершается».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-GATE-JENKINS-17",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-gate-jenkins.spec.ts:17",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-GATE-JENKINS-109",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «approval gate then external gate: апрув передаёт ран внешней проверке».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-GATE-JENKINS-109",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-gate-jenkins.spec.ts:109",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EXTERNAL-GATE-JENKINS-190",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «red build: гейт возвращает ран к кодингу по on_rework, вторая попытка зелёная».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EXTERNAL-GATE-JENKINS-190",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/external-gate-jenkins.spec.ts:190",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-DEBUG-CONTINUATION-29",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «debug run continues from an AI checkpoint using the updated draft instruction».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-DEBUG-CONTINUATION-29",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-debug-continuation.spec.ts:29",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-DEBUG-JOURNEY-9",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «debug draft completes through input and approval, then offers publication in Actions».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-DEBUG-JOURNEY-9",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-debug-journey.spec.ts:9",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-DEBUG-JOURNEY-43",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «debug draft follows rework back to the AI node and completes after approval».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-DEBUG-JOURNEY-43",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-debug-journey.spec.ts:43",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-PANEL-COLLAPSE-25-EXISTING",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «Flow existing: restore side panels and Problems directly without losing draft state».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-PANEL-COLLAPSE-25-EXISTING",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-panel-collapse.spec.ts:25",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-PANEL-COLLAPSE-25-CREATE",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «Flow create: restore side panels and Problems directly without losing draft state».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-PANEL-COLLAPSE-25-CREATE",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-panel-collapse.spec.ts:25",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-PANEL-COLLAPSE-25-LEGACY",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «Flow legacy: restore side panels and Problems directly without losing draft state».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-PANEL-COLLAPSE-25-LEGACY",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-panel-collapse.spec.ts:25",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-FLOW-PANEL-COLLAPSE-66",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «Flow debugger: migrate hidden graph preferences and retain panels across collapse and fullscreen».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-FLOW-PANEL-COLLAPSE-66",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/flow-panel-collapse.spec.ts:66",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-GATE-RBAC-INBOX-5",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «gate-rbac-inbox: PRODUCT_OWNER и admin видят гейт, TEAM_MEMBER без разрешённой роли — нет».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-GATE-RBAC-INBOX-5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/gate-rbac-inbox.spec.ts:5",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-MULTI-REPO-CHANGES-VIEW-7",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «multi-repo-changes-view: в ране мульти-репо изменённый файл открывается из списка Changes и его контент грузится по workspace-пути».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-MULTI-REPO-CHANGES-VIEW-7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/multi-repo-changes-view.spec.ts:7",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-PRODUCT-OWNER-PROFILE-JOURNEY-13",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «Product Owner launches only a shared Launch Profile from the product UI».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-PRODUCT-OWNER-PROFILE-JOURNEY-13",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/product-owner-profile-journey.spec.ts:13",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-RUN-CODE-EDITOR-4",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «run-code-editor: на ране читаются изменения, файл читается и перезаписывается с новым content-hash».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-RUN-CODE-EDITOR-4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/run-code-editor.spec.ts:4",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-CLOCK",
+      "kind": "demo",
+      "statement": "Планировщик самостоятельно создал запуск по расписанию UTC. Запуск завершился, расписание поставлено на паузу.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-CLOCK",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/academy-research.spec.ts:20",
+          "method": "SOURCE_CODE",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-DEVELOPER-ENV-LAUNCH-6",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «developer journey: required Flow env is entered in Run Launch and reaches the command».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-DEVELOPER-ENV-LAUNCH-6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/developer-env-launch.spec.ts:6",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BASKET",
+      "kind": "demo",
+      "statement": "Корзина приняла здоровый source Run. Запрос определения без модели судьи получил 400.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-BASKET",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/academy-research.spec.ts:8",
+          "method": "SOURCE_CODE",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-EDIT",
+      "kind": "demo",
+      "statement": "Выбор браузерного перехвата в RU UI, запись и перечитывание файла с base_hash через API, завершение и событие аудита проверены в одном Run.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-EDIT",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/academy-research.spec.ts:29",
+          "method": "SOURCE_CODE",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-DEVELOPER-INTEGRATIONS-JOURNEY-39",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «developer integrations: configure Jenkins and MCP on an isolated team project».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-DEVELOPER-INTEGRATIONS-JOURNEY-39",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/developer-integrations-journey.spec.ts:39",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-ASSISTANT-CHAT-29",
+      "kind": "demo",
+      "statement": "На отдельном стенде прошли проверки сценария «assistant: чат есть и работает — flow-editor UI + gate-ask ход».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/checks.json#T-ASSISTANT-CHAT-29",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "e2e/tests/assistant/assistant-chat.spec.ts:29",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Профиль e2e, локальные репозитории и H2; конкретные предусловия в тесте.",
+      "limitations": "Утверждение ограничено assertions указанного теста. ACP и эмуляторы не обращались к действительным провайдерам.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-FAILURE-WITHOUT-FINDING-IS-INVALID",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkJudgeComparativeValidationTest.failureWithoutFindingIsInvalid.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkJudgeComparativeValidationTest.xml#failureWithoutFindingIsInvalid",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeComparativeValidationTest.java#failureWithoutFindingIsInvalid",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-CANDIDATE-REGRESSION-CANNOT-RECEIVE-PASS",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkJudgeComparativeValidationTest.candidateRegressionCannotReceivePass.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkJudgeComparativeValidationTest.xml#candidateRegressionCannotReceivePass",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeComparativeValidationTest.java#candidateRegressionCannotReceivePass",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-REFERENCE-VERDICT-AND-SEPARATE-CANDIDATE-OBJECT-ARE-REJECTED",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkJudgeComparativeValidationTest.referenceVerdictAndSeparateCandidateObjectAreRejected.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkJudgeComparativeValidationTest.xml#referenceVerdictAndSeparateCandidateObjectAreRejected",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeComparativeValidationTest.java#referenceVerdictAndSeparateCandidateObjectAreRejected",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-IDENTICAL-RESULTS-PASS-EVEN-WHEN-ABSOLUTE-SCORES-ARE-BELOW-FORMER-THRESHOLDS",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkJudgeComparativeValidationTest.identicalResultsPassEvenWhenAbsoluteScoresAreBelowFormerThresholds.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkJudgeComparativeValidationTest.xml#identicalResultsPassEvenWhenAbsoluteScoresAreBelowFormerThresholds",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkJudgeComparativeValidationTest.java#identicalResultsPassEvenWhenAbsoluteScoresAreBelowFormerThresholds",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-INCOMPATIBLE-SCHEMAS-CANNOT-PUBLISH-PARTIAL-SNAPSHOT-OR-RECOMMENDATION",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkReportComparisonTest.incompatibleSchemasCannotPublishPartialSnapshotOrRecommendation.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkReportComparisonTest.xml#incompatibleSchemasCannotPublishPartialSnapshotOrRecommendation",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportComparisonTest.java#incompatibleSchemasCannotPublishPartialSnapshotOrRecommendation",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-SAME-EVALUATIONS-DO-NOT-CREATE-DUPLICATE-SNAPSHOTS-OR-RECOMMENDATIONS",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkReportComparisonTest.sameEvaluationsDoNotCreateDuplicateSnapshotsOrRecommendations.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkReportComparisonTest.xml#sameEvaluationsDoNotCreateDuplicateSnapshotsOrRecommendations",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportComparisonTest.java#sameEvaluationsDoNotCreateDuplicateSnapshotsOrRecommendations",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-LATEST-VALID-ATTEMPT-REPLACES-OLD-SCORES-INSTEAD-OF-DOUBLE-COUNTING",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkReportComparisonTest.latestValidAttemptReplacesOldScoresInsteadOfDoubleCounting.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkReportComparisonTest.xml#latestValidAttemptReplacesOldScoresInsteadOfDoubleCounting",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportComparisonTest.java#latestValidAttemptReplacesOldScoresInsteadOfDoubleCounting",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-LATEST-INVALID-ATTEMPT-REMOVES-PREVIOUS-SCORE-AND-REDUCES-COVERAGE-WITHOUT-CHANGING-DECISION",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkReportComparisonTest.latestInvalidAttemptRemovesPreviousScoreAndReducesCoverageWithoutChangingDecision.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkReportComparisonTest.xml#latestInvalidAttemptRemovesPreviousScoreAndReducesCoverageWithoutChangingDecision",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportComparisonTest.java#latestInvalidAttemptRemovesPreviousScoreAndReducesCoverageWithoutChangingDecision",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-NO-VALID-RESULTS-PRODUCE-ZERO-COVERAGE-AND-NO-RECOMMENDATION",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkReportComparisonTest.noValidResultsProduceZeroCoverageAndNoRecommendation.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkReportComparisonTest.xml#noValidResultsProduceZeroCoverageAndNoRecommendation",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkReportComparisonTest.java#noValidResultsProduceZeroCoverageAndNoRecommendation",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-BM-REPEATED-LAUNCHES-KEEP-SEPARATE-CASES-AND-THE-SAME-CONFIGURATION-FINGERPRINT",
+      "kind": "demo",
+      "statement": "Выполнена проверка BenchmarkRunLaunchTest.repeatedLaunchesKeepSeparateCasesAndTheSameConfigurationFingerprint.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.application.benchmark.BenchmarkRunLaunchTest.xml#repeatedLaunchesKeepSeparateCasesAndTheSameConfigurationFingerprint",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/application/benchmark/BenchmarkRunLaunchTest.java#repeatedLaunchesKeepSeparateCasesAndTheSameConfigurationFingerprint",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-NODE-RETRY",
+      "kind": "demo",
+      "statement": "Выполнена проверка RuntimeRegressionFlowTest.aiValidationFailureRetryCreatesNewAttempt.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.runtime.RuntimeRegressionFlowTest.xml#aiValidationFailureRetryCreatesNewAttempt",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/runtime/RuntimeRegressionFlowTest.java#aiValidationFailureRetryCreatesNewAttempt",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-ROUTE-RETURN",
+      "kind": "demo",
+      "statement": "Выполнена проверка RuntimeRegressionFlowTest.aiCriticReworkLoopsBackToWriterAndCompletes.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.runtime.RuntimeRegressionFlowTest.xml#aiCriticReworkLoopsBackToWriterAndCompletes",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/runtime/RuntimeRegressionFlowTest.java#aiCriticReworkLoopsBackToWriterAndCompletes",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-ROUTE-LIMIT",
+      "kind": "demo",
+      "statement": "Выполнена проверка RuntimeRegressionFlowTest.aiCriticReworkLoopExhaustionUsesOnFailureTransition.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/backend/TEST-ru.hgd.sdlc.runtime.RuntimeRegressionFlowTest.xml#aiCriticReworkLoopExhaustionUsesOnFailureTransition",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        },
+        {
+          "source": "HG-MASTER",
+          "locator": "backend/src/test/java/ru/hgd/sdlc/runtime/RuntimeRegressionFlowTest.java#aiCriticReworkLoopExhaustionUsesOnFailureTransition",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "SOURCE_CODE"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Gradle offline, тесты pinned-исходников; двойники и зависимости указаны в методе.",
+      "limitations": "Это проверка компонента. Для видео требуется воспроизвести реальный экран и проверить роль.",
+      "confidence": "high"
+    },
+    {
+      "id": "R-VERSION",
+      "kind": "confirmed",
+      "statement": "Исследовательский и pinned-стенд сообщили версию 2.4.0, один SHA и health UP.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/research/platform-lock.json#history[0]; .local/platform/runtime/verification.json; .local/platform/pins/5cd4e4b71352e9130b787f0d4223e5751fa189e1/verification.json",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "API_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "API_OBSERVATION",
+      "conditions": "GET /actuator/health и защищённый GET /api/system/version. master сверялся штатным up.",
+      "limitations": "Наблюдение относится к дате проверки.",
+      "confidence": "high"
+    },
+    {
+      "id": "T-LOGIN",
+      "kind": "demo",
+      "statement": "Вход в Chromium синтетическим администратором перевёл с /login на /overview и дал доступ к runtime settings.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "e2e/global-setup.ts#globalSetup; knowledge/sources/private/runtime/checks.json#waves",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "EXECUTION_TEST"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "EXECUTION_TEST",
+      "conditions": "Штатный globalSetup перед тестами и роль ADMIN.",
+      "limitations": "OIDC и вход через внешний IdP здесь не проверялись.",
+      "confidence": "high"
+    },
+    {
+      "id": "R-INBOX-NAV",
+      "kind": "demo",
+      "statement": "На «Обзоре» ссылка «Открыть входящие» привела к заголовку «Очередь гейтов».",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#navigation",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, prod, ru-RU, закреплённый учебный стенд.",
+      "limitations": "Пустая очередь; принятие решения проверено другими опытами.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-LOGIN",
+      "kind": "demo",
+      "statement": "Открыт адрес #/login; видимое состояние зафиксировано на снимке S-LOGIN.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-LOGIN; knowledge/sources/private/runtime/S-LOGIN.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "anonymous, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:34:51.006Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-OVERVIEW",
+      "kind": "demo",
+      "statement": "Открыт адрес #/overview; видимое состояние зафиксировано на снимке S-OVERVIEW.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-OVERVIEW; knowledge/sources/private/runtime/S-OVERVIEW.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:34:53.852Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-ANALYTICS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/analytics; видимое состояние зафиксировано на снимке S-ANALYTICS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-ANALYTICS; knowledge/sources/private/runtime/S-ANALYTICS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:34:56.724Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-PROJECTS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/projects; видимое состояние зафиксировано на снимке S-PROJECTS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-PROJECTS; knowledge/sources/private/runtime/S-PROJECTS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:34:59.554Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-FLOWS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/flows; видимое состояние зафиксировано на снимке S-FLOWS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-FLOWS; knowledge/sources/private/runtime/S-FLOWS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:02.421Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-FLOWS-CREATE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/flows/create; видимое состояние зафиксировано на снимке S-FLOWS-CREATE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-FLOWS-CREATE; knowledge/sources/private/runtime/S-FLOWS-CREATE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:05.249Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SKILLS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/skills; видимое состояние зафиксировано на снимке S-SKILLS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SKILLS; knowledge/sources/private/runtime/S-SKILLS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:08.143Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SKILLS-CREATE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/skills/create; видимое состояние зафиксировано на снимке S-SKILLS-CREATE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SKILLS-CREATE; knowledge/sources/private/runtime/S-SKILLS-CREATE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:11.031Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SUBAGENTS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/subagents; видимое состояние зафиксировано на снимке S-SUBAGENTS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SUBAGENTS; knowledge/sources/private/runtime/S-SUBAGENTS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:13.880Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SUBAGENTS-CREATE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/subagents/create; видимое состояние зафиксировано на снимке S-SUBAGENTS-CREATE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SUBAGENTS-CREATE; knowledge/sources/private/runtime/S-SUBAGENTS-CREATE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:16.765Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-REQUESTS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/requests; видимое состояние зафиксировано на снимке S-REQUESTS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-REQUESTS; knowledge/sources/private/runtime/S-REQUESTS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:19.600Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-RUN-LAUNCH",
+      "kind": "demo",
+      "statement": "Открыт адрес #/run-launch; видимое состояние зафиксировано на снимке S-RUN-LAUNCH.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-RUN-LAUNCH; knowledge/sources/private/runtime/S-RUN-LAUNCH.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:22.454Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-RUN-CONSOLE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/run-console; видимое состояние зафиксировано на снимке S-RUN-CONSOLE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-RUN-CONSOLE; knowledge/sources/private/runtime/S-RUN-CONSOLE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:25.312Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SCHEDULE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/schedule; видимое состояние зафиксировано на снимке S-SCHEDULE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SCHEDULE; knowledge/sources/private/runtime/S-SCHEDULE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:28.195Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-SETTINGS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/settings; видимое состояние зафиксировано на снимке S-SETTINGS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-SETTINGS; knowledge/sources/private/runtime/S-SETTINGS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:31.018Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-GATES-INBOX",
+      "kind": "demo",
+      "statement": "Открыт адрес #/gates-inbox; видимое состояние зафиксировано на снимке S-GATES-INBOX.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-GATES-INBOX; knowledge/sources/private/runtime/S-GATES-INBOX.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:33.923Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-GATE-INPUT",
+      "kind": "demo",
+      "statement": "Открыт адрес #/gate-input; видимое состояние зафиксировано на снимке S-GATE-INPUT.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-GATE-INPUT; knowledge/sources/private/runtime/S-GATE-INPUT.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:36.725Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-GATE-APPROVAL",
+      "kind": "demo",
+      "statement": "Открыт адрес #/gate-approval; видимое состояние зафиксировано на снимке S-GATE-APPROVAL.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-GATE-APPROVAL; knowledge/sources/private/runtime/S-GATE-APPROVAL.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:39.545Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-GATE-CLARIFICATION",
+      "kind": "demo",
+      "statement": "Открыт адрес #/gate-clarification; видимое состояние зафиксировано на снимке S-GATE-CLARIFICATION.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-GATE-CLARIFICATION; knowledge/sources/private/runtime/S-GATE-CLARIFICATION.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:42.406Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-HUMAN-GATE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/human-gate; видимое состояние зафиксировано на снимке S-HUMAN-GATE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-HUMAN-GATE; knowledge/sources/private/runtime/S-HUMAN-GATE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:45.291Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-AUDIT-RUNTIME",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-runtime; видимое состояние зафиксировано на снимке S-AUDIT-RUNTIME.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-AUDIT-RUNTIME; knowledge/sources/private/runtime/S-AUDIT-RUNTIME.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:48.134Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-AUDIT-AGENT",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-agent; видимое состояние зафиксировано на снимке S-AUDIT-AGENT.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-AUDIT-AGENT; knowledge/sources/private/runtime/S-AUDIT-AGENT.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:50.984Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-AUDIT-REVIEW",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-review; видимое состояние зафиксировано на снимке S-AUDIT-REVIEW.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-AUDIT-REVIEW; knowledge/sources/private/runtime/S-AUDIT-REVIEW.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:53.853Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-PROMPT-PACKAGE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/prompt-package; видимое состояние зафиксировано на снимке S-PROMPT-PACKAGE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-PROMPT-PACKAGE; knowledge/sources/private/runtime/S-PROMPT-PACKAGE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:56.685Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-ARTIFACTS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/artifacts; видимое состояние зафиксировано на снимке S-ARTIFACTS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-ARTIFACTS; knowledge/sources/private/runtime/S-ARTIFACTS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:35:59.519Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-DELTA-SUMMARY",
+      "kind": "demo",
+      "statement": "Открыт адрес #/delta-summary; видимое состояние зафиксировано на снимке S-DELTA-SUMMARY.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-DELTA-SUMMARY; knowledge/sources/private/runtime/S-DELTA-SUMMARY.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:02.352Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-PRODUCT-PIPELINE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/product-pipeline; видимое состояние зафиксировано на снимке S-PRODUCT-PIPELINE.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-PRODUCT-PIPELINE; knowledge/sources/private/runtime/S-PRODUCT-PIPELINE.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:05.186Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-FLOW-DEBUG",
+      "kind": "demo",
+      "statement": "Открыт адрес #/flow-debug; видимое состояние зафиксировано на снимке S-FLOW-DEBUG.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-FLOW-DEBUG; knowledge/sources/private/runtime/S-FLOW-DEBUG.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:08.052Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-USERS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/users; видимое состояние зафиксировано на снимке S-USERS.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-USERS; knowledge/sources/private/runtime/S-USERS.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:10.891Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-BENCHMARK",
+      "kind": "demo",
+      "statement": "Открыт адрес #/benchmark; видимое состояние зафиксировано на снимке S-BENCHMARK.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-BENCHMARK; knowledge/sources/private/runtime/S-BENCHMARK.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:13.718Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UIO-BENCHMARK-NEW",
+      "kind": "demo",
+      "statement": "Открыт адрес #/benchmark/new; видимое состояние зафиксировано на снимке S-BENCHMARK-NEW.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/screen-observations.json#S-BENCHMARK-NEW; knowledge/sources/private/runtime/S-BENCHMARK-NEW.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "ADMIN, prod; ru-RU, 1600×1000, academy-team, 2026-12-12T09:36:16.553Z",
+      "limitations": "Снимок отражает состояние при данном объёме данных. На адресах без runId/gateId возможна пустая форма или подсказка.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-PROJECTS-PROJECTID-SETTINGS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/projects/:projectId/settings с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#projects/:projectId/settings; knowledge/sources/private/runtime/D-projects-projectId-settings.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:07.302Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-FLOWS-FLOWID",
+      "kind": "demo",
+      "statement": "Открыт адрес #/flows/:flowId с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#flows/:flowId; knowledge/sources/private/runtime/D-flows-flowId.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:10.541Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-SKILLS-SKILLID",
+      "kind": "demo",
+      "statement": "Открыт адрес #/skills/:skillId с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#skills/:skillId; knowledge/sources/private/runtime/D-skills-skillId.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:13.792Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-SUBAGENTS-SUBAGENTID",
+      "kind": "demo",
+      "statement": "Открыт адрес #/subagents/:subagentId с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#subagents/:subagentId; knowledge/sources/private/runtime/D-subagents-subagentId.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:17.016Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-FLOW-DEBUG",
+      "kind": "demo",
+      "statement": "Открыт адрес #/flow-debug с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#flow-debug; knowledge/sources/private/runtime/D-flow-debug.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:20.237Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-RUN-CONSOLE",
+      "kind": "demo",
+      "statement": "Открыт адрес #/run-console с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#run-console; knowledge/sources/private/runtime/D-run-console.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:23.497Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-AUDIT-RUNTIME",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-runtime с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#audit-runtime; knowledge/sources/private/runtime/D-audit-runtime.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:26.719Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-AUDIT-AGENT",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-agent с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#audit-agent; knowledge/sources/private/runtime/D-audit-agent.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:29.943Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-AUDIT-REVIEW",
+      "kind": "demo",
+      "statement": "Открыт адрес #/audit-review с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#audit-review; knowledge/sources/private/runtime/D-audit-review.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:33.177Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-ARTIFACTS",
+      "kind": "demo",
+      "statement": "Открыт адрес #/artifacts с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#artifacts; knowledge/sources/private/runtime/D-artifacts.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:36.420Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    },
+    {
+      "id": "UID-DELTA-SUMMARY",
+      "kind": "demo",
+      "statement": "Открыт адрес #/delta-summary с идентификатором синтетического объекта.",
+      "evidence": [
+        {
+          "source": "HG-ACADEMY-RESEARCH",
+          "locator": "knowledge/sources/private/runtime/detail-observations.json#delta-summary; knowledge/sources/private/runtime/D-delta-summary.png",
+          "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+          "method": "UI_OBSERVATION"
+        }
+      ],
+      "platform_commit": "5cd4e4b71352e9130b787f0d4223e5751fa189e1",
+      "method": "UI_OBSERVATION",
+      "conditions": "Роль ADMIN, e2e; ru-RU, 1600×1000, 2026-12-12T09:44:39.645Z",
+      "limitations": "Содержание, параметры и SHA снимка доступны в локальной квитанции. Отдельные экраны могут показывать пустой подраздел или ошибку.",
+      "confidence": "high"
+    }
+  ]
+}
