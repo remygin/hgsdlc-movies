@@ -4,6 +4,8 @@
 
 [Предлагаемая образовательная программа](curriculum/README.md) · [Каталог уроков](curriculum/episode-catalog.md) · [Решения по первой публикации и пилоту](curriculum/curriculum-design-report.md) · [Сценарная мастерская](narrative/README.md)
 
+Для внешнего редакторского ревью пилота E02 «Как работает HGSDLC» подготовлен локальный пакет с пятью сценариями. Выбор сценария остаётся за пользователем. Критерии сравнения и рекомендация рецензентов приведены в [отчёте Narrative & Voice Design](narrative/narrative-voice-design-report.md).
+
 ## Запуск с чистого checkout
 
 Требуются Git, Python 3.9+, Node.js ≥22.19 с npm, JDK 21, FFmpeg и FFprobe в PATH, а также `ps` и `lsof`. Сборка и запись проверены на macOS arm64. Следующие команды выполняются из корня репозитория.
