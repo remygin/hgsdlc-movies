@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "started_at": "unknown",
+  "preview_ready_at": "unknown",
+  "accepted_at": "unknown",
+  "active_minutes": "unknown",
+  "decision_wait_minutes": "unknown",
+  "script_iterations": "unknown",
+  "visual_iterations": "unknown",
+  "screen_retakes": "unknown",
+  "renders": "unknown",
+  "user_requests": "unknown",
+  "reused_assets": "unknown",
+  "new_assets": "unknown",
+  "elevenlabs_credits": "unknown",
+  "final_seconds": "unknown",
+  "defects": "unknown",
+  "notes": []
+}

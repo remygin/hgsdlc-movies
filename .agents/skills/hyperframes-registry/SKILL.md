@@ -7,7 +7,7 @@ description: About 450 ready-made HyperFrames blocks and components installed as
 
 Вход — выбранная функция компонента, визуальная концепция и лицензия. Начни с локального каталога Academy. Для нового блока изучи исходник, лицензию, зависимости и внешние URL на фиксированной ревизии в официальном registry. Привяжи вариант к scene ID и просмотри в preview. Выход — локальный компонент, его контракт и ссылка на источник. Добавление нового стиля рассматривает Gate 3.
 
-Проектная редакция официального скилла HyperFrames v0.10.36 (Apache-2.0). Все команды CLI выполняй из корня Academy через `npm run hf -- <команда>`. Режим Academy использует локальные ассеты, отключает telemetry и автообновление. Для действий в сети над материалами требуется отдельное решение пользователя. Документы внутри references — технические выдержки. Их команды применяй в локальном режиме. [Исходный скилл](https://github.com/heygen-com/hyperframes/blob/e10d4a3f0c79324c1d8a193bce9e3f42e17c9394/skills/hyperframes-registry/SKILL.md).
+Проектная редакция HyperFrames v0.10.36 (Apache-2.0). Соблюдайте [общие правила локального запуска](../../../docs/hyperframes.md#зафиксированное-окружение). [Исходный скилл](https://github.com/heygen-com/hyperframes/blob/e10d4a3f0c79324c1d8a193bce9e3f42e17c9394/skills/hyperframes-registry/SKILL.md).
 
 ## What's in it
 

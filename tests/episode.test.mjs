@@ -15,9 +15,13 @@ for (const [mode,arc] of Object.entries({trailer:'bab',explainer:'how_it_works',
     cli('tools/episode/episode.mjs',args,{cwd:workspace});
     const dir=path.join(workspace,'episodes',id);
     assert.deepEqual(get(dir,'beats.json').academy,{mode,arc});
+    const metrics=get(dir,'metrics.json');
+    assert.ok(Number.isFinite(Date.parse(metrics.started_at)));
+    assert.equal(metrics.elevenlabs_credits,'unknown');
     for(const name of ['script.md','narration.md','storyboard.md']) assert.ok(fs.statSync(path.join(dir,name)).size);
     episode(dir,'validate'); deny(dir,'ready','brief');
     cli('tools/episode/episode.mjs',args,{cwd:workspace,ok:false});
+    assert.deepEqual(get(dir,'metrics.json'),metrics);
     assert.deepEqual(get(dir,'production-state.json').decisions,[]);
   });
 }
@@ -59,6 +63,48 @@ const invalid = [
 for (const [label,name,edit] of invalid) test(label,t=>{
   const dir=blank(t); const data=get(dir,name); edit(data); put(dir,name,data);
   deny(dir,'validate');
+});
+test('a reply is bound to the displayed revision and cannot be replayed',t=>{
+  const dir=blank(t); fillBrief(dir);
+  const status=()=>JSON.parse(episode(dir,'status','--json'));
+  const [brief,script]=status();
+  assert.equal(brief.status,'pending');
+  assert.match(brief.digest,/^[0-9a-f]{64}$/);
+  const args=['decide','brief','approve','Тест','Ответ для одноразовой фикстуры','--expect'];
+  const copy=blank(t); fillBrief(copy);
+  const [other]=JSON.parse(episode(copy,'status','--json'));
+  assert.equal(brief.digest,other.digest);
+  assert.notEqual(brief.revision,other.revision);
+  assert.match(deny(copy,...args,brief.revision),/ревизию/);
+  assert.deepEqual(get(copy,'production-state.json').decisions,[]);
+  fs.appendFileSync(path.join(dir,'brief.md'),'\nДополнительное ограничение.\n');
+  assert.match(deny(dir,...args,brief.revision),/ревизию/);
+  assert.equal(get(dir,'production-state.json').decisions.length,0);
+  const revision=status()[0].revision;
+  deny(dir,...args);
+  episode(dir,...args,revision);
+  assert.equal(status()[0].status,'approve');
+  assert.notEqual(status()[1].revision,script.revision);
+  assert.match(deny(dir,...args,revision),/ревизию/);
+  assert.equal(get(dir,'production-state.json').decisions.length,1);
+});
+test('local measurements preserve all revisions and legacy episodes need no migration',t=>{
+  const dir=prepared(t);
+  decision(dir,'brief');
+  const before=episode(dir,'status','--json');
+  const data=get(dir,'metrics.json');
+  const update=change=>put(dir,'metrics.json',{...data,...change});
+  const defect={id:'D1',detected_at_stage:4,issue:'Ошибка титра',status:'resolved'};
+  update({defects:[defect],elevenlabs_credits:0});
+  episode(dir,'validate'); episode(dir,'require','brief');
+  assert.equal(episode(dir,'status','--json'),before);
+  for (const change of [{renders:-1},{screen_retakes:1.5},{final_seconds:0},{defects:[defect,defect]},
+    {started_at:'2026-02-31T12:00:00Z'},
+    {defects:[{...defect,detected_at_stage:10}]},{started_at:'2026-02-01T10:00:00Z',accepted_at:'2026-01-01T10:00:00Z'}]) {
+    update(change); deny(dir,'validate');
+  }
+  fs.unlinkSync(path.join(dir,'metrics.json'));
+  episode(dir,'validate'); assert.equal(episode(dir,'status','--json'),before);
 });
 test('asset symlink cannot escape its episode',t=>{
   const dir=blank(t);fs.symlinkSync(dir,path.join(dir,'assets','outside'));

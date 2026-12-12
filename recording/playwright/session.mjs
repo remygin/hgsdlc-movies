@@ -32,7 +32,7 @@ async function run() {
   const match = /^(\d+)x(\d+)$/.exec(process.env.ACADEMY_VIEWPORT || '1920x1080');
   if (!match) throw Error('Ожидается размер окна ШИРИНАxВЫСОТА');
   const viewport = {width:Number(match[1]),height:Number(match[2])};
-  let server, browser, context, video, token, platformVersion, demo, origin, out, error;
+  let server, browser, context, video, token, platformVersion, demo, origin, out, error, display;
   const actions = [];
   try {
     let storageState;
@@ -68,7 +68,7 @@ async function run() {
     const base = smoke ? file('output','recordings',name) : path.resolve(name,'recordings');
     await fs.mkdir(base,{recursive:true});
     out = await fs.mkdtemp(path.join(base,'take-'));
-    browser = await chromium.launch({executablePath:process.env.ACADEMY_CHROMIUM || undefined});
+    browser = await chromium.launch({chromiumSandbox:true, executablePath:process.env.ACADEMY_CHROMIUM || undefined});
     context = await browser.newContext({viewport,storageState,locale:'ru-RU',timezoneId:'Europe/Moscow',serviceWorkers:'block',recordVideo:{dir:out,size:viewport}});
     await context.route('**/*',route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await context.routeWebSocket('**/*', ws => { if (new URL(ws.url()).host === new URL(origin).host) ws.connectToServer(); else ws.close(); });
@@ -94,6 +94,9 @@ async function run() {
     video = page.video();
     await page.goto(target.href, {waitUntil:'domcontentloaded'});
     await locate(page,plan.initial).waitFor({state:'visible'});
+    display = await page.evaluate(() => ({
+      dpr:window.devicePixelRatio, browserLocale:navigator.language, documentLang:document.documentElement.lang
+    }));
     await page.screenshot({path:path.join(out,'initial.png')});
     await delay(pace);
     for (const step of plan.steps) {
@@ -142,7 +145,7 @@ async function run() {
           } catch (e) { error = e; }
         }
         await fs.writeFile(path.join(out,'capture.json'),JSON.stringify({
-          ok:!error, target:plan.target, viewport, pace, actions, plan_sha256:planHash,
+          ok:!error, target:plan.target, viewport, display, pace, actions, plan_sha256:planHash,
           files:error ? {} : files, platform:platformVersion || null, fixture:demo || null,
           at:new Date().toISOString()
         },null,2) + '\n');

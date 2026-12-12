@@ -139,13 +139,30 @@ function gates(dir, state) {
     if (event) status = !open || event.digest !== digest ? 'stale' : event.decision;
     open &&= status === 'approve';
     parent = digest + ':' + (event?.id || '');
-    return {gate, status, digest};
+    // Bind outstanding replies to one local episode and gate, without changing historical digests.
+    const revision = createHash('sha256').update(JSON.stringify([dir, gate, digest, event?.id ?? null])).digest('hex');
+    return {gate, status, digest, revision};
   });
 }
 function validateState(state) {
   schemaCheck('production-state', state);
   unique(state.decisions.map(e => e.id), 'decision');
   for (const e of state.decisions) check(Number.isFinite(Date.parse(e.at)), 'Некорректная дата решения');
+}
+// Measurements are optional for older episodes and never enter a gate snapshot.
+function validateMetrics(dir) {
+  const file = localFile(dir, 'metrics.json');
+  if (!fs.existsSync(file)) return;
+  const data = schemaCheck('metrics', json(file));
+  let last = -Infinity;
+  for (const date of [data.started_at, data.preview_ready_at, data.accepted_at]) {
+    if (date === 'unknown') continue;
+    const time = Date.parse(date);
+    check(time >= last && new Date(time).toISOString() === date.replace(/(\d\d:\d\d:\d\d)Z$/, '$1.000Z'),
+      'metrics: проверьте даты начала, готовности и принятия');
+    last = time;
+  }
+  if (Array.isArray(data.defects)) unique(data.defects.map(d => d.id), 'defect');
 }
 function prose(dir, name) {
   const file = localFile(dir, name);
@@ -243,8 +260,9 @@ async function ready(dir, gate) {
   }
   for (const notice of notices) console.error(notice);
 }
-async function decide(dir, [gate, decision, by, comment]) {
+async function decide(dir, [gate, decision, by, comment, ...options]) {
   check(Object.hasOwn(stages, gate) && ['approve','rework','reject'].includes(decision) && by?.trim() && comment?.trim(), 'decide DIR brief|script|visual|preview approve|rework|reject "автор" "комментарий"');
+  check(!options.length || (options.length === 2 && options[0] === '--expect' && options[1]), 'decide: ожидается --expect REVISION');
   const lock = path.join(dir, '.decision-lock');
   fs.mkdirSync(lock);
   try {
@@ -252,6 +270,7 @@ async function decide(dir, [gate, decision, by, comment]) {
     const state = json(file);
     const list = gates(dir, state);
     const idx = list.findIndex(item => item.gate === gate);
+    check(!options.length || options[1] === list[idx].revision, 'Изменились материалы или решение. Повторно сверьте предъявленную ревизию.');
     if (decision === 'approve') {
       check(list.slice(0,idx).every(g => g.status === 'approve'), 'Требуется предыдущее актуальное согласование');
       await ready(dir,gate);
@@ -277,6 +296,8 @@ function create(id, mode) {
     doc.project.title = id;
     doc.academy = {mode,arc:modes[mode]};
     writeJson(file, doc);
+    const metrics = path.join(tmp, 'metrics.json');
+    writeJson(metrics, {...json(metrics), started_at:new Date().toISOString()});
     views(tmp, true);
     fs.renameSync(tmp, dest);
     console.log(dest);
@@ -290,6 +311,7 @@ try {
     const dir = fs.realpathSync(arg);
     if (cmd === 'validate' || cmd === 'views') {
       views(dir, cmd === 'views');
+      if (cmd === 'validate') validateMetrics(dir);
       console.log('OK ' + dir);
     } else if (cmd === 'ready') {
       await ready(dir,args[0]);
@@ -298,7 +320,8 @@ try {
     else if (cmd === 'decide') await decide(dir,args);
     else if (cmd === 'status' || cmd === 'require') {
       const status = gates(dir,json(localFile(dir,'production-state.json')));
-      if (cmd === 'status') console.table(status.map(({gate,status}) => ({gate,status})));
+      if (cmd === 'status' && args[0] === '--json') console.log(JSON.stringify(status,null,2));
+      else if (cmd === 'status') console.table(status.map(({gate,status}) => ({gate,status})));
       else {
         check(status.find(g => g.gate === args[0])?.status === 'approve', 'Нет актуального согласования ' + args[0]);
         await ready(dir,args[0]);
