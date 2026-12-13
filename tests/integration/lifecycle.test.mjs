@@ -20,14 +20,17 @@ test('disposable episode from brief through byte-identical release and subsequen
     execFileSync('python3',[path.join(root,'tools/platform/platform.py'),'lock',dir]);
     const lock=get(dir,'platform-lock.json');
     fs.copyFileSync(path.join(root,'recording/fixtures/platform.json'),path.join(dir,'recording-plan.json'));
-    beat.academy.material='screen-recording';beat.academy.actions=get(dir,'recording-plan.json').steps.map(s=>s.id);
+    beat.draft={detail:'Учебный пример команды'};beat.academy.material='screen-recording';beat.academy.actions=get(dir,'recording-plan.json').steps.map(s=>s.id);
     beat.academy.claims=['c01'];beat.academy.artifacts=['screen-take'];
     put(dir,'sources.json',{claims:[{id:'c01',kind:'demo',statement:'В учебной фикстуре доступна отдельная команда.',
       evidence:[{source:'Учебный стенд Academy',locator:'API команд и учебная карточка в /#/users',revision:lock.commit}]}]});
     put(dir,'assets.json',{schema_version:2,assets:[{id:'screen-take',beat_id:'b01',path:'recordings/planned/capture.webm',role:'screen-recording',status:'planned'}]});
   }
   put(dir,'beats.json',doc);episode(dir,'views');review(dir,'technical');
-  for(const gate of ['brief','script','visual']) {episode(dir,'ready',gate);decision(dir,gate);episode(dir,'require',gate);}
+  decision(dir,'brief');
+  deny(dir,'ready','script');
+  cli('tools/episode/render.mjs',['draft',dir]);
+  for(const gate of ['script','visual']) {episode(dir,'ready',gate);decision(dir,gate);episode(dir,'require',gate);}
   let take;
   if (live) {
     const text=cli('recording/playwright/record.mjs',[dir]);

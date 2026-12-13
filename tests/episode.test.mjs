@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { blank,cli,decision,deny,episode,fillBrief,get,prepared,put,root,temp,write } from './helpers/episode.mjs';
+import { blank,cli,decision,deny,episode,fillBrief,get,prepared,put,root,temp,write,legacyScript,revision,review } from './helpers/episode.mjs';
 
 for (const [mode,arc] of Object.entries({trailer:'bab',explainer:'how_it_works',tutorial:'how_it_works','case-study':'man_in_hole'})) {
   test('new '+mode+' from normal CLI, projections and overwrite guard',t=>{
@@ -95,10 +95,13 @@ test('local measurements preserve all revisions and legacy episodes need no migr
   const data=get(dir,'metrics.json');
   const update=change=>put(dir,'metrics.json',{...data,...change});
   const defect={id:'D1',detected_at_stage:4,issue:'Ошибка титра',status:'resolved'};
-  update({defects:[defect],elevenlabs_credits:0});
+  update({defects:[{...defect,kind:'visual',detected_in:'animatic'}],elevenlabs_credits:0,production_voice_credits:0,
+    first_animatic_minutes:35.5,animatic_iterations:2,changed_speech_blocks:1,animatic_reused_fraction:.5,
+    animatic_comments:1,draft_regenerations:1});
   episode(dir,'validate'); episode(dir,'require','brief');
   assert.equal(episode(dir,'status','--json'),before);
-  for (const change of [{renders:-1},{screen_retakes:1.5},{final_seconds:0},{defects:[defect,defect]},
+  for (const change of [{animatic_reused_fraction:1.2},{animatic_iterations:.5},{production_voice_credits:-1},
+    {defects:[{...defect,detected_in:'unverified'}]},{renders:-1},{screen_retakes:1.5},{final_seconds:0},{defects:[defect,defect]},
     {started_at:'2026-02-31T12:00:00Z'},
     {defects:[{...defect,detected_at_stage:10}]},{started_at:'2026-02-01T10:00:00Z',accepted_at:'2026-01-01T10:00:00Z'}]) {
     update(change); deny(dir,'validate');
@@ -116,23 +119,24 @@ for(const name of ['script.md','narration.md','storyboard.md']) test('generated 
   episode(dir,'views'); episode(dir,'validate');
 });
 for(const gate of ['script','visual','preview']) test('cannot jump directly to '+gate,t=>{
-  const dir=blank(t); deny(dir,'decide',gate,'approve','test','synthetic');
+  const dir=blank(t); assert.match(deny(dir,'decide',gate,'approve','test','synthetic','--expect',revision(dir,gate)),/предыдущее/);
   assert.equal(get(dir,'production-state.json').decisions.length,0);
 });
 test('structural validity, readiness and actual approval are independent',t=>{
   const dir=blank(t); episode(dir,'validate'); deny(dir,'ready','brief');
-  deny(dir,'decide','brief','approve','test','synthetic'); fillBrief(dir); episode(dir,'ready','brief');
+  assert.match(deny(dir,'decide','brief','approve','test','synthetic','--expect',revision(dir,'brief')),/раздел|Заполните/); fillBrief(dir); episode(dir,'ready','brief');
   deny(dir,'require','brief'); decision(dir,'brief'); episode(dir,'require','brief');
 });
 for(const outcome of ['rework','reject']) test(outcome+' invalidates downstream and survives restart',t=>{
   const dir=prepared(t);
-  for(const gate of ['brief','script','visual']) {decision(dir,gate);episode(dir,'require',gate);}
+  decision(dir,'brief');legacyScript(dir);decision(dir,'visual');episode(dir,'require','visual');
   decision(dir,'script',outcome);episode(dir,'require','brief');deny(dir,'require','script');deny(dir,'require','visual');
   assert.equal(get(dir,'production-state.json').decisions.at(-1).decision,outcome);
-  decision(dir,'script');deny(dir,'require','visual');
+  assert.equal(JSON.parse(episode(dir,'status','--json'))[1].status,outcome);
+  deny(dir,'ready','script');deny(dir,'require','visual');
 });
 test('changed script invalidates decisions and requires new review, even after views',t=>{
-  const dir=prepared(t); for(const gate of ['brief','script','visual']) decision(dir,gate);
+  const dir=prepared(t); decision(dir,'brief');legacyScript(dir);decision(dir,'visual');
   const doc=get(dir,'beats.json');doc.beats[0].narration='Тест изменён.';put(dir,'beats.json',doc);
   deny(dir,'validate');episode(dir,'views');episode(dir,'require','brief');deny(dir,'require','script');deny(dir,'require','visual');deny(dir,'ready','script');
 });
@@ -147,7 +151,7 @@ for(const [label,edit] of [
   const dir=prepared(t);const r=get(dir,'technical-review.json');edit(r);put(dir,'technical-review.json',r);deny(dir,'ready','script');
 });
 test('changing product pin invalidates reviewed script',t=>{
-  const dir=prepared(t);decision(dir,'brief');decision(dir,'script');
+  const dir=prepared(t);decision(dir,'brief');legacyScript(dir);
   const lock=get(dir,'platform-lock.json');lock.commit='c'.repeat(40); lock.history.push({...lock.history[0],commit:lock.commit});put(dir,'platform-lock.json',lock);
   deny(dir,'require','script');deny(dir,'ready','script');
 });
@@ -160,4 +164,49 @@ test('legacy timing cannot refer to an absent beat when no voice manifest is ava
   fs.unlinkSync(path.join(dir,'audio/manifest.json'));
   put(dir,'audio/timing.json',{unknown:2});
   assert.match(deny(dir,'validate'),/длительность/);
+});
+
+test('all four formats need a full draft, even with a current review and a brief',t=>{
+  for (const [mode,arc] of [['tutorial','timeline'],['explainer','how_it_works'],['case-study','timeline'],['trailer','hook_payoff']]) {
+    const dir=prepared(t);
+    const doc=get(dir,'beats.json');
+    doc.academy={mode,arc};
+    doc.beats[0].narration='Проверим, как выглядит заголовок.';
+    put(dir,'beats.json',doc);episode(dir,'views');review(dir,'technical');
+    decision(dir,'brief');episode(dir,'ready','draft');
+    assert.match(deny(dir,'ready','script'),/полного аниматика/);
+    assert.match(deny(dir,'decide','script','approve','Тест','Ответ','--expect',revision(dir,'script')),/полного аниматика/);
+    assert.equal(get(dir,'production-state.json').decisions.length,1);
+  }
+});
+test('a tutorial has a direct opening, verified stills and checked display copy',t=>{
+  const dir=prepared(t);
+  const doc=get(dir,'beats.json'), b=doc.beats[0];
+  const check=()=>{put(dir,'beats.json',doc);episode(dir,'views');review(dir,'technical');return deny(dir,'ready','draft');};
+  b.purpose='Hook';assert.match(check(),/практической задачи/);
+  b.purpose='Проверим статус'; b.draft={detail:'ИИ проверяет статус'};
+  assert.match(check(),/→ AI/);
+  b.draft={frame:{path:'research/still.png',sha256:'c'.repeat(64),claim:'ui'}};
+  assert.match(check(),/подтверждения/);
+  b.draft.frame.path='research/../outside.png';
+  b.academy.claims=['ui'];
+  put(dir,'sources.json',{claims:[{id:'ui',kind:'demo',statement:'Тестовый кадр',
+    evidence:[{source:'Тест',locator:'UI',revision:get(dir,'platform-lock.json').commit}]}]});
+  assert.match(check(),/вне эпизода/);
+});
+test('optional viewing copy preserves a legacy approval and protects new replies',t=>{
+  const dir=prepared(t);
+  decision(dir,'brief');legacyScript(dir);decision(dir,'visual');
+  const status=()=>JSON.parse(episode(dir,'status','--json'));
+  const before=status();
+  fs.mkdirSync(path.join(dir,'draft/current'),{recursive:true});
+  write(dir,'draft/current/animatic.mp4','test receipt');
+  const after=status();
+  assert.deepEqual(after.map(g=>g.digest),before.map(g=>g.digest));
+  assert.notEqual(after[1].revision,before[1].revision);
+  episode(dir,'require','visual');
+  assert.match(deny(dir,'decide','script','rework','Тест','Ответ','--expect',before[1].revision),/ревизию/);
+  assert.match(deny(dir,'decide','script','approve','Тест','Ответ','--expect',after[1].revision),/уже согласован/);
+  decision(dir,'script','rework');assert.equal(status()[1].status,'rework');
+  deny(dir,'ready','script');
 });

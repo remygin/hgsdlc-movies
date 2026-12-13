@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
+import { scriptContext } from '../../tools/episode/gates.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -19,7 +20,21 @@ export function cli(script, args, {cwd=root,ok=true,env=process.env}={}) {
 }
 export const episode = (dir,cmd,...args) => cli('tools/episode/episode.mjs',[cmd,dir,...args]);
 export const deny = (dir,cmd,...args) => cli('tools/episode/episode.mjs',[cmd,dir,...args],{ok:false});
-export const decision = (dir,gate,outcome='approve') => episode(dir,'decide',gate,outcome,'Тестовый пользователь','Синтетическое решение одноразовой фикстуры');
+export const revision = (dir,gate) => JSON.parse(episode(dir,'status','--json')).find(g=>g.gate===gate).revision;
+export const decision = (dir,gate,outcome='approve') => episode(dir,'decide',gate,outcome,'Тестовый пользователь',
+  'Синтетическое решение одноразовой фикстуры','--expect',revision(dir,gate));
+
+// Model a historical receipt on disk. No CLI switch exists to issue this receipt today.
+export function legacyScript(dir) {
+  assert.ok(path.basename(dir).startsWith('academy-regression-'));
+  episode(dir,'ready','draft');
+  const state=get(dir,'production-state.json');
+  assert.deepEqual(state.decisions.map(e=>e.gate),['brief']);
+  state.decisions.push({id:'archived-script',gate:'script',decision:'approve',by:'Тест',
+    comment:'Архивная тестовая фикстура',at:'2026-01-02T00:00:00Z',digest:scriptContext(dir).inputs});
+  put(dir,'production-state.json',state);
+  episode(dir,'require','script');
+}
 export function temp(t, prefix='academy-regression-') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),prefix));
   t.after(() => fs.rmSync(dir,{recursive:true,force:true}));

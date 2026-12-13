@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { blank,put,get,prepared,review,episode,decision,cli } from './helpers/episode.mjs';
+import { blank,put,get,prepared,review,episode,decision,cli,legacyScript} from './helpers/episode.mjs';
 import { audioDuration,inspectVoice,textHash } from '../voiceover/integrity.mjs';
 import { hashFile } from '../tools/episode/files.mjs';
 
@@ -49,7 +49,7 @@ test('both import adapters retain original audio provenance and regenerate the m
   const doc=get(dir,'beats.json');
   doc.beats[0].narration='Тест.';
   put(dir,'beats.json',doc);episode(dir,'views');review(dir,'technical');
-  for(const gate of ['brief','script','visual']) decision(dir,gate);
+  decision(dir,'brief');legacyScript(dir);decision(dir,'visual');
   const input=path.join(dir,'sample.wav');
   execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','sine=frequency=310:sample_rate=48000:duration=1',input]);
   for(const provider of ['file','human']) {

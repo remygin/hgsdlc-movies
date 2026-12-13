@@ -1,6 +1,6 @@
 # Редакционная мастерская HGSDLC Academy
 
-**Статус — proposed.** Здесь собраны предложения об авторской речи и способах объяснения. Образцы написаны для открытой библиотеки. Решение о стиле принимает человек.
+**Статус примеров — proposed.** Для новых эпизодов применяйте [правила вступления](../standards/script-standard.md#начало-эпизода). Сценарий проходит Gate 2 в составе [полного аниматика с голосом](../docs/production-workflow.md#черновой-аниматик). Архивные сценарии отражают решения своего этапа.
 
 | Что вы сейчас решаете | Где посмотреть |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Как выбрать кадр, который добавит смысл или докажет действие | [Визуальная грамматика](visual-narrative-grammar.md) |
 | С чем сравнить фрагмент | [Trailer](references/trailer-examples.md) · [Explainer](references/explainer-examples.md) · [Tutorial](references/tutorial-examples.md) · [Case Study](references/case-study-examples.md) |
 | Как разобрать неудачную фразу | [18 правок с объяснениями](references/narration-before-after.md) · [Антипаттерны повествования](references/storytelling-antipatterns.md) |
-| Как предъявить несколько сценариев на выбор | [Рубрика рецензирования](script-quality-rubric.md) · [Итоги Phase 5](narrative-voice-design-report.md) |
+| Как проверить сценарий и при необходимости сравнить варианты | [Рубрика рецензирования](script-quality-rubric.md) · [Итоги Phase 5](narrative-voice-design-report.md) |
 
 ## Сценарии E02 «Как работает HGSDLC»
 

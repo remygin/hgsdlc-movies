@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {cli,decision,get,put,temp,prepared,episode,review} from './helpers/episode.mjs';
+import {cli,decision,get,put,temp,prepared,episode,review,legacyScript} from './helpers/episode.mjs';
 import {profiles} from '../voiceover/cache.mjs';
 import {audioDuration,inspectVoice,textHash} from '../voiceover/integrity.mjs';
 import {hashFile} from '../tools/episode/files.mjs';
@@ -103,7 +103,7 @@ test('production uses the profile and exact approved beat, retains Gate 3 and ve
   const sample = run({...data,study:true},original);
   voice(args,false);
   assert.deepEqual(get(dir,'audio/manifest.json').takes,[]);
-  for (const gate of ['brief','script','visual']) decision(dir,gate);
+  decision(dir,'brief');legacyScript(dir);decision(dir,'visual');
   assert.match(voice(args,false),/актуальному канону/);
   for (const change of [{beatId:'b02'},{canonicalText:data.canonicalText+' '},{synthesisText:'Другая реплика.'},
     {voice_id:'other'},{model_id:'unexpected'},{parameters:{unexpected:true}}]) {

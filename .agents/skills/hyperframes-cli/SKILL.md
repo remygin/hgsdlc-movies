@@ -5,7 +5,7 @@ description: HyperFrames CLI - scaffold, check frames, edit timelines, preview, 
 
 # hyperframes-cli
 
-Вход — каталог композиции с index.html и зафиксированные зависимости. Запусти `npm run hf -- lint DIR`, затем `npm run hf -- check DIR --json`. Проверь runtime, контраст и фактически проверенные samples. Открой `npm run hf -- preview DIR --no-open`, просмотри каждую сцену. Для эпизода передай каталог эпизода в [штатный монтаж и выпуск](../../../docs/production-workflow.md#монтаж-и-выпуск). Проверь FFprobe и декодированные кадры до Gate 4. Новый рендер после согласования требует нового просмотра и решения. Инфраструктурный smoke вынесен в `npm run smoke:render`. Выход — проверяемый MP4 и отчёт QA.
+Вход — каталог композиции с index.html и зафиксированные зависимости. Запусти `npm run hf -- lint DIR`, затем `npm run hf -- check DIR --json`. Проверь runtime, контраст и фактически проверенные samples. Открой `npm run hf -- preview DIR --no-open`, просмотри каждую сцену. Для [аниматика к Gate 2](../../../docs/production-workflow.md#черновой-аниматик) и [чистового монтажа и выпуска](../../../docs/production-workflow.md#монтаж-и-выпуск) передавай в `cut` каталог эпизода. Проверь FFprobe и декодированные кадры до Gate 4. Новый рендер Production Preview после согласования требует нового просмотра и решения. Инфраструктурный smoke вынесен в `npm run smoke:render`. Выход — проверяемый MP4 и отчёт QA.
 
 Проектная редакция HyperFrames v0.10.36 (Apache-2.0). Соблюдайте [общие правила локального запуска](../../../docs/hyperframes.md#зафиксированное-окружение). [Исходный скилл](https://github.com/heygen-com/hyperframes/blob/e10d4a3f0c79324c1d8a193bce9e3f42e17c9394/skills/hyperframes-cli/SKILL.md).
 

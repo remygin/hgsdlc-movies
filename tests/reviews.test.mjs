@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blank, deny, episode, fillBrief, fillScript, fillVisual, get, put, review, root, write } from './helpers/episode.mjs';
+import { blank, deny, episode, fillBrief, fillScript, fillVisual, get, put, review, root, write,legacyScript} from './helpers/episode.mjs';
 
 function draft(t) {
   const dir = blank(t);
@@ -28,7 +28,7 @@ test('UI evidence names the actual pinned product revision', t => {
   const result = get(dir, 'technical-review.json');
   for (const check of result.checks) check.status = 'pass';
   put(dir, 'technical-review.json', result);
-  episode(dir, 'ready', 'script');
+  episode(dir, 'ready', 'draft');
 });
 
 test('public research cards transfer intact to a technical episode at the research pin', t => {
@@ -54,7 +54,7 @@ test('public research cards transfer intact to a technical episode at the resear
 
   put(dir, 'platform-lock.json', get(root, 'knowledge/research/platform-lock.json'));
   review(dir, 'technical');
-  episode(dir, 'ready', 'script');
+  episode(dir, 'ready', 'draft');
   assert.deepEqual(get(dir, 'sources.json').claims, selected);
 });
 
@@ -94,7 +94,7 @@ test('nonblocking findings are reported without creating a human decision', t =>
   result.checks.find(c => c.area === 'scope').status = 'pass';
   result.findings.push({id:'W1',severity:'warning',status:'open',note:'Тестовая оговорка для редактора'});
   put(dir, 'technical-review.json', result);
-  assert.match(episode(dir, 'ready', 'script'), /WARNING technical\/W1/);
+  assert.match(episode(dir, 'ready', 'draft'), /WARNING technical\/W1/);
   assert.deepEqual(get(dir, 'production-state.json').decisions, []);
 });
 
@@ -146,7 +146,7 @@ test('only recording steps named in the script invalidate the technical review a
   for (const check of result.checks) check.status = 'pass';
   put(dir, 'technical-review.json', result);
   decision(dir, 'brief');
-  decision(dir, 'script');
+  legacyScript(dir);
   const approved = episode(dir, 'review-target', 'technical');
   plan.steps[1].target.css = '.fixture-ready';
   put(dir, 'recording-plan.json', plan);

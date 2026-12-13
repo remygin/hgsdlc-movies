@@ -31,6 +31,21 @@
         "id": {"$ref":"#/definitions/id"}, "duration": {"$ref":"#/definitions/duration"},
         "purpose": {"$ref":"#/definitions/text"}, "narration": {"type":"string"},
         "headline": {"type":"string"}, "visual_intent":{"$ref":"#/definitions/text"}, "transition":{"$ref":"#/definitions/text"},
+        "draft": {
+          "type":"object","additionalProperties":false,
+          "properties":{
+            "chapter":{"$ref":"#/definitions/text"},
+            "label":{"type":"string","pattern":"\\S","maxLength":36},
+            "labels":{"type":"array","minItems":2,"maxItems":3,"items":{"type":"string","pattern":"\\S","maxLength":36}},
+            "detail":{"type":"string","pattern":"\\S","maxLength":100},
+            "hold":{"type":"number","minimum":0},
+            "frame":{"type":"object","additionalProperties":false,"required":["path","sha256","claim"],
+              "properties":{"path":{"type":"string","pattern":"^research/.+\\.(png|jpe?g|webp)$"},
+                "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"claim":{"$ref":"#/definitions/id"}}},
+            "focus":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number","minimum":0,"maximum":1}}
+          },
+          "dependencies":{"focus":["frame"]}
+        },
         "layers": {"type":"array","items":{"type":"object","required":["id","role","asset_kind","motion","z"],"properties":{
           "id":{"$ref":"#/definitions/id"}, "role":{"$ref":"#/definitions/text"}, "asset_kind":{"$ref":"#/definitions/text"},
           "motion":{"$ref":"#/definitions/text"}, "z":{"type":"integer"}

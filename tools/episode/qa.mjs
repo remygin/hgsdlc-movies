@@ -8,7 +8,7 @@ const required = ['hyperframes', 'decode', 'streams', 'dimensions', 'fps', 'dura
 const ffArgs = ['-hide_banner', '-nostdin', '-protocol_whitelist', 'file,pipe'];
 function ffmpeg(...args) { return execFileSync('ffmpeg', [...ffArgs, '-v', 'error', ...args]); }
 function frameRate(value) { const [n,d] = String(value).split('/').map(Number); return n / d; }
-function checkDiagnostics(d) {
+export function checkDiagnostics(d) {
   assert(d.ok && !d.browserSkipped && !d.cached && d.lint?.ok && d.lint.filesScanned > 0 && d.runtime?.ok && d.layout?.ok && d.layout.samples?.length > 0, 'Не завершены диагностика HyperFrames и браузерный layout');
   assert(d.contrast?.ok && d.contrast.enabled && d.contrast.samples?.length > 0 && Number.isInteger(d.contrast.checked), 'Аудит контраста отключён или не измерен');
   const warnings = ['lint','runtime','layout','contrast','motion','craft','audio'].reduce((sum, id) => sum + (d[id]?.warningCount || 0), 0);

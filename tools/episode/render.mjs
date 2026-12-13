@@ -4,6 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { assert, hashFile, localFile, readJson, root, writeJson } from './files.mjs';
 import { deriveTimeline, hf, inputDigest } from './timeline.mjs';
+import { renderDraft } from './draft.mjs';
 import { runQa } from './qa.mjs';
 
 function requireGate(dir, gate) {
@@ -84,13 +85,16 @@ function final(dir, tmp) {
   });
 }
 export function cut(stage, episode) {
-  assert(['preview','final'].includes(stage) && episode, 'cut preview|final episodes/EP-...');
+  assert(['draft','preview','final'].includes(stage) && episode, 'cut draft|preview|final episodes/EP-...');
   const dir = fs.realpathSync(episode);
   const lock = localFile(dir, '.cut-lock');
   fs.mkdirSync(lock);
   try {
     const tmp = fs.mkdtempSync(path.join(dir, '.cut-'));
-    try { return stage === 'preview' ? preview(dir, tmp) : final(dir, tmp); }
+    try {
+      if (stage === 'draft') return renderDraft(dir, tmp, commit);
+      return stage === 'preview' ? preview(dir, tmp) : final(dir, tmp);
+    }
     catch (error) {
       if (stage === 'preview') {
         const qa = path.join(tmp, 'qa.json');

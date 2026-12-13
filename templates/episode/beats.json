@@ -9,8 +9,8 @@
   "academy": {"mode": "tutorial", "arc": "how_it_works"},
   "visual": {},
   "beats": [{
-    "id": "b01", "duration": 6, "purpose": "Ориентация",
-    "headline": "", "narration": "", "silent_purpose": "Заготовка для согласования результата",
+    "id": "b01", "duration": 6, "purpose": "Практическая задача",
+    "draft": {}, "headline": "", "narration": "", "silent_purpose": "Заготовка для согласования результата",
     "visual_intent": "Показать результат, определённый в брифе",
     "transition": "cut", "layers": [],
     "academy": {"objective": "Сформулировать наблюдаемый результат", "material": "title", "actions": [], "claims": [], "artifacts": []}

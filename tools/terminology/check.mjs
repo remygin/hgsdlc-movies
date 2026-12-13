@@ -80,6 +80,8 @@ function aiErrors(text, at) {
 export function checkAiSpelling(doc) {
   const errors = aiErrors(doc.project?.title ?? '', 'Название эпизода');
   for (const b of doc.beats) {
+    for (const text of [b.draft?.chapter, b.draft?.detail, b.draft?.label, ...(b.draft?.labels ?? [])])
+      if (text) errors.push(...aiErrors(text, b.id + ' · аниматик'));
     errors.push(...aiErrors(b.narration, b.id + ' · речь'), ...aiErrors(b.headline ?? '', b.id + ' · заголовок'));
   }
   return errors;

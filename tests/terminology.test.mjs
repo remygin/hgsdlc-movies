@@ -95,7 +95,7 @@ test('Gate 2 rejects the old abbreviation even after projections and technical r
     review(dir,'technical');
     episode(dir,'validate');
     episode(dir,'ready','brief');
-    if (ok) episode(dir,'ready','script');
+    if (ok) episode(dir,'ready','draft');
     else assert.match(deny(dir,'ready','script'),/b01 · заголовок · ИИ → AI/);
   }
 });

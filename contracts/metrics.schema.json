@@ -24,6 +24,12 @@
     "accepted_at": {"$ref": "#/definitions/date"},
     "active_minutes": {"$ref": "#/definitions/amount"},
     "decision_wait_minutes": {"$ref": "#/definitions/amount"},
+    "first_animatic_minutes": {"$ref": "#/definitions/amount"},
+    "animatic_iterations": {"$ref": "#/definitions/count"},
+    "changed_speech_blocks": {"$ref": "#/definitions/count"},
+    "animatic_reused_fraction": {"anyOf": [{"const": "unknown"}, {"type": "number", "minimum": 0, "maximum": 1}]},
+    "animatic_comments": {"$ref": "#/definitions/count"},
+    "draft_regenerations": {"$ref": "#/definitions/count"},
     "script_iterations": {"$ref": "#/definitions/count"},
     "visual_iterations": {"$ref": "#/definitions/count"},
     "screen_retakes": {"$ref": "#/definitions/count"},
@@ -32,6 +38,7 @@
     "reused_assets": {"$ref": "#/definitions/count"},
     "new_assets": {"$ref": "#/definitions/count"},
     "elevenlabs_credits": {"$ref": "#/definitions/amount"},
+    "production_voice_credits": {"$ref": "#/definitions/amount"},
     "final_seconds": {"anyOf": [{"const": "unknown"}, {"type": "number", "exclusiveMinimum": 0}]},
     "defects": {
       "anyOf": [
@@ -41,7 +48,9 @@
           "required": ["id", "detected_at_stage", "issue", "status"],
           "properties": {
             "id": {"$ref": "#/definitions/text"},
+            "kind": {"enum": ["script", "visual", "other", "unknown"]},
             "detected_at_stage": {"anyOf": [{"const": "unknown"}, {"type": "integer", "minimum": 1, "maximum": 9}]},
+            "detected_in": {"enum": ["script", "animatic", "visual", "production", "preview", "other", "unknown"]},
             "issue": {"$ref": "#/definitions/text"},
             "status": {"enum": ["open", "resolved"]}
           }

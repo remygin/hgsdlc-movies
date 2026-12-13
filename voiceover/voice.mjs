@@ -59,6 +59,12 @@ async function run() {
     throw Error('voice fixture|EPISODE BEAT draft|production|local|file|human [REQUEST.json|аудиофайл] [MASTER.wav]');
   const smoke = target === 'fixture';
   const episode = smoke ? path.join(root,'output','voice-test') : await fs.realpath(target);
+  if (!smoke && mode === 'draft') {
+    assert(!input, 'Для черновика используется только локальная озвучка канона');
+    const {sampleDraft} = await import('../tools/episode/draft.mjs');
+    console.log(JSON.stringify(sampleDraft(episode, beatId)));
+    return;
+  }
   const requireGate = () => {
     if (!smoke) execFileSync(process.execPath,[path.join(root,'tools/episode/episode.mjs'),'require',episode,'visual'],{stdio:'inherit'});
   };
