@@ -63,6 +63,46 @@ test('draft speech follows the canon, measures each cue and reuses unchanged tak
   assert.throws(()=>draftVoice(dir,work(),doc),/Повреждён/);
 });
 
+test('agent names use the local pronunciation while preserving product and filter spelling',t=>{
+  const {dir,work,doc,calls} = fixture(t);
+  const narration = 'Qwen и GigaCode. Выберите gigacode. OpenCode и opencode.';
+  doc.beats = [{id:'agent', narration}];
+  const read = draftVoice(dir,work(),doc);
+  assert.equal(calls.map(x=>x.text).join(' '),'Квэ́н и ГигаКо́д. Выберите ГигаКо́д. О́пен Ко́д и О́пен Ко́д.');
+  assert.equal(read.takes[0].captions.map(c=>c.text).join(' '),narration);
+});
+
+test('local reading keeps quoted UI labels intact in captions and isolates the pace in the cache',t=>{
+  const {dir,work,doc,calls} = fixture(t);
+  doc.beats = [{id:'ui', narration:'Откройте «Настройки Git». Выберите claude.'}];
+  const base = work();
+  const first = draftVoice(dir,base,doc);
+  assert.equal(first.rate,150);
+  assert.deepEqual(calls.map(x=>x.text), ['Откройте Настройки Гит.', 'Выберите Клод.']);
+  assert.equal(first.takes[0].captions.map(c=>c.text).join(' '),doc.beats[0].narration);
+  doc.project.draft_rate = 181;
+  assert.throws(()=>verifyDraftVoice(base,doc));
+  const faster = draftVoice(dir,work(),doc);
+  assert.equal(faster.rate,181);
+  assert.notEqual(faster.takes[0].cacheKey,first.takes[0].cacheKey);
+  assert.equal(faster.reused,0);
+  assert.equal(draftVoice(dir,work(),doc).reused,1);
+  doc.project.draft_rate = -1;
+  assert.throws(()=>draftVoice(dir,work(),doc),/темп/);
+});
+
+test('draft GitVerse walkthrough keeps technical names visible and phonetics in speech only',t=>{
+  const {dir,work,doc,calls}=fixture(t);
+  const narration='GitVerse, master и main. OpenSpec и qwen. Bash, Gradle, Java и Node.js с npm.';
+  doc.beats=[{id:'one',narration}];
+  const manifest=draftVoice(dir,work(),doc);
+  assert.deepEqual(calls.map(c=>c.text),[
+    'Гитвёрс, ма́стер и мэйн.', 'О́пен Спэ́к и Квэ́н.',
+    'бэш, Грэйдл, Джа́ва и Ноуд джей эс с эн пи эм.'
+  ]);
+  assert.equal(manifest.takes[0].captions.map(c=>c.text).join(' '),narration);
+});
+
 test('a silent primary voice triggers only a local Russian fallback and reports it',t=>{
   const {dir,work,doc,calls}=fixture(t,['Milena','Другой голос'],['Milena']);
   const warning=t.mock.method(console,'error',()=>{});

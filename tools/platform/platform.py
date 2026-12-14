@@ -375,7 +375,7 @@ def prepare_demo(evidence, definition, reset):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["up","verify","stop","lock","update-lock","prepare-pin",
-                       "pinned","verify-pin","stop-pin","reset-fixture","check-fixture","capture"])
+                       "pinned","verify-pin","stop-pin","reset-fixture","check-fixture","capture","rehearse"])
     parser.add_argument("episode", nargs="?")
     args = parser.parse_args()
     action = args.action
@@ -390,6 +390,9 @@ def main():
             return
         if action == "capture" and args.episode != "platform":
             subprocess.run(["node",PROJECT / "tools/episode/episode.mjs","require",args.episode,"visual"],check=True)
+        if action == "rehearse":
+            subprocess.run(["node",PROJECT / "tools/episode/episode.mjs","require",args.episode,"brief"],check=True)
+            subprocess.run(["node",PROJECT / "tools/episode/episode.mjs","route",args.episode],check=True)
         if action in {"up","verify","lock","update-lock"}:
             if args.episode:
                 path, data = episode_lock(args.episode, allow_new=action == "lock")
@@ -419,14 +422,14 @@ def main():
             result = ensure(sha, start_instance=action not in {"verify-pin","check-fixture"}, pinned=True)
             if not smoke and data["version"] != result["version"]:
                 raise ValueError("Running product version differs from the episode lock")
-            if action in {"capture","reset-fixture","check-fixture"}:
+            if action in {"capture","rehearse","reset-fixture","check-fixture"}:
                 plan = json.loads(plan_path.read_text())
                 if plan.get("target") != "platform":
                     raise ValueError("Expected a platform recording plan")
                 demo = prepare_demo(result, plan.get("fixture"), reset=action!="check-fixture")
-                if action == "capture":
+                if action in {"capture","rehearse"}:
                     # Serialize the complete take with startup, pin selection and resets.
-                    session_config = json.dumps({"platform":result,"fixture":demo})
+                    session_config = json.dumps({"platform":result,"fixture":demo,"rehearse":action=="rehearse"})
                     script = PROJECT / "recording/playwright/session.mjs"
                     subprocess.run(["node",script,args.episode],input=session_config,text=True,check=True)
                 result = demo

@@ -8,6 +8,12 @@ import { gates, stages, validateState, scriptContext } from './gates.mjs';
 import { verifyCaptures } from './captures.mjs';
 import { textHash } from '../../voiceover/integrity.mjs';
 import { checkAiSpelling } from '../terminology/check.mjs';
+import {enabled,initTutorial,checkBrief,checkRules,verifyRoute,checkSequence,family} from './tutorial.mjs';
+import {checkMedia,inspectMovie,reviewTemplate,subtitleProfile} from './tutorial-media.mjs';
+import {speechReport,speechTemplate,verifySpeechReview} from './speech-review.mjs';
+import {inheritAudits,prepareAudit,verifyAudit} from './independent.mjs';
+import {buildPage,inheritBaselines,markPageShown,pageRevision} from './showcase.mjs';
+import {attemptsCommand,inheritAttempts,validateAttempts} from './attempts.mjs';
 
 const modes = {trailer: 'bab', explainer: 'how_it_works', tutorial: 'how_it_works', 'case-study': 'man_in_hole'};
 
@@ -80,7 +86,7 @@ function inspect(dir) {
       check(stat?.isFile() && stat.size && a.license_note?.trim() && a.source?.trim(), 'Файл или происхождение ' + a.id);
     }
   }
-  return {doc, timings, claims, manifest, lock};
+  return {doc, timings, claims, manifest, lock, plan};
 }
 function views(dir, save, model = inspect(dir), stage = null) {
   const {doc, timings} = model;
@@ -182,17 +188,29 @@ function readyScript(dir, model, notices) {
   if (doc.beats.some(b => b.draft?.frame || b.academy.actions.length || ['screen-recording','screenshot'].includes(b.academy.material))) required.add('product-behavior');
   reviewed(dir, 'technical', notices, required);
 }
-function readyVisual(dir) {
+function readyVisual(dir,doc) {
   const text = prose(dir, 'visual-direction.md');
   const studies = new Set();
+  const missing = new Set(enabled(dir) ? doc.beats.map(b=>family(b,doc)) : []);
+  const examples = new Set();
   for (const match of text.matchAll(/!?\[[^\]\n]*\]\(<?(style-studies\/[^)<>]+)>?\)/g)) {
     const name = decodeURIComponent(match[1]);
     const file = localFile(dir, name);
     const stat = fs.statSync(file, {throwIfNoEntry:false});
     check(stat?.isFile() && stat.size, 'Нет визуального образца ' + name);
     studies.add(hashFile(file));
+    const sample = /^!?\[([a-z-]+) · ([\w-]+)(?: · |\])/.exec(match[0]);
+    if (sample) {
+      const beat = doc.beats.find(b=>b.id===sample[2]);
+      if (beat && family(beat,doc)===sample[1] && !examples.has(hashFile(file))) {
+        missing.delete(sample[1]);
+        examples.add(hashFile(file));
+      }
+    }
   }
   check(studies.size >= 2, 'Предъявите два различных локальных образца из style-studies/ в visual-direction.md');
+  check(!missing.size,'P04 Не представлены образцы [тип · ID](style-studies/…) для '+[...missing].join(', '));
+  if (enabled(dir)) subtitleProfile(dir);
 }
 async function ready(dir, gate) {
   // Draft preflight checks the same reviewed script, without requiring the movie it will build.
@@ -202,14 +220,22 @@ async function ready(dir, gate) {
   const notices = [];
   sections(dir, 'brief.md', ['Тема и границы', 'Зритель', 'Ожидаемый результат', 'Формат и ограничения']);
   sections(dir, 'learning-objectives.md', ['Предварительные знания', 'Цель', 'Проверка результата']);
+  const controls = enabled(dir);
+  const brief = controls && checkBrief(dir,model.doc);
   if (idx >= 1) {
+    if (controls) {
+      checkRules(dir,model.doc,model.plan);
+      verifyRoute(dir,model.doc,model.plan,brief);
+      verifySpeechReview(dir);
+    }
     views(dir, false, model, gate);
     readyScript(dir, model, notices);
   }
-  if (idx >= 2) readyVisual(dir);
+  if (idx >= 2) readyVisual(dir,model.doc);
   if (idx >= 1 && gate !== 'draft' && !scriptContext(dir).legacy) {
     const {verifyDraft} = await import('./draft.mjs');
     verifyDraft(dir);
+    if (controls) verifyAudit(dir,checkMedia(dir,'draft'));
   }
   if (idx === 3) {
     prose(dir, 'qa-report.md');
@@ -226,12 +252,14 @@ async function ready(dir, gate) {
     notices.push(...voice.warnings.map(w => 'WARNING ' + w));
     const {verifyMachineQa} = await import('./qa.mjs');
     verifyMachineQa(dir);
+    if (controls) verifyAudit(dir,checkMedia(dir,'preview'));
     const required = new Set(['content', 'visual', 'media']);
     if (model.doc.beats.some(b => b.narration.trim())) required.add('narration');
     if (model.doc.beats.some(b => b.academy.claims.length)) required.add('technical');
     reviewed(dir, 'video', notices, required);
   }
   for (const notice of notices) console.error(notice);
+  return notices;
 }
 async function decide(dir, [gate, decision, by, comment, ...options]) {
   check(Object.hasOwn(stages, gate) && ['approve','rework','reject'].includes(decision) && by?.trim() && comment?.trim(), 'decide DIR brief|script|visual|preview approve|rework|reject "автор" "комментарий" --expect REVISION');
@@ -256,11 +284,19 @@ async function decide(dir, [gate, decision, by, comment, ...options]) {
     fs.renameSync(tmp, file);
   } finally { fs.rmdirSync(lock); }
 }
-function create(id, mode) {
+function create(id, mode, ...options) {
+  check(!options.length || (mode==='tutorial' && options.length===2 && options[0]==='--from'),
+    'new EP-001-name tutorial [--from DIR]');
   check(/^EP-\d{3,}-[a-z0-9][a-z0-9-]*$/.test(id) && Object.hasOwn(modes, mode), 'new EP-001-name trailer|explainer|tutorial|case-study');
   const episodes = path.join(root,'episodes');
   const dest = path.join(episodes,id);
   check(!fs.existsSync(dest), 'Эпизод уже существует');
+  if (mode==='tutorial' && /-v\d+$/.test(id) && !options.length) {
+    const base=id.replace(/-v\d+$/,'');
+    const earlier=fs.readdirSync(episodes,{withFileTypes:true}).filter(e=>e.isDirectory() &&
+      e.name.replace(/-v\d+$/,'')===base && enabled(path.join(episodes,e.name)));
+    check(!earlier.length,'P02 Передайте --from DIR предыдущей редакции для переноса условий');
+  }
   const tmp = fs.mkdtempSync(path.join(episodes,'.new-'));
   try {
     fs.cpSync(path.join(root,'templates/episode'),tmp,{recursive:true});
@@ -272,8 +308,15 @@ function create(id, mode) {
     doc.beats[0].purpose = {tutorial:'Практическая задача', explainer:'Тема и понятие',
       'case-study':'Исходные условия и задача', trailer:'Продуктовая идея'}[mode];
     writeJson(file, doc);
+    if (mode==='tutorial') initTutorial(tmp,options[1]);
     const metrics = path.join(tmp, 'metrics.json');
     writeJson(metrics, {...json(metrics), started_at:new Date().toISOString()});
+    if (options[1]) {
+      const source=fs.realpathSync(options[1]);
+      inheritAttempts(tmp,source);
+      inheritAudits(tmp,source);
+      inheritBaselines(tmp,source);
+    }
     views(tmp, true);
     fs.renameSync(tmp, dest);
     console.log(dest);
@@ -281,14 +324,65 @@ function create(id, mode) {
 }
 try {
   const [cmd, arg, ...args] = process.argv.slice(2);
-  if (cmd === 'new') create(arg,args[0]);
+  if (cmd === 'new') create(arg,...args);
   else {
-    check(arg, 'episode new|validate|views|ready|status|require|decide|review-target|locate');
+    check(arg, 'episode new|validate|views|ready|status|require|decide|review-target|locate|route|speech|check|audit|review|attempts');
     const dir = fs.realpathSync(arg);
     if (cmd === 'validate' || cmd === 'views') {
-      views(dir, cmd === 'views');
-      if (cmd === 'validate') validateMetrics(dir);
+      const model=inspect(dir);
+      views(dir, cmd === 'views',model);
+      if (cmd === 'validate') {
+        validateMetrics(dir);
+        validateAttempts(dir);
+        if (enabled(dir)) checkRules(dir,model.doc,model.plan,false);
+      }
       console.log('OK ' + dir);
+    } else if (cmd === 'route') {
+      check(enabled(dir),'Команда route предназначена для новых Tutorial');
+      const {doc,plan}=inspect(dir);
+      const brief=checkBrief(dir,doc);
+      const checks=checkSequence(doc,plan,brief).map(s=>s.id);
+      const coverage=checkRules(dir,doc,plan);
+      console.log(JSON.stringify({checks,coverage,extra:plan.steps.filter(s=>s.extra_reason).map(s=>s.id)},null,2));
+    } else if (cmd==='attempts') {
+      const result=args[0]==='shown'?markPageShown(dir,args,attemptsCommand):attemptsCommand(dir,args);
+      console.log(JSON.stringify(result,null,2));
+    } else if (cmd==='audit' || cmd==='review') {
+      const [stage]=args;
+      check(enabled(dir) && args.length===1 && ['draft','preview'].includes(stage),'episode '+cmd+' DIR draft|preview для нового Tutorial');
+      if (cmd==='audit') {
+        const audit=verifyAudit(dir,inspectMovie(dir,stage));
+        console.log(JSON.stringify(audit,null,2));
+      } else {
+        const revision=pageRevision(dir,stage);
+        const notices=await ready(dir,stage==='draft'?'script':'preview');
+        console.log(JSON.stringify(buildPage(dir,stage,revision,notices),null,2));
+      }
+    } else if (cmd === 'check' || cmd==='speech') {
+      const speech=cmd==='speech';
+      const [stage,flag]=speech?['speech',args[0]]:args;
+      check((speech || ['draft','preview'].includes(stage)) && args.length===(speech?0:1)+(flag==='--prepare'?1:0),
+        'episode speech DIR [--prepare] или episode check DIR draft|preview [--prepare]');
+      const report=speech?speechReport(dir):inspectMovie(dir,stage);
+      if (flag) {
+        check(enabled(dir),'Для архивного эпизода доступен только анализ без записи');
+        const file=localFile(dir,'tutorial/'+stage+'-review.json');
+        const receipt=speech?speechTemplate(report):reviewTemplate(report);
+        if (fs.existsSync(file)) {
+          const previous=json(file);
+          if (previous.subject!==receipt.subject) {
+            const backup=localFile(dir,'tutorial/'+stage+'-'+randomUUID()+'.json');
+            fs.renameSync(file,backup);
+            console.error('Предыдущие наблюдения сохранены в '+backup);
+          }
+        }
+        if (!speech || report.signals.length) {
+          if (!fs.existsSync(file)) fs.writeFileSync(file,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+          console.error('Заполните '+file);
+        }
+        if (!speech) console.error('Передайте другому рецензенту переходы из '+prepareAudit(dir,report));
+      }
+      console.log(JSON.stringify(report,null,2));
     } else if (cmd === 'ready') {
       await ready(dir,args[0]);
       console.log('READY ' + args[0]);

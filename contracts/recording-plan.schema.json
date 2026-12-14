@@ -9,7 +9,17 @@
     "initial":{"$ref":"#/definitions/selector"},"final":{"$ref":"#/definitions/selector"},
     "steps":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","action","target"],
       "properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_-]*$"},"action":{"enum":["click","hover","fill","wait"]},
-        "target":{"$ref":"#/definitions/selector"},"value":{"type":"string"}},
+        "target":{"$ref":"#/definitions/selector"},"value":{"type":"string"},
+        "guide":{"type":"string","pattern":"\\S"},"extra_reason":{"type":"string","pattern":"\\S"},
+        "expect":{"type":"object","additionalProperties":false,"required":["phase","read","equals"],
+          "properties":{
+            "phase":{"enum":["start","saved","reopened","result"]},
+            "read":{"enum":["text","value"]},"equals":{"type":"string"},
+            "claim":{"type":"string","pattern":"\\S"},"outcome":{"type":"string","pattern":"\\S"}
+          },
+          "if":{"properties":{"phase":{"const":"result"}}},"then":{"required":["claim","outcome"]}
+        }},
+      "dependencies":{"expect":{"properties":{"action":{"const":"wait"}}}},
       "if":{"properties":{"action":{"const":"fill"}}},"then":{"required":["value"]},"else":{"not":{"required":["value"]}}}},
     "redact":{"type":"array","uniqueItems":true,"items":{"type":"string","pattern":"\\S"}}
   },

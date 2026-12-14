@@ -31,6 +31,7 @@ function checkStill(file, id, ext) {
   const frames = result.status === 0 && !result.stderr && JSON.parse(result.stdout).frames;
   assert(frames?.length === 1 && frames[0].width > 0 && frames[0].height > 0,
     'Для ' + id + ' нужен один читаемый кадр PNG, JPEG или WebP');
+  return frames[0];
 }
 
 // Each shot refers to a reviewed local still or an explicitly marked sketch.
@@ -44,13 +45,21 @@ export function buildComposition(dir, tmp, doc, timeline, assets = {}) {
   fs.mkdirSync(dest);
   const media = path.join(dest, 'assets');
   fs.mkdirSync(media);
-  const css = installFonts(path.join(media, 'fonts'));
+  let css = installFonts(path.join(media, 'fonts'));
+  const windows = doc.visual?.windows;
+  if (windows) {
+    assert(width === 1920 && height === 1080, 'Окна терминала рассчитаны на Full HD');
+    for (const name of ['DejaVuSansMono.ttf','DejaVuSansMono-LICENSE.txt']) {
+      fs.copyFileSync(path.join(root,'design-system/style-bake-off/shared/fonts',name),path.join(media,'fonts',name));
+    }
+    css += '@font-face{font-family:Code;src:url(assets/fonts/DejaVuSansMono.ttf) format("truetype");font-weight:400}';
+  }
   fs.copyFileSync(path.join(root, 'node_modules/gsap/dist/gsap.min.js'), path.join(media, 'gsap.min.js'));
   const images = new Map();
   const shots = scenes.map(({id,start,duration,speech,captions},i) => {
     const b = doc.beats[i];
     assert(id === b.id, 'Порядок сцен аниматика расходится с каноном');
-    const {labels, focus, detail, label} = b.draft ?? {};
+    const {labels, focus, detail, label, initialFocus, focusAt, focusScale, parallel, terminal, fullscreen} = b.draft ?? {};
     let image;
     if (Object.hasOwn(assets,id)) {
       const file = localFile(dir, path.relative(dir, assets[id]));
@@ -62,13 +71,18 @@ export function buildComposition(dir, tmp, doc, timeline, assets = {}) {
         const copy = path.join(media, name + ext);
         fs.copyFileSync(file, copy);
         assert(hashFile(copy) === sha256, 'Изменился исходный снимок ' + id);
-        checkStill(copy,id,ext);
-        images.set(sha256, {name, ext});
+        images.set(sha256, {name, ext, size:checkStill(copy,id,ext)});
       }
       image = images.get(sha256).name;
+      if (fullscreen) {
+        const size = images.get(sha256).size;
+        assert(size.width*height === size.height*width, 'Неверные пропорции полноэкранного снимка ' + id);
+      }
     }
-    if (focus) {
-      const [x,y,w,h] = focus;
+    assert(!fullscreen || (image && !parallel && (focusScale ?? 1) === 1),
+      'Для полного экрана нужен снимок без кадрирования ' + id);
+    for (const rect of [initialFocus,focus].filter(Boolean)) {
+      const [x,y,w,h] = rect;
       assert(image && x>=0 && y>=0 && w>0 && h>0 && x+w<=1 && y+h<=1,
         'Укажите область фокуса внутри проверенного кадра ' + id);
     }
@@ -76,9 +90,28 @@ export function buildComposition(dir, tmp, doc, timeline, assets = {}) {
     const kind = image ? 'still' : labels ? 'diagram' : material === 'code' && detail ? 'code' :
       material !== 'title' && detail ? 'explain' : 'title';
     const ui = ['screen-recording','screenshot'].includes(material);
-    const tag = {still:'Кадр интерфейса', diagram:'Условная схема', code:'Пример кода',
+    assert(!terminal || kind === 'code', 'Команда терминала требует плана с кодом ' + id);
+    const tag = {still:'Кадр интерфейса', diagram:'Условная схема', code:terminal ? 'Терминал · пример' : 'Пример кода',
       explain:ui ? 'Эскиз интерфейса' : 'Эскиз', title:ui ? 'Эскиз интерфейса' : 'Аниматик'}[kind];
-    return {id,start,duration,speech,captions,kind,image,labels,focus,detail,tag,label,
+    const pane = windows?.[id];
+    if (pane) {
+      assert(kind === 'code' && [1,2,3].includes(pane.number) && typeof pane.folder === 'string' &&
+        Array.isArray(pane.rows) && pane.rows.length > 0 && pane.rows.length <= 3 &&
+        pane.rows.every(row => typeof row === 'string' && row.length <= 80) &&
+        pane.active === pane.rows.length-1 && pane.rows[pane.active] === detail, 'Проверьте команды в окне ' + id);
+    }
+    const typing = doc.visual?.typing?.[id];
+    if (typing) {
+      const {x,y,w,h,text} = typing;
+      assert(fullscreen && image && [x,y,w,h].every(Number.isFinite) &&
+        x>=0 && y>=0 && w>0 && h>0 && x+w<=width && y+h<=height &&
+        typeof text==='string' && text.length>0 && text.length<=64,
+        'Проверьте поле ввода ' + id);
+    }
+    // Keep timed cues in the review timeline and VTT even when the picture is clean.
+    const visibleCaptions = doc.visual?.burn_in_subtitles === false ? [] : captions;
+    return {id,start,duration,speech,captions:visibleCaptions,kind,image,labels,focus,detail,tag,label,pane,typing,
+      initialFocus,focusAt,focusScale,parallel,terminal,fullscreen,
       title:b.headline?.trim() || b.purpose, transition:doc.beats[i-1]?.transition || 'cut'};
   });
   const tokens = readJson(path.join(root,'design-system/video-brand/tokens/academy.json'));
@@ -89,6 +122,7 @@ export function buildComposition(dir, tmp, doc, timeline, assets = {}) {
     `const T=${JSON.stringify(tokens)}, shots=${data}, duration=${duration};`,
     source('design-system/components/identity.js'),
     source('design-system/components/connection.js'),
+    windows ? source('tools/episode/draft-windows.js') : '',
     source('tools/episode/draft-scene.js'),
     '}'
   ].join('\n'));

@@ -6,7 +6,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { assert, hashFile, localFile, readJson, root, writeJson } from './files.mjs';
 import { gates, scriptContext } from './gates.mjs';
 import { hf, probe } from './timeline.mjs';
-import { checkDiagnostics } from './qa.mjs';
+import { checkDiagnostics, contactSheet } from './qa.mjs';
+import {enabled} from './tutorial.mjs';
+import {analyzeMovie} from './tutorial-media.mjs';
 import { buildComposition } from './draft-composition.mjs';
 import { draftVoice, verifyDraftVoice } from '../../voiceover/draft.mjs';
 
@@ -227,11 +229,12 @@ function publish(dir,base) {
   }
 }
 
-export function renderDraft(dir,tmp,commit) {
+export function renderDraft(dir,tmp,commit,attempt) {
   const {inputs,legacy} = preflight(dir);
   const initial = status(dir);
   if (!legacy && initial.status==='approve') {
     verifyDraft(dir);
+    if (attempt) attempt.reused=true;
     return movie(current(dir));
   }
   const doc = load(dir,'beats.json');
@@ -248,12 +251,19 @@ export function renderDraft(dir,tmp,commit) {
   checkDiagnostics(diagnostics);
   writeJson(path.join(base,'hf-check.json'),diagnostics);
   const silent = path.join(tmp,'silent.mp4'), raw = path.join(tmp,'mix.pcm');
+  if (attempt) attempt.rendered=true;
   hf('render',comp,'--fps',String(timeline.fps),'--quality','looks','-o',silent);
   mux(base,silent,raw,timeline,voice);
   ffmpeg('-i',movie(base),'-map','0:v:0','-map','0:a:0','-f','null','-');
   const report = {version:1, inputs, created_at:new Date().toISOString(), ...summary(timeline,voice),
     duration:streams(movie(base),timeline,doc.project.aspect), voice_windows:checkMix(base,raw), sha256:hashes(base),
     changes:changes(dir,timeline,voice)};
+  if (enabled(dir)) {
+    report.tutorial=analyzeMovie(dir,'draft',base,timeline);
+    const sheet=path.join(base,'contact.jpg');
+    contactSheet(movie(base),sheet,timeline,report.tutorial.frames);
+    report.contact_sha256=hashFile(sheet);
+  }
   writeJson(path.join(base,'report.json'),report);
   verifyDraft(dir,base);
   commit(dir,()=>{

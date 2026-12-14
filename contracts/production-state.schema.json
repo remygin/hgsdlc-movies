@@ -6,6 +6,15 @@
     "decisions"
   ],
   "properties": {
+    "tutorial_controls": {"const": 1},
+    "inherited_controls": {
+      "type": "object",
+      "required": ["origin", "ids"],
+      "properties": {
+        "origin": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "ids": {"type":"array","uniqueItems":true,"items":{"type":"string","pattern":"\\S"}}
+      }
+    },
     "version": {
       "const": 1
     },

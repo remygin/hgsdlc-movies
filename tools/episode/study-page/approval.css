@@ -1,0 +1,48 @@
+button:disabled {opacity:.5; cursor:default}
+.primary, .tools .primary {background:var(--mint); color:var(--ink); font-weight:600; padding:9px 16px; border:0; border-radius:7px}
+.primary:hover, .tools .primary:hover {background:#9affe6; color:var(--ink)}
+#add, #save-text, #save-notes {color:var(--mint); white-space:nowrap; font-size:14px}
+#add:hover, #save-text:hover, #save-notes:hover {text-decoration:underline}
+#chapters button {border-top:3px solid var(--rail)}
+#chapters button[aria-current] {border-color:var(--mint)}
+#chapters button[aria-current] time:before {display:none}
+#now {white-space:nowrap}
+#stage {max-width:none}
+.eyebrow {display:flex; flex-wrap:wrap}
+#title {overflow-wrap:anywhere}
+#speech .line {border-radius:0 6px 6px 0}
+#speech .line p, .issue p {white-space:pre-wrap}
+.line .jump span {white-space:normal; overflow-wrap:anywhere}
+.visual, .issue small, #storage, #info p, .meta {font-size:14px; color:var(--dim); margin:7px 0}
+.visual {display:block; padding-left:10px; border-left:1px solid #326267}
+.plain .visual {display:none}
+#changes h3 {margin-top:8px}
+.issue .jump {color:var(--mint)}
+.issue .jump span {font-size:13px}
+.issue small {display:block}
+#missing, #warnings, .pending {color:#ffd393}
+.fixed {color:var(--mint)}
+dialog {width:540px}
+.content {padding:22px; overflow:auto; overflow-wrap:anywhere}
+.content h3, .content p, .content ul, .content fieldset {margin:0 0 16px}
+.content fieldset {border:1px solid #315057; border-radius:6px; display:flex; flex-wrap:wrap; gap:12px}
+.content input {accent-color:var(--mint)}
+textarea {color:inherit; font:inherit; resize:vertical; width:100%; padding:12px; background:var(--ink); border:1px solid #315057; border-radius:6px; margin-bottom:12px}
+#info code {display:block; font-size:14px; color:var(--ice)}
+@media(max-width:950px) and (orientation:landscape) {
+ main {grid-template-columns:minmax(0,1.3fr) minmax(325px,1fr)}
+ #tabs, #save-text, .context {font-size:12px; gap:6px}
+}
+@media(max-width:700px) {
+ main {grid-template-columns:100%; height:auto; grid-template-rows:auto auto}
+ .screen {max-height:none}
+ .pane {max-height:70dvh}
+ .tools .primary {padding:8px 10px}
+ #tabs, .context, #save-text {font-size:12px; gap:4px}
+ .context {min-height:40px}
+ .academy span {display:none}
+}
+@media(max-width:370px) {
+ #tabs, .context, #save-text {font-size:11px}
+ .tools .primary span {display:none}
+}

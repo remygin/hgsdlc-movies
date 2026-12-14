@@ -25,7 +25,7 @@ const scenes = beats.map(({id},i)=>({id,start:i*3,duration:3,speech:i===1?0:2,
 const timeline = {fps:30, duration:15, scenes};
 
 // Record painting operations at GSAP time, independently of any browser.
-async function player(file,width,height) {
+async function player(file,width,height,expected=timeline) {
   let ops = [];
   const tl = gsap.timeline({paused:true});
   const c = {globalAlpha:1,measureText:s=>({width:parseInt(c.font.split(' ')[1])*s.length*.55})};
@@ -39,13 +39,46 @@ async function player(file,width,height) {
   const build = vm.runInNewContext(fs.readFileSync(file,'utf8')+'\nbuildScene',{document,window});
   build(tl);
   await window.ready;
-  assert.deepEqual(Object.entries(tl.labels),scenes.map(s=>[s.id,s.start]));
-  assert.equal(tl.duration(),timeline.duration);
+  assert.deepEqual(Object.entries(tl.labels),expected.scenes.map(s=>[s.id,s.start]));
+  assert.equal(tl.duration(),expected.duration);
   return t=>{
     tl.seek(t);
     return ops;
   };
 }
+
+test('clean draft omits burned-in speech without removing timed cues or the title', async t=>{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'academy-clean-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const edit = {fps:30, duration:3, scenes:scenes.slice(0,1)};
+  const doc = {project:{aspect:'16:9'},visual:{burn_in_subtitles:false},beats:beats.slice(0,1)};
+  const comp = buildComposition(dir,dir,doc,edit);
+  const seek = await player(path.join(comp,'scene.js'),1920,1080,edit);
+  const text = seek(1.5).filter(([op])=>op==='fillText').map(op=>op[1]).join(' ');
+  assert.match(text,/Проверяем/);
+  assert.doesNotMatch(text,/Реплика/);
+  assert.equal(edit.scenes[0].captions[0].text,'Реплика 0');
+});
+
+test('a fractional frame time switches shots and captions on the exact frame in either direction', async t=>{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'academy-cut-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const fps = 30, cut = 214/fps, change = 217/fps, end = 220/fps;
+  const edit = {fps,duration:9,scenes:[
+    {id:'goal',start:0,duration:cut,captions:[]},
+    {id:'graph',start:cut,duration:9-cut,captions:[
+      {text:'Первая',start:cut,end:change},{text:'Вторая',start:change,end}
+    ]}
+  ]};
+  const comp = buildComposition(dir,dir,{project:{aspect:'16:9'},beats:beats.slice(0,2)},edit);
+  const seek = await player(path.join(comp,'scene.js'),1920,1080,edit);
+  for (const n of [213,214,215,216,217,218,219,220,221,220,217,214,213]) {
+    const text = seek(n/fps).filter(([op])=>op==='fillText').map(op=>op[1]);
+    assert.equal(text.includes('Условная схема'),n>=214,`shot on frame ${n}`);
+    assert.equal(text.includes('Первая'),n>=214 && n<217,`first caption on frame ${n}`);
+    assert.equal(text.includes('Вторая'),n>=217 && n<220,`second caption on frame ${n}`);
+  }
+});
 
 test('animatic scenes use local assets, preserve caption boundaries and seek both ways', async t=>{
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'academy-scene-'));
@@ -77,6 +110,37 @@ test('animatic scenes use local assets, preserve caption boundaries and seek bot
     assert.deepEqual(previous,seek(4.4));
   }
   const doc = {project:{aspect:'16:9'},beats};
+  const demo = structuredClone(doc);
+  demo.beats[1].draft = {labels:['Код','Каталог'],parallel:true};
+  demo.beats[2].draft = {detail:'echo OK',terminal:{window:2,output:'OK',delay:.5,returned:true}};
+  Object.assign(demo.beats[3].draft,{initialFocus:[.6,.1,.25,.3],focusScale:1,focusAt:.5});
+  const dir2 = fs.mkdtempSync(path.join(dir,'side-by-side-'));
+  const comp = buildComposition(dir,dir2,demo,timeline,assets);
+  const view = await player(path.join(comp,'scene.js'),1920,1080);
+  const written = t=>view(t).filter(([op])=>op==='fillText').map(op=>op[1]);
+  assert.ok(written(4.5).includes('Каталог'));
+  for (const word of ['Окно 2','$ echo OK','Ответ','OK','$ ▌']) assert.ok(written(7.5).includes(word));
+  assert.ok(view(9.5).find(op=>op[0]==='strokeRect')[1]>view(10.5).find(op=>op[0]==='strokeRect')[1]);
+  assert.deepEqual(view(9.5).find(op=>op[0]==='drawImage'),view(10.5).find(op=>op[0]==='drawImage'));
+  const full = structuredClone(demo);
+  full.beats[2].draft = {detail:'X=1 \\\nrun \\\n--local',terminal:{window:1}};
+  full.beats[3].draft.fullscreen = true;
+  assert.throws(()=>buildComposition(dir,fs.mkdtempSync(path.join(dir,'aspect-')),full,timeline,assets),
+    /пропорции/);
+  const screen = path.join(dir,'screen.png');
+  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=blue:s=1920x1080','-frames:v','1',screen]);
+  full.beats[3].draft.frame.sha256 = hashFile(screen);
+  const fullDir = buildComposition(dir,fs.mkdtempSync(path.join(dir,'full-')),full,timeline,{result:screen});
+  const fullView = await player(path.join(fullDir,'scene.js'),1920,1080);
+  const drawn = fullView(7.5).filter(op=>op[0]==='fillText').map(op=>op[1]);
+  assert.ok(drawn.includes('run \\') && drawn.includes('--local'));
+  const paint = fullView(10.5);
+  assert.deepEqual(paint.findLast(op=>op[0]==='drawImage').slice(2),[0,0,1920,1080]);
+  assert.ok(paint.some(op=>op[0]==='fillText' && op[1]==='Реплика 3'));
+  assert.ok(!paint.some(op=>op[0]==='fillText' && op[1]==='Кадр интерфейса'));
+  demo.beats[3].draft.initialFocus = [.8,0,.4,.5];
+  assert.throws(()=>buildComposition(dir,fs.mkdtempSync(path.join(dir,'bad-')),demo,timeline,assets),
+    /область фокуса/);
   assert.throws(()=>buildComposition(dir,dir,doc,timeline,{result:path.join(dir,'..','x.png')}),/вне эпизода/);
   fs.writeFileSync(assets.result,'damaged');
   beats[3].draft.frame = {sha256:hashFile(assets.result)};

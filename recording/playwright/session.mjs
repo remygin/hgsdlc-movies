@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { hashFile, schemaCheck } from '../../tools/episode/files.mjs';
+import { hashFile, schemaCheck, localFile } from '../../tools/episode/files.mjs';
+import { observe } from '../../tools/episode/tutorial.mjs';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const file = (...names) => path.join(root,...names);
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
@@ -16,8 +17,20 @@ function locate(page, selector) {
   if (selector.css) return page.locator(selector.css);
   throw Error('Ожидается локатор role/name, text или css');
 }
-async function run() {
-  const name = process.argv[2];
+import {beginAttempt,finishAttempt} from '../../tools/episode/attempts.mjs';
+
+export async function runSession(name, fixtureServer) {
+  let attempt,meta;
+  try {
+    meta=await captureSession(name,fixtureServer,kind=>{attempt=beginAttempt(path.resolve(name),kind);});
+  } catch (error) {
+    if (attempt) finishAttempt(attempt,{failed:true});
+    throw error;
+  }
+  if (attempt) finishAttempt(attempt,meta);
+}
+
+async function captureSession(name,fixtureServer,begin) {
   if (!name) throw Error('record fixture|platform|episodes/EP-...');
   const smoke = ['fixture','platform'].includes(name);
   const planFile = smoke ? file('recording/fixtures',name + '.json') : path.resolve(name,'recording-plan.json');
@@ -34,21 +47,27 @@ async function run() {
   const viewport = {width:Number(match[1]),height:Number(match[2])};
   let server, browser, context, video, token, platformVersion, demo, origin, out, error, display;
   const actions = [];
+  const observations = [];
+  let rehearse = false;
   try {
     let storageState;
     if (platform) {
       const chunks = [];
-      for await (const chunk of process.stdin) chunks.push(chunk);
-      const managed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      if (!fixtureServer) for await (const chunk of process.stdin) chunks.push(chunk);
+      const managed = fixtureServer?.config ?? JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      rehearse = !smoke && managed.rehearse === true;
+      if (!smoke) begin(rehearse?'rehearse':'capture');
       platformVersion = managed.platform;
       demo = managed.fixture;
       origin = platformVersion.url;
-      if (origin !== 'http://127.0.0.1:18843' || !/^[0-9a-f]{40}$/.test(platformVersion.commit) ||
+      const allowed = fixtureServer ? 'http://127.0.0.1:'+fixtureServer.server.address().port : 'http://127.0.0.1:18843';
+      if (origin !== allowed || !/^[0-9a-f]{40}$/.test(platformVersion.commit) ||
           demo.commit !== platformVersion.commit || !demo.verified ||
           demo.fixture.id !== plan.fixture.id || demo.fixture.version !== plan.fixture.version) {
         throw Error('Дубль требует проверенную учебную фикстуру и версию платформы');
       }
-      if (process.env.ACADEMY_AUTH_STATE) storageState = process.env.ACADEMY_AUTH_STATE;
+      if (fixtureServer) storageState = {cookies:[],origins:[]};
+      else if (process.env.ACADEMY_AUTH_STATE) storageState = process.env.ACADEMY_AUTH_STATE;
       else {
         const password = (await fs.readFile(file('.local/platform/pins', platformVersion.commit, 'admin-password'),'utf8')).trim();
         const login = await fetch(origin + '/api/auth/login',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'academy',password})});
@@ -66,10 +85,13 @@ async function run() {
     const target = new URL(plan.path,origin);
     if (target.origin !== origin) throw Error('Сценарий должен открывать локальный стенд');
     const base = smoke ? file('output','recordings',name) : path.resolve(name,'recordings');
-    await fs.mkdir(base,{recursive:true});
-    out = await fs.mkdtemp(path.join(base,'take-'));
+    if (!rehearse) {
+      await fs.mkdir(base,{recursive:true});
+      out = await fs.mkdtemp(path.join(base,'take-'));
+    }
     browser = await chromium.launch({chromiumSandbox:true, executablePath:process.env.ACADEMY_CHROMIUM || undefined});
-    context = await browser.newContext({viewport,storageState,locale:'ru-RU',timezoneId:'Europe/Moscow',serviceWorkers:'block',recordVideo:{dir:out,size:viewport}});
+    context = await browser.newContext({viewport,storageState,locale:'ru-RU',timezoneId:'Europe/Moscow',serviceWorkers:'block',
+      ...(rehearse ? {} : {recordVideo:{dir:out,size:viewport}})});
     await context.route('**/*',route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await context.routeWebSocket('**/*', ws => { if (new URL(ws.url()).host === new URL(origin).host) ws.connectToServer(); else ws.close(); });
     await context.addInitScript(({redact}) => {
@@ -97,7 +119,7 @@ async function run() {
     display = await page.evaluate(() => ({
       dpr:window.devicePixelRatio, browserLocale:navigator.language, documentLang:document.documentElement.lang
     }));
-    await page.screenshot({path:path.join(out,'initial.png')});
+    if (!rehearse) await page.screenshot({path:path.join(out,'initial.png')});
     await delay(pace);
     for (const step of plan.steps) {
       const item = locate(page,step.target);
@@ -112,13 +134,14 @@ async function run() {
       if (step.action === 'click') await item.click();
       else if (step.action === 'fill') await item.fill(step.value);
       else if (!['hover','wait'].includes(step.action)) throw Error('Неизвестное действие ' + step.action);
+      if (step.expect) observations.push(await observe(item,step));
       actions.push(step.id);
       await delay(pace);
     }
     await locate(page,plan.final).waitFor({state:'visible'});
-    await page.screenshot({path:path.join(out,'final.png')});
+    if (!rehearse) await page.screenshot({path:path.join(out,'final.png')});
     await delay(pace);
-    if (!smoke) execFileSync(process.execPath,[file('tools/episode/episode.mjs'),'require',name,'visual'],{stdio:'inherit'});
+    if (!smoke) execFileSync(process.execPath,[file('tools/episode/episode.mjs'),'require',name,rehearse?'brief':'visual'],{stdio:'inherit'});
   } catch (e) { error = e; }
   finally {
     try {
@@ -132,6 +155,16 @@ async function run() {
       try { await browser?.close(); } catch (e) { error ??= e; }
       if (server) server.close();
       if (token) await fetch(origin + '/api/auth/logout',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token}}).catch(()=>{});
+      if (rehearse) {
+        const receipt = localFile(path.resolve(name),'tutorial/replay.json');
+        const ok = !error && hashFile(planFile)===planHash;
+        const result = {ok,at:new Date().toISOString(),plan_sha256:planHash,commit:platformVersion?.commit,
+          fixture:demo?.fixture,actions,observations};
+        const tmp = receipt+'.'+process.pid;
+        await fs.writeFile(tmp,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+        await fs.rename(tmp,receipt);
+        if (!ok) error ??= Error('P01 План изменился во время проверки');
+      }
       if (out) {
         const files = {};
         if (!error) {
@@ -145,7 +178,7 @@ async function run() {
           } catch (e) { error = e; }
         }
         await fs.writeFile(path.join(out,'capture.json'),JSON.stringify({
-          ok:!error, target:plan.target, viewport, display, pace, actions, plan_sha256:planHash,
+          ok:!error, target:plan.target, viewport, display, pace, actions, observations, plan_sha256:planHash,
           files:error ? {} : files, platform:platformVersion || null, fixture:demo || null,
           at:new Date().toISOString()
         },null,2) + '\n');
@@ -154,5 +187,7 @@ async function run() {
     }
   }
   if (error) throw error;
+  if (!smoke && out) return {file:path.relative(path.resolve(name),path.join(out,'capture.json'))};
 }
-run().catch(e => {console.error(e.message); process.exitCode = 1;});
+if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url))
+  runSession(process.argv[2]).catch(e => {console.error(e.message); process.exitCode = 1;});

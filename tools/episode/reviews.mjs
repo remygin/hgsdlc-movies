@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import {enabled,ruleFiles} from './tutorial.mjs';
 import { assert as check, hashFile, localFile, readJson as json, schemaCheck, unique } from './files.mjs';
 
 const reviewAreas = {
@@ -16,6 +17,13 @@ export function validateReview(review, kind) {
 }
 // A referenced action is part of the script. Other recording decisions belong to Gate 3.
 export function hashReferencedActions(hash, dir) {
+  if (enabled(dir)) {
+    const rules=localFile(dir,'tutorial/rules.json');
+    if (fs.existsSync(rules)) for (const name of ruleFiles(json(rules))) {
+      const file=localFile(dir,name);
+      hash.update(JSON.stringify([name,fs.existsSync(file)?hashFile(file):null]));
+    }
+  }
   const beatsFile = localFile(dir, 'beats.json');
   if (!fs.existsSync(beatsFile)) return;
   const ids = new Set(json(beatsFile).beats.flatMap(b => b.academy.actions));
@@ -35,6 +43,9 @@ export function reviewTarget(dir, kind) {
   const hash = createHash('sha256');
   for (const name of ['beats.json', 'sources.json', 'research.md', 'platform-lock.json'])
     hash.update(JSON.stringify([name, hashFile(localFile(dir, name))]));
+  if (enabled(dir))
+    for (const name of ['tutorial/brief.json','recording-plan.json','tutorial/replay.json','tutorial/rules.json'])
+      hash.update(JSON.stringify([name,hashFile(localFile(dir,name))]));
   hashReferencedActions(hash, dir);
   return hash.digest('hex');
 }

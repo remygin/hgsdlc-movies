@@ -5,6 +5,7 @@ import { acquire as local } from './providers/local.mjs';
 import { acquire as file } from './providers/file.mjs';
 import { audioDuration, textHash } from './integrity.mjs';
 import { cacheVoice, profiles } from './cache.mjs';
+import {beginAttempt,finishAttempt} from '../tools/episode/attempts.mjs';
 import { assert, hashFile, localFile, readJson, root, schemaCheck } from '../tools/episode/files.mjs';
 
 const providers = {local, file, human:file};
@@ -62,7 +63,13 @@ async function run() {
   if (!smoke && mode === 'draft') {
     assert(!input, 'Для черновика используется только локальная озвучка канона');
     const {sampleDraft} = await import('../tools/episode/draft.mjs');
-    console.log(JSON.stringify(sampleDraft(episode, beatId)));
+    assert(/^[a-zA-Z0-9_-]+$/.test(beatId),'Некорректный ID реплики');
+    const attempt=beginAttempt(episode,'voice',{beat:beatId});
+    let sample;
+    try { sample=sampleDraft(episode, beatId); }
+    catch (error) { finishAttempt(attempt,{failed:true}); throw error; }
+    finishAttempt(attempt,{file:sample.file,reused:sample.reused});
+    console.log(JSON.stringify(sample));
     return;
   }
   const requireGate = () => {
@@ -77,8 +84,9 @@ async function run() {
   // The manifest is the single mutable pointer. Complete, immutable WAVs precede its atomic replacement.
   const lock = path.join(episode,'.voice-lock');
   await fs.mkdir(lock);
-  let tempDir;
+  let tempDir,attempt,imported=false;
   try {
+    if (!smoke) attempt=beginAttempt(episode,'voice',{beat:beatId});
     tempDir = await fs.mkdtemp(path.join(episode,'.voice-'));
     const manifestFile = localFile(episode,'audio/manifest.json');
     let manifest = {version:1,takes:[]};
@@ -101,8 +109,13 @@ async function run() {
     }
     await fs.rename(wav,localFile(episode,rel));
     await fs.rename(path.join(tempDir,'manifest.json'),manifestFile);
+    imported=true;
+    finishAttempt(attempt);
     if (!smoke) execFileSync(process.execPath,[path.join(root,'tools/episode/episode.mjs'),'views',episode],{stdio:'inherit'});
     console.log(path.join(episode,rel) + ' (' + duration + ' с)');
+  } catch (error) {
+    if (!imported) finishAttempt(attempt,{failed:true});
+    throw error;
   } finally { if (tempDir) await fs.rm(tempDir,{recursive:true,force:true}); await fs.rmdir(lock); }
 }
 run().catch(e=>{console.error(e.message);process.exitCode = 1;});

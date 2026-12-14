@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { assert, hashFile, localFile, readJson, root, writeJson } from './files.mjs';
 import { deriveTimeline, hf, inputDigest } from './timeline.mjs';
 import { renderDraft } from './draft.mjs';
+import {beginAttempt,finishAttempt} from './attempts.mjs';
 import { runQa } from './qa.mjs';
 
 function requireGate(dir, gate) {
@@ -43,7 +44,7 @@ function commit(dir, callback) {
   fs.mkdirSync(lock);
   try { return callback(); } finally { fs.rmdirSync(lock); }
 }
-function preview(dir, tmp) {
+function preview(dir, tmp, attempt) {
   const approval = requireGate(dir, 'visual');
   const inputs = inputDigest(dir);
   const timeline = deriveTimeline(dir);
@@ -52,6 +53,7 @@ function preview(dir, tmp) {
   const diagnostics = JSON.parse(hf('check', composition, '--no-cache', '--json'));
   writeJson(path.join(tmp, 'hf-check.json'), diagnostics);
   assert(diagnostics.ok === true && !diagnostics.browserSkipped, 'HyperFrames check не завершился успешно');
+  if (attempt) attempt.rendered=true;
   hf('render', composition, '--fps', String(timeline.fps), '--quality', 'looks', '-o', path.join(tmp, 'preview.mp4'));
   const report = runQa(dir, tmp, timeline, inputs);
   const errors = report.checks.filter(check => check.status === 'error');
@@ -91,11 +93,14 @@ export function cut(stage, episode) {
   fs.mkdirSync(lock);
   try {
     const tmp = fs.mkdtempSync(path.join(dir, '.cut-'));
+    let attempt, result;
     try {
-      if (stage === 'draft') return renderDraft(dir, tmp, commit);
-      return stage === 'preview' ? preview(dir, tmp) : final(dir, tmp);
+      attempt=beginAttempt(dir,stage);
+      result=stage==='draft' ? renderDraft(dir,tmp,commit,attempt)
+        : stage==='preview' ? preview(dir,tmp,attempt) : final(dir,tmp);
     }
     catch (error) {
+      if (attempt) finishAttempt(attempt,{failed:true});
       if (stage === 'preview') {
         const qa = path.join(tmp, 'qa.json');
         let diagnostics;
@@ -104,6 +109,8 @@ export function cut(stage, episode) {
       }
       throw error;
     } finally { fs.rmSync(tmp, {recursive:true, force:true}); }
+    if (attempt) finishAttempt(attempt,{reused:!!attempt.reused});
+    return result;
   } finally { fs.rmdirSync(lock); }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

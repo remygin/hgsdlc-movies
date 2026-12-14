@@ -6,11 +6,23 @@ import {profiles} from './cache.mjs';
 import {audioDuration, synthesisKey, textHash} from './integrity.mjs';
 
 const preset = profiles.draft;
-const rate = 150;
+function draftRate(doc) {
+  const rate = doc.project.draft_rate ?? 150;
+  assert(Number.isInteger(rate) && rate >= 90 && rate <= 220, 'Проверьте темп пробного чтения');
+  return rate;
+}
 const hz = 48000;
 const say = '/usr/bin/say';
 const {terms} = readJson(path.join(root, 'knowledge/terminology/glossary.json'));
-const pronunciation = new Map([['AI', 'эй-ай'], ['API', 'эй-пи-ай']]);
+const pronunciation = new Map([['AI', 'эй-ай'], ['API', 'эй-пи-ай'],
+  ['MeetingRoom','Ми́тинг Ру́м'], ['GitHub','Гитха́б'], ['Git','Гит'], ['main','мэйн'],
+  ['GitVerse','Гитвёрс'], ['OpenSpec','О́пен Спэ́к'], ['qwen','Квэ́н'], ['master','ма́стер'],
+  ['Gradle','Грэйдл'], ['Java','Джа́ва'], ['Node.js','Ноуд джей эс'], ['JDK','джей ди кей'],
+  ['JAR','джар'], ['Bash','бэш'], ['npm','эн пи эм'], ['OpenSSL','О́пен эс эс э́л'], ['curl','кёрл'],
+  ['URL','ю ар эл'], ['SCM','эс си эм'], ['CLI','си эл ай'], ['UP','ап'],
+  ['Qwen','Квэ́н'], ['GigaCode','ГигаКо́д'], ['gigacode','ГигаКо́д'],
+  ['OpenCode','О́пен Ко́д'], ['opencode','О́пен Ко́д'],
+  ['claude','Клод'], ['PUBLISHED','па́блишт']]);
 for (const {term, preferred_ru, pronunciation: spoken} of terms) {
   if (['HGSDLC','SDLC','SDD','MCP','ACP'].includes(term)) pronunciation.set(term, spoken);
   if (term === 'HGSDLC' || spoken.replaceAll('\u0301','') === preferred_ru) pronunciation.set(preferred_ru, spoken);
@@ -46,12 +58,13 @@ function phrases(text, width) {
   return lines;
 }
 
-function request(beat, voice, width) {
+function request(beat, voice, width, rate) {
   const lines = phrases(beat.narration, width);
-  const spoken = lines.map(line => line.replace(term, word => pronunciation.get(word)));
+  // Milena can pronounce Russian quotation marks as “бэкслэш”. Keep them in captions only.
+  const spoken = lines.map(line => line.replace(term, word => pronunciation.get(word)).replace(/[«»„“”]/gu,''));
   const cacheKey = synthesisKey({...preset, voice_id:voice, parameters:{version:1, rate},
     canonicalText:beat.narration, synthesisText:spoken.join('\n')});
-  return {beatId:beat.id, textSha256:textHash(beat.narration), cacheKey, voice, lines, spoken};
+  return {beatId:beat.id, textSha256:textHash(beat.narration), cacheKey, voice, rate, lines, spoken};
 }
 
 class VoiceUnavailable extends Error {}
@@ -76,7 +89,7 @@ function synthesize(base, req) {
     const file = localFile(base, i+'.aiff');
     let pcm;
     try {
-      childProcess.execFileSync(say, ['-v',req.voice,'-r',String(rate),'-o',file], {input:req.spoken[i]});
+      childProcess.execFileSync(say, ['-v',req.voice,'-r',String(req.rate),'-o',file], {input:req.spoken[i]});
       pcm = ffmpeg(['-protocol_whitelist','file','-f','aiff','-i',file,'-ac','1','-ar',String(hz),'-f','s16le','pipe:1']);
     } catch (e) {
       if (e.path === 'ffmpeg' && e.code === 'ENOENT') throw e;
@@ -140,7 +153,7 @@ function cachedTake(cache, req) {
 function requests(doc, voice) {
   const beats = doc.beats.filter(b => b.narration.trim());
   assert(beats.length, 'Для аниматика нужна дикторская речь');
-  return beats.map(b => request(b,voice,doc.project.aspect === '16:9' ? 68 : 45));
+  return beats.map(b => request(b,voice,doc.project.aspect === '16:9' ? 68 : 45,draftRate(doc)));
 }
 
 // The caller checks Gate 1 and the technical review, then publishes this entire scratch directory.
@@ -162,7 +175,7 @@ export function draftVoice(dir, tmp, doc) {
     const reused = takes.filter(t => t.reused).length;
     const fallback = voice !== preset.voice;
     if (fallback) console.error('Локальный голос ' + preset.voice + ' недоступен. Черновик озвучен голосом ' + voice);
-    const manifest = {version:1,provider:'local',voice,language:'ru',model_id:'say',rate,fallback,
+    const manifest = {version:1,provider:'local',voice,language:'ru',model_id:'say',rate:draftRate(doc),fallback,
       generated:takes.length-reused,reused,takes};
     writeJson(localFile(tmp,'audio/manifest.json'),manifest);
     return manifest;
@@ -174,7 +187,7 @@ export function verifyDraftVoice(base, doc) {
   const m = readJson(localFile(base,'audio/manifest.json'));
   const expected = requests(doc,m.voice);
   assert(m.version === 1 && m.provider === 'local' && m.language === 'ru' && m.model_id === 'say' &&
-    typeof m.voice === 'string' && m.voice.trim() && m.rate === rate && m.fallback === (m.voice !== preset.voice) &&
+    typeof m.voice === 'string' && m.voice.trim() && m.rate === draftRate(doc) && m.fallback === (m.voice !== preset.voice) &&
     Array.isArray(m.takes) && m.takes.length === expected.length &&
     m.reused === m.takes.filter(t => t.reused).length && m.generated === m.takes.length-m.reused,
     'Проверьте профиль и полноту черновой озвучки');

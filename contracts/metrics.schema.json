@@ -15,10 +15,64 @@
     },
     "count": {"anyOf": [{"const": "unknown"}, {"type": "integer", "minimum": 0}]},
     "amount": {"anyOf": [{"const": "unknown"}, {"type": "number", "minimum": 0}]},
-    "text": {"type": "string", "pattern": "\\S"}
+    "text": {"type": "string", "pattern": "\\S"},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"}},
+    "attempt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "status", "started_at", "parent_sha256", "reason", "first", "beats", "shown", "rendered", "reused"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+        "kind": {"enum": ["draft", "preview", "final", "voice", "capture", "rehearse"]},
+        "status": {"enum": ["started", "failed", "done"]},
+        "started_at": {"$ref": "#/definitions/date"},
+        "ended_at": {"$ref": "#/definitions/date"},
+        "parent_sha256": {"anyOf": [{"const": "unknown"}, {"$ref": "#/definitions/sha"}]},
+        "sha256": {"$ref": "#/definitions/sha"},
+        "scope_sha256": {"$ref": "#/definitions/sha"},
+        "manifest_sha256": {"$ref": "#/definitions/sha"},
+        "media_sha256": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/sha"}},
+        "receipt_sha256": {"$ref": "#/definitions/sha"},
+        "source_sha256": {"$ref": "#/definitions/sha"},
+        "generation_sha256": {"$ref": "#/definitions/sha"},
+        "credits": {"type": "number", "minimum": 0},
+        "regenerated": {"type": "integer", "minimum": 0},
+        "generated": {"type": "integer", "minimum": 0},
+        "reused_takes": {"type": "integer", "minimum": 0},
+        "reused_fraction": {"anyOf": [{"const": "unknown"}, {"type": "number", "minimum": 0, "maximum": 1}]},
+        "rendered": {"type": "boolean"},
+        "local": {"type": "boolean"},
+        "reused": {"type": "boolean"},
+        "reason": {"enum": ["initial", "correction", "scope", "preference", "technical", "retry", "unknown"]},
+        "first": {"enum": ["author", "agent", "qa", "external", "unknown"]},
+        "defect_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+        "beats": {"$ref": "#/definitions/ids"},
+        "changed": {"$ref": "#/definitions/ids"},
+        "range": {"$ref": "#/definitions/ids"},
+        "shown": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["at", "revision", "sha256"],
+          "properties": {
+            "at": {"$ref": "#/definitions/date"},
+            "revision": {"$ref": "#/definitions/sha"},
+            "sha256": {"$ref": "#/definitions/sha"}
+          }
+        }}
+      }
+    }
   },
   "properties": {
     "version": {"const": 1},
+    "attempts": {
+      "type": "object", "additionalProperties": false, "required": ["version", "rows", "summary"],
+      "properties": {
+        "version": {"const": 1},
+        "rows": {"type": "array", "items": {"$ref": "#/definitions/attempt"}},
+        "summary": {"type": "object", "additionalProperties": {"anyOf": [
+          {"$ref": "#/definitions/amount"},
+          {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+        ]}}
+      }
+    },
     "started_at": {"$ref": "#/definitions/date"},
     "preview_ready_at": {"$ref": "#/definitions/date"},
     "accepted_at": {"$ref": "#/definitions/date"},
@@ -52,6 +106,7 @@
             "detected_at_stage": {"anyOf": [{"const": "unknown"}, {"type": "integer", "minimum": 1, "maximum": 9}]},
             "detected_in": {"enum": ["script", "animatic", "visual", "production", "preview", "other", "unknown"]},
             "issue": {"$ref": "#/definitions/text"},
+            "regression": {"type":"boolean"},
             "status": {"enum": ["open", "resolved"]}
           }
         }}

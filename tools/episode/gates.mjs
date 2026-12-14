@@ -26,6 +26,19 @@ function snapshot(dir, gate, parent, draft = false) {
     }
   }
   for (const name of stages[gate]) visit(name);
+  const state = json(localFile(dir, 'production-state.json'));
+  if (state.tutorial_controls) {
+    if (gate==='brief') {
+      hash.update(JSON.stringify(['tutorial',state.tutorial_controls,state.inherited_controls]));
+      visit('tutorial/brief.json');
+    }
+    if (gate==='script') {
+      for (const name of ['recording-plan.json','tutorial/replay.json','tutorial/rules.json','tutorial/speech-review.json']) visit(name);
+      // Notes are about the rendered movie. They must not be inputs to its own render.
+      if (draft) for (const suffix of ['review.json','audit.json','audits']) visit('tutorial/draft-'+suffix);
+    }
+    if (gate==='preview') for (const suffix of ['review.json','audit.json','audits']) visit('tutorial/preview-'+suffix);
+  }
   if (gate === 'script') hashReferencedActions(hash, dir);
   if (draft) {
     hash.update('academy-animatic-v1');
@@ -36,7 +49,8 @@ function snapshot(dir, gate, parent, draft = false) {
 // Only an exact, pre-animatic approval is grandfathered. A new decision can never create one.
 function scriptInfo(dir, parent, event) {
   const inputs = snapshot(dir, 'script', parent);
-  const legacy = event?.decision === 'approve' && event.digest === inputs;
+  const legacy = !json(localFile(dir,'production-state.json')).tutorial_controls &&
+    event?.decision === 'approve' && event.digest === inputs;
   return {inputs, legacy};
 }
 export function scriptContext(dir) {

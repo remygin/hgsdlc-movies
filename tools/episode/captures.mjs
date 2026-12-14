@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { assert, hashFile, localFile, readJson } from './files.mjs';
+import {digest} from './tutorial.mjs';
 
 const members = {
   'screen-recording': ['capture.webm'],
@@ -38,6 +39,9 @@ export function verifyCaptures(dir, doc, assets) {
         JSON.stringify(capture.actions) === JSON.stringify(plan.steps.map(step => step.id)),
         'Запись выполнена по другому или неполному плану: ' + asset.id);
       assert(capture.files?.[member] === hashFile(file), 'Файл расходится с контрольной суммой дубля: ' + asset.id);
+      for (const step of plan.steps.filter(s=>s.expect))
+        assert(capture.observations?.some(o=>o.id===step.id && o.sha256===digest(step.expect.equals)),
+          'P01 Нет подтверждения состояния в производственном дубле '+step.id);
     }
   }
   return warnings;

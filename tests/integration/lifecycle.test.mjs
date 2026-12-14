@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { blank,cli,decision,deny,episode,fillBrief,fillScript,fillVisual,get,put,review,root,write } from '../helpers/episode.mjs';
 import { hashFile } from '../../tools/episode/files.mjs';
+import {answerAudit,prepareSpeech,sampleRoute} from '../helpers/tutorial.mjs';
 
 const live=process.env.ACADEMY_TEST_LIVE === '1';
 
@@ -14,6 +15,32 @@ test('disposable episode from brief through byte-identical release and subsequen
   const doc=get(dir,'beats.json');
   const beat=doc.beats[0];
   beat.narration='Проверяем монтаж.'; delete beat.silent_purpose;
+  if (!live) {
+    put(dir,'tutorial/replay.json',sampleRoute(dir,doc));
+    fs.appendFileSync(path.join(dir,'visual-direction.md'),'\n[title · b01](style-studies/a.html)\nСубтитры — да\n');
+  }
+  function observations(stage,gate) {
+    if (live) return;
+    const name='tutorial/'+stage+'-review.json';
+    episode(dir,'check',stage,'--prepare');
+    assert.match(deny(dir,'ready',gate),/Запишите наблюдения/);
+    const receipt=get(dir,name);
+    for (const id of Object.keys(receipt.notes)) receipt.notes[id]='Тестовое наблюдение одноразовой фикстуры '+id;
+    put(dir,name,receipt);
+    episode(dir,'check',stage,'--prepare');
+    assert.deepEqual(get(dir,name),receipt);
+    assert.match(deny(dir,'review',stage),/I02/);
+    const audit=answerAudit(dir,stage);
+    episode(dir,'audit',stage);
+    episode(dir,'review',stage);
+    const key=get(dir,'review-media/current.json');
+    assert.equal(key.sha256,audit.sha256);
+    assert.equal(key.stage,stage);
+    assert.ok(fs.existsSync(path.join(dir,'review.html')));
+    assert.match(deny(dir,'attempts','shown',stage,key.revision,'f'.repeat(64)),/I03/);
+    episode(dir,'attempts','shown',stage,key.revision,key.sha256);
+    assert.equal(get(dir,'review-media/'+stage+'-shown.json').revision,key.revision);
+  }
   if (live) {
     // Replace the offline fixture pin with an actual, explicitly obtained product revision.
     fs.copyFileSync(path.join(root,'templates/episode/platform-lock.json'),path.join(dir,'platform-lock.json'));
@@ -27,10 +54,24 @@ test('disposable episode from brief through byte-identical release and subsequen
     put(dir,'assets.json',{schema_version:2,assets:[{id:'screen-take',beat_id:'b01',path:'recordings/planned/capture.webm',role:'screen-recording',status:'planned'}]});
   }
   put(dir,'beats.json',doc);episode(dir,'views');review(dir,'technical');
+  if (!live) prepareSpeech(dir);
   decision(dir,'brief');
   deny(dir,'ready','script');
   cli('tools/episode/render.mjs',['draft',dir]);
+  observations('draft','script');
+  if (!live) {
+    const visual=fs.readFileSync(path.join(dir,'visual-direction.md'),'utf8');
+    write(dir,'visual-direction.md',visual.replace('title · b01','ui · b01'));
+    assert.match(deny(dir,'ready','visual'),/P04.*title/);
+    write(dir,'visual-direction.md',visual);
+  }
   for(const gate of ['script','visual']) {episode(dir,'ready',gate);decision(dir,gate);episode(dir,'require',gate);}
+  if (!live) {
+    cli('tools/episode/render.mjs',['draft',dir]);
+    const summary=JSON.parse(episode(dir,'attempts'));
+    assert.equal(summary.draft_renders,1);
+    assert.equal(summary.cache_hits,1);
+  }
   let take;
   if (live) {
     const text=cli('recording/playwright/record.mjs',[dir]);
@@ -82,6 +123,7 @@ ${video}
   if(live) assert.equal(timeline.scenes[0].recordings.length,1);
   write(dir,'qa-report.md','# Протокол технической фикстуры\n\nТест измерил потоки, таймлайн, SHA голоса и контактного листа; ответ рецензента ниже моделирует переход состояния.\n');
   review(dir,'video');
+  observations('preview','preview');
   const validReview=get(dir,'video-review.json');const blocker=structuredClone(validReview);
   blocker.findings=[{id:'f01',severity:'blocker',status:'open',note:'Тест блокирующей ошибки'}];put(dir,'video-review.json',blocker);
   deny(dir,'ready','preview');cli('tools/episode/render.mjs',['final',dir],{ok:false});
@@ -93,6 +135,14 @@ ${video}
   assert.equal(hashFile(path.join(dir,'final/final.mp4')),before);assert.equal(release.sha256,before);
   assert.equal(release.approval.id,get(dir,'production-state.json').decisions.at(-1).id);
   episode(dir,'require','preview');
+  if (!live) {
+    const summary=JSON.parse(episode(dir,'attempts'));
+    assert.equal(summary.showings,2);
+    assert.equal(summary.renders,2);
+    assert.equal(summary.final_copies,1);
+    assert.equal(summary.voice_attempts,1);
+    episode(dir,'validate');
+  }
   if (live) {
     const out=fs.mkdtempSync(path.join(root,'output','hardening-live-'));
     for (const name of ['qa.json','timeline.json','hf-check.json','contact.jpg']) fs.copyFileSync(path.join(dir,'previews',name),path.join(out,name));

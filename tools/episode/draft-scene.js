@@ -114,7 +114,7 @@ function diagram(shot,u,top,end) {
   const points = shot.labels.map((str,i)=>{
     const x = wide ? x0+(i+.5)*step : W/2
     const y = wide ? (top+end)/2 : top+(i+.5)*step
-    const start = i*.38/(n-1)
+    const start = shot.parallel ? 0 : i*.38/(n-1)
     const enter = phase(u,start,start+.11)
     const chosen = phase(u,start+.09,start+.31)
     const hue = i ? mint : ice
@@ -129,16 +129,42 @@ function diagram(shot,u,top,end) {
     c.restore()
     return [x,y,enter===1]
   })
+  if (shot.parallel) return
   for (let i=1;i<n;i++) {
     const [x,y,from] = points[i-1], [xx,yy,to] = points[i]
     const dx = wide ? w/2 : 0, dy = wide ? 0 : h/2
     const at = i*.38/(n-1)+.11
     connection([x+dx,y+dy,from],[xx-dx,yy-dy,to],phase(u,at,at+.13),{
-      hue:aqua,arrow:true,pulse:phase(u,at+.13,at+.29),opacity:1-phase(u,.91,.99)
+      hue:aqua,arrow:true,pulse:phase(u,at+.13,at+.29),opacity:1
     })
   }
 }
+function terminal(shot,u,top,end) {
+  const {window:n,output,returned,delay=0} = shot.terminal
+  const y = (top+end)/2, h = Math.min(374,end-top)
+  c.fillStyle = ink
+  c.fillRect(x0,y-h/2,width,h)
+  path([[x0,y-h/2],[x0,y+h/2]],ice,5)
+  const left = x0+34, span = width-68
+  lines('Окно '+n,left,y-137,span*.32,'label',1,ice,'left',32)
+  if (n===2) lines('В окне 1 работает приложение',W-left,y-137,span*.68,'label',1,muted,'right',30)
+  path([[left,y-98],[W-left,y-98]],T.brand.surface,2)
+  const count = shot.detail.split('\n').length
+  const multiple = count>1
+  lines('Ввод',left,y-(multiple?62:46),120,'label',1,mint,'left',32)
+  lines('$ '+shot.detail,left+135,y-(multiple?20:46),span-135,'code',wide?count:count*2,mint,'left',wide?34:29)
+  c.save()
+  c.globalAlpha *= delay ? phase(u,delay,delay+.05) : 1
+  if (output) {
+    const reply = y+(multiple?89:38)
+    lines('Ответ',left,reply,120,'label',1,muted,'left',32)
+    lines(output,left+135,reply,span-135,'code',wide?1:2,white,'left',wide?36:29)
+  }
+  if (returned) lines('$ ▌',left+135,y+(output?121:38),span-135,'code',1,mint,'left',34)
+  c.restore()
+}
 function code(shot,u,top,end) {
+  if (shot.terminal) return terminal(shot,u,top,end)
   const y = (top+end)/2
   const h = Math.min(300,end-top)
   c.fillStyle = ink
@@ -155,13 +181,29 @@ function still(shot,u,top,end) {
   const image = document.getElementById(shot.image)
   const w = image.naturalWidth, h = image.naturalHeight
   if (!(w && h)) return // decode() below repaints at the current time
+  if (wide && shot.parallel) {
+    // Keep the entire screenshot visible alongside readable step names.
+    const k = Math.min(width*.4/w,(end-top)/h)
+    const left = x0+width*.45
+    c.imageSmoothingQuality = 'high'
+    c.drawImage(image,x0+width*.23-w*k/2,(top+end-h*k)/2,w*k,h*k)
+    shot.labels.forEach((s,i)=>{
+      const y = top+(end-top)*(i+.5)/shot.labels.length
+      lines('Шаг '+(i+1),left,y-56,width*.54,'label',1,mint,'left',32)
+      lines(s,left,y+21,width*.54,'term',2,white,'left',42)
+    })
+    return
+  }
   const scale = Math.min(width/w,(end-top)/h)
-  const [x,y,rw,rh] = shot.focus || [0,0,1,1]
-  const zoom = Math.min(width/(w*rw*1.15),(end-top)/(h*rh*1.15),scale*4)
-  const q = phase(u,.16,.48)
+  const first = shot.initialFocus && u<shot.focusAt
+  const [x,y,rw,rh] = first ? shot.initialFocus : shot.focus || [0,0,1,1]
+  const zoom = Math.min(width/(w*rw*1.15),(end-top)/(h*rh*1.15),scale*(shot.focusScale ?? 4))
+  const at = shot.focusAt ?? .16
+  const q = shot.focusScale===1 ? 0 : phase(u,at,Math.min(1,at+(shot.focusAt==null ? .32 : .24)))
   const k = scale+q*Math.max(0,zoom-scale)
   const center = (top+end)/2
-  const left = W/2-w*k*(.5+q*(x+rw/2-.5))
+  const pan = W/2-w*k*(.5+q*(x+rw/2-.5))
+  const left = shot.focusScale && w*k>width ? Math.min(x0,Math.max(W-x0-w*k,pan)) : pan
   const upper = center-h*k*(.5+q*(y+rh/2-.5))
   c.save()
   c.beginPath()
@@ -170,12 +212,86 @@ function still(shot,u,top,end) {
   c.imageSmoothingQuality = 'high'
   c.drawImage(image,left,upper,w*k,h*k)
   if (shot.focus) {
-    c.globalAlpha *= phase(u,.1,.24)
+    const appear = first ? .05 : shot.focusAt ?? .1
+    c.globalAlpha *= phase(u,appear,appear+.09)
+    if (first) c.globalAlpha *= 1-phase(u,at-.06,at)
+    c.strokeStyle = ink
+    c.lineWidth = 9
+    c.strokeRect(left+x*w*k-4,upper+y*h*k-4,rw*w*k+8,rh*h*k+8)
     c.strokeStyle = mint
     c.lineWidth = 5
     c.strokeRect(left+x*w*k-4,upper+y*h*k-4,rw*w*k+8,rh*h*k+8)
   }
   c.restore()
+}
+// A full UI shot keeps the source aspect ratio and position throughout the shot.
+// Only the active control and compact subtitles are drawn over the capture.
+function fullScreen(shot,elapsed,caption) {
+  const image = document.getElementById(shot.image)
+  if (!image.naturalWidth) return
+  c.drawImage(image,0,0,W,H)
+  const u = Math.min(1,elapsed/(shot.speech || shot.duration))
+  // Preview input in the empty field before cutting to the verified result.
+  if (shot.typing && u>.13) {
+    const {x,y,w,h,text}=shot.typing
+    const value=text.slice(0,Math.floor(text.length*phase(u,.2,.91)))
+    c.save()
+    c.beginPath()
+    c.rect(x,y,w,h)
+    c.clip()
+    c.fillStyle='#fff'
+    c.fillRect(x,y,w,h)
+    c.fillStyle='#101820'
+    c.font='13px Inter'
+    c.letterSpacing='0px'
+    c.textAlign='left'
+    c.textBaseline='middle'
+    c.fillText(value,x+1,y+h/2)
+    c.fillRect(x+2+Math.round(c.measureText(value).width),y+2,1,h-4)
+    c.restore()
+  }
+  const at = shot.focusAt ?? .1
+  if (shot.focus) {
+    const first = shot.initialFocus && u<at
+    const [x,y,w,h] = first ? shot.initialFocus : shot.focus
+    const start = first ? 0 : at
+    c.save()
+    c.globalAlpha *= phase(u,start,start+.075)
+    if (first) c.globalAlpha *= 1-phase(u,at-.05,at)
+    const left = Math.round(x*W), top = Math.round(y*H)
+    const width = Math.round(w*W), height = Math.round(h*H)
+    // Short fields sit between tightly spaced lines. Keep their top edge clear.
+    for (const [hue,thickness] of [[T.brand.surface,4],[mint,2]]) {
+      c.strokeStyle = hue
+      c.lineWidth = thickness
+      if (height<=32) {
+        const base = top+height-2
+        c.beginPath()
+        c.moveTo(left,base-6)
+        c.lineTo(left,base)
+        c.lineTo(left+width,base)
+        c.lineTo(left+width,base-6)
+        c.stroke()
+      } else c.strokeRect(left,top,width,height)
+    }
+    c.restore()
+  }
+  function overlay(text,y,limit,weight,color) {
+    const span = W*.7
+    let size = limit
+    for (;size>=22;size-=2) {
+      c.font = weight+' '+size+'px '+T.font
+      c.letterSpacing = '0px'
+      if (c.measureText(text).width <= span) break
+    }
+    const length = Math.min(span,c.measureText(text).width)
+    const h = Math.ceil(limit*1.72)
+    c.fillStyle = ink+'ed'
+    c.fillRect((W-length)/2-23,y-h/2,length+46,h)
+    lines(text,W/2,y,span,'subtitle',1,color,'center',Math.max(22,size))
+  }
+  if (shot.detail) overlay(shot.detail,H-137,30,400,mint)
+  if (caption) overlay(caption.text,H-67,38,400,white)
 }
 function shotAt(shot,elapsed) {
   const u = Math.min(1,elapsed/(shot.speech || shot.duration))
@@ -190,10 +306,16 @@ function shotAt(shot,elapsed) {
   if (shot.kind==='still') still(shot,u,top,end)
   if (detail) lines(detail,W/2,bottom-45,width,'label',2,muted)
 }
+// GSAP rounds tweened seconds to six decimals. Compare cuts and cues at that precision.
+const micros = seconds => Math.round(seconds*1e6)
 function renderAt(value) {
   t = value
-  const shot = shots.findLast(s=>s.start<=t) || shots[0]
-  const elapsed = t-shot.start
+  const now = micros(t)
+  const shot = shots.findLast(s=>micros(s.start)<=now) || shots[0]
+  const elapsed = Math.max(0,t-shot.start)
+  const caption = shot.captions.find(s=>now>=micros(s.start) && now<micros(s.end))
+  if (shot.pane) return renderWindows(shot,elapsed,caption)
+  if (shot.fullscreen) return fullScreen(shot,elapsed,caption)
   atmosphere()
   headingStrip(shot)
   c.save()
@@ -208,7 +330,6 @@ function renderAt(value) {
   }
   shotAt(shot,elapsed)
   c.restore()
-  const caption = shot.captions.find(s=>t>=s.start && t<s.end)
   if (caption) {
     c.fillStyle = ink
     c.fillRect(x0,H*.9-128,width,128)
@@ -220,6 +341,7 @@ for (const shot of shots) tl.addLabel(shot.id,shot.start)
 tl.fromTo(clock,{time:0},{time:duration,duration,ease:'none',immediateRender:false},0)
 renderAt(0)
 window.ready = Promise.all([
+  ...(shots.some(s=>s.pane) ? [document.fonts.load('400 42px Code','>_')] : []),
   ...[400,600,800].map(w=>document.fonts.load(w+' 44px Inter','Тест AI')),
   ...shots.filter(s=>s.image).map(s=>document.getElementById(s.image).decode())
 ]).then(()=>renderAt(t))

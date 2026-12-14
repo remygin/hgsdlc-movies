@@ -3,6 +3,8 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { assert, hashFile, localFile, readJson, writeJson } from './files.mjs';
 import { inputDigest, probe } from './timeline.mjs';
+import {enabled} from './tutorial.mjs';
+import {analyzeMovie} from './tutorial-media.mjs';
 
 const required = ['hyperframes', 'decode', 'streams', 'dimensions', 'fps', 'duration', 'media', 'audio_sync', 'loudness', 'contact', 'human_review'];
 const ffArgs = ['-hide_banner', '-nostdin', '-protocol_whitelist', 'file,pipe'];
@@ -64,7 +66,7 @@ function voiceMatch(dir, video, take) {
   }
   return { id: take.id, offset_seconds: lag, correlation: Number(best.toFixed(3)) };
 }
-function contactSheet(file, target, timeline) {
+export function contactSheet(file, target, timeline, coverage) {
   const frames = Math.max(1, Math.round(timeline.duration * timeline.fps));
   const count = Math.min(10, timeline.scenes.length);
   const samples = new Set([0, frames - 1]);
@@ -72,10 +74,11 @@ function contactSheet(file, target, timeline) {
     const scene = timeline.scenes[count === 1 ? 0 : Math.round(i * (timeline.scenes.length - 1) / (count - 1))];
     samples.add(Math.min(frames - 1, Math.floor((scene.start + scene.end) * 0.5 * timeline.fps)));
   }
-  const values = [...samples].sort((a,b) => a - b);
-  const columns = Math.min(values.length, 3);
+  const values = coverage ?? [...samples].sort((a,b) => a - b);
+  const columns = Math.min(values.length, Math.max(3,Math.ceil(Math.sqrt(values.length/2))));
   const select = values.map(n => `eq(n,${n})`).join('+');
-  ffmpeg('-i', file, '-vf', `select='${select}',scale=360:-2,tile=${columns}x${Math.ceil(values.length / columns)}`,
+  const compare = coverage ? 'split=2[a][b];[b]hue=s=0[g];[a][g]vstack,' : '';
+  ffmpeg('-i', file, '-vf', `select='${select}',scale=360:-2,${compare}tile=${columns}x${Math.ceil(values.length / columns)}`,
     '-frames:v', '1', '-y', target);
   assert(fs.statSync(target).size > 0, 'Контактный лист пуст');
   return values;
@@ -148,11 +151,13 @@ export function runQa(dir, out, timeline, sourceDigest) {
     const warn = !Number.isFinite(integrated) || Math.abs(integrated + 16) > 3 || peak > -1;
     return { status: warn ? 'warning' : 'pass', detail: `Измерено ${value.input_i} LUFS, ${value.input_tp} dBTP. Ориентир −16 ±3 LUFS и пик ≤ −1 dBTP.`, integrated_lufs: value.input_i, true_peak_dbtp: value.input_tp };
   });
-  record('contact', () => ({ detail: 'Декодированы кадры начала, окончания и середины выбранных сцен', frames: contactSheet(file, path.join(out, 'contact.jpg'), timeline) }));
+  const tutorial = enabled(dir) ? analyzeMovie(dir,'preview',out,timeline) : undefined;
+  record('contact', () => ({ detail: 'Декодированы кадры начала, окончания и середины выбранных сцен', frames: contactSheet(file, path.join(out, 'contact.jpg'), timeline, tutorial?.frames) }));
   checks.push({ id: 'human_review', status: 'manual', detail: 'Просмотреть полный файл со звуком, проверить смысл, переходы, произношение, субтитры, акценты и разборчивость UI.' });
   const contact = path.join(out, 'contact.jpg');
   const report = { version: 1, preview_sha256: hashFile(file), input_sha256: sourceDigest, timeline_sha256: hashFile(path.join(out, 'timeline.json')),
     contact_sha256: fs.existsSync(contact) ? hashFile(contact) : null, hf_sha256: hashFile(path.join(out, 'hf-check.json')), parameters, checks };
+  if (tutorial) report.tutorial=tutorial;
   writeJson(path.join(out, 'qa.json'), report);
   return report;
 }

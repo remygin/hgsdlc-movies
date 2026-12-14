@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- academy-review-v1 -->
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Просмотр • Human Guided SDLC Academy</title>
+<style>{{fonts}}
+{{css}}</style></head>
+<body>
+<header>
+<div class="academy">
+<svg viewBox="0 0 56 26" width="48" height="24" fill="none" aria-hidden="true"><defs><linearGradient id="t" x1="0" x2="1"><stop stop-color="#00baff"/><stop offset=".45" stop-color="#00f4ff"/><stop offset="1" stop-color="#76ff2d"/></linearGradient></defs>
+<path d="M28 13C20 4 17 2 12.5 2a11 11 0 0 0 0 22C17 24 20 22 28 13S39 2 43.5 2a11 11 0 0 1 0 22C39 24 36 22 28 13Z" stroke="url(#t)" stroke-width="2.8"/></svg>
+<span><strong>Human Guided <b>SDLC</b></strong> Academy</span>
+</div>
+<nav class="tools" aria-label="Согласование">
+<button id="details">О версии</button>
+<button id="reply" class="primary" disabled>Подготовить ответ <span aria-hidden="true">↗</span></button>
+</nav>
+</header>
+<main>
+<section class="screen" aria-labelledby="title">
+<div class="headline"><div class="eyebrow"><span id="stage"></span><i></i><span id="rev"></span><i></i><time id="length"></time></div>
+<h1 id="title"></h1></div>
+<div class="reel"><video id="film" controls playsinline preload="auto" aria-label="Весь фильм"></video></div>
+<p role="alert" id="missing" hidden>Не удалось открыть фильм. Проверьте копию MP4 в папке review-media рядом со страницей.</p>
+<div class="transport">
+<div class="now"><button id="now" title="Перейти к текущей реплике"></button>
+<label class="picker"><span id="caption"></span><select id="choose" aria-label="Перейти к сцене по ID"></select></label></div>
+<button id="add" disabled>＋ Заметка</button>
+</div>
+<nav id="chapters" aria-label="Главы фильма"></nav>
+</section>
+<aside>
+<nav id="tabs" aria-label="Материалы">
+<button data-show="speech">Сценарий</button>
+<button data-show="changes">Изменения<sup id="num-changes"></sup></button>
+<button data-show="audit">Аудит<sup id="num-open"></sup></button>
+<button data-show="notes">Заметки<sup id="num-notes"></sup></button>
+</nav>
+<div class="context" id="speech-tools">
+<label><input id="plain" type="checkbox"><span></span>Только речь</label>
+<label><input id="sync" type="checkbox" checked><span></span>Следить</label>
+<button id="save-text">Скачать текст ↓</button>
+</div>
+<div class="pane" id="speech"></div>
+<div class="pane" id="changes" hidden></div>
+<div class="pane" id="audit" hidden></div>
+<div class="pane" id="notes" hidden>
+<h2>Заметки к фильму</h2>
+<p id="storage">Хранятся в этом браузере для текущей версии. Скачайте их перед сменой версии.</p>
+<div class="context"><button id="save-notes">Скачать заметки ↓</button></div>
+<div id="items"></div>
+</div>
+</aside>
+</main>
+<dialog id="version" aria-labelledby="version-title">
+<div class="bar"><strong id="version-title">О версии</strong><button class="close" aria-label="Закрыть">×</button></div>
+<div class="content" id="info"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+<div class="bar"><strong id="editor-title"></strong><button class="close" aria-label="Закрыть">×</button></div>
+<div class="content">
+<textarea id="message" rows="4" placeholder="Что стоит изменить?" aria-label="Текст заметки"></textarea>
+<button id="record" class="primary">Сохранить заметку</button>
+</div>
+</dialog>
+<dialog id="answer" aria-labelledby="answer-title">
+<div class="bar"><strong id="answer-title">Решение по всему фильму</strong><button class="close" aria-label="Закрыть">×</button></div>
+<div class="content">
+<strong id="decision-version"></strong>
+<p id="warnings"></p>
+<p>Скачайте ответ с заметками и передайте его режиссёру. Страница ничего не отправляет и не меняет статус согласования.</p>
+<fieldset>
+<legend>Ваше решение</legend>
+<label><input type="radio" name="decision" value="Approve"> Утвердить</label>
+<label><input type="radio" name="decision" value="Rework"> Доработать</label>
+<label><input type="radio" name="decision" value="Reject"> Отклонить</label>
+</fieldset>
+<textarea id="comment" rows="3" placeholder="Общий комментарий" aria-label="Общий комментарий"></textarea>
+<button id="export" class="primary" disabled>Скачать ответ ↓</button>
+</div>
+</dialog>
+<script id="data" type="application/json">{{model}}</script>
+<script>{{client}}</script>
+</body></html>

@@ -23,6 +23,17 @@ for (const [mode,arc] of Object.entries({trailer:'bab',explainer:'how_it_works',
     cli('tools/episode/episode.mjs',args,{cwd:workspace,ok:false});
     assert.deepEqual(get(dir,'metrics.json'),metrics);
     assert.deepEqual(get(dir,'production-state.json').decisions,[]);
+    if (mode==='tutorial') {
+      fillBrief(dir);
+      assert.match(deny(dir,'ready','brief'),/P01/);
+      const rule={id:'D1',reason:'Убрать лишнюю команду',tests:[{scope:'all',excludes:'extra-command'}]};
+      put(dir,'tutorial/rules.json',[rule]);
+      const next=['new',id+'-v2',mode];
+      assert.match(cli('tools/episode/episode.mjs',next,{cwd:workspace,ok:false}),/--from/);
+      cli('tools/episode/episode.mjs',[...next,'--from',dir],{cwd:workspace});
+      assert.deepEqual(get(dir+'-v2','tutorial/rules.json'),[rule]);
+      assert.deepEqual(get(dir+'-v2','production-state.json').decisions,[]);
+    } else assert.equal(fs.existsSync(path.join(dir,'tutorial')),false);
   });
 }
 const asset={id:'a1',beat_id:'b01',path:'assets/a.bin',status:'planned'};
